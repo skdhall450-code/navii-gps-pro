@@ -1,19 +1,20 @@
 # Pan-India SEO coverage and continuation
 
-Updated 28 November 2026. This inventory expands the earlier northern-city programme; it is not a claim of full locality coverage, local offices, installation availability, Google indexing or rankings.
+Updated 29 November 2026. This inventory expands the earlier northern-city programme; it is not a claim of full locality coverage, local offices, installation availability, Google indexing or rankings.
 
 ## Baseline and counting method
 
-Main inspected: `a7fd38241814ac80c81c1c71da3ea9e1364168f4`. Inspected existing routes, registries, live sitemap and open SEO PRs before editing. The live sitemap contains 2,037 unique URLs across the whole site, including non-India pages. All 31 existing state/UT hubs below returned HTTP 200 at their exact canonical URL, one H1, no meta noindex and exactly one sitemap entry on 24 November 2026.
+Original 24 November baseline: main `a7fd38241814ac80c81c1c71da3ea9e1364168f4`, 31 state/UT hubs and 2,037 unique site URLs. Current main before the Andaman batch: `3304778b81452a86747d6c00e916a46528c0082b`, with 34 state/UT hub routes including Puducherry, Jammu and Kashmir and Ladakh. This PR adds the 35th state/UT hub; its exact-head rendered SEO audit validates all 2,041 public URLs across the site. The CI audit is built-output evidence, not proof of Google indexing. Direct live retrieval of some new routes, robots.txt and sitemap.xml was unavailable in this run; do not infer an outage or claim unobserved HTTP statuses.
 
 Scoped children counts URLs beneath each hub path, excluding that hub. Flat city counts deduplicated published entries from `priorityCities` and `westIndiaCities` for that state; they do not measure all cities or verify every child page's content quality. Zero means no routes in that category, not no content: some districts have sections on the state page. Preserve established routes and anchors, including the Punjab priority-town routes.
 
-Eight UT names cross-checked against the Ministry of Home Affairs directory on 24 November 2026: https://www.mha.gov.in/union-territories-divisions . Five were missing at the 24 November baseline. Puducherry (#146) and Jammu and Kashmir (#147) have since been published. Two UT hubs remain to research and implement; Ladakh has merged and Andaman & Nicobar is now in review. Do not pre-publish empty URLs.
+Eight UT names cross-checked against the Ministry of Home Affairs directory on 24 November 2026: https://www.mha.gov.in/union-territories-divisions . Five were missing at the original baseline. Puducherry (#146), Jammu and Kashmir (#147) and Ladakh (#148) are published; Andaman and Nicobar is validated in PR #149 and awaiting its merge/deployment checks. Lakshadweep is the only remaining missing UT. Research substantive vehicle/fleet intent before creating any route; do not pre-publish empty URLs.
 
 ## Existing guide inventory
 
 | State / UT | Existing hub | Scoped children | Flat city guides | Next action |
 | --- | --- | ---: | ---: | --- |
+| Andaman and Nicobar Islands | [/gps-tracker/andaman-and-nicobar-islands](https://naviigps.com/gps-tracker/andaman-and-nicobar-islands) | 0 | 0 | PR #149 validated; one island-aware three-district UT guide pending merge |
 | Andhra Pradesh | [/gps-tracker/andhra-pradesh](https://naviigps.com/gps-tracker/andhra-pradesh) | 84 | 1 | Review substantive state/city gaps; preserve URLs |
 | Arunachal Pradesh | [/gps-tracker/arunachal-pradesh](https://naviigps.com/gps-tracker/arunachal-pradesh) | 0 | 1 | Review substantive state/city gaps; preserve URLs |
 | Assam | [/gps-tracker/assam](https://naviigps.com/gps-tracker/assam) | 0 | 4 | Review substantive state/city gaps; preserve URLs |
@@ -25,8 +26,10 @@ Eight UT names cross-checked against the Ministry of Home Affairs directory on 2
 | Goa | [/gps-tracker/goa](https://naviigps.com/gps-tracker/goa) | 0 | 14 | Review substantive state/city gaps; preserve URLs |
 | Gujarat | [/gps-tracker/gujarat](https://naviigps.com/gps-tracker/gujarat) | 102 | 25 | Review substantive state/city gaps; preserve URLs |
 | Haryana | [/gps-tracker/haryana](https://naviigps.com/gps-tracker/haryana) | 98 | 1 | Review substantive state/city gaps; preserve URLs |
+| Jammu and Kashmir | [/gps-tracker/jammu-and-kashmir](https://naviigps.com/gps-tracker/jammu-and-kashmir) | 0 | 0 | Published 28 Nov via PR #147; two-division guide for 20 districts |
 | Himachal Pradesh | [/gps-tracker/himachal-pradesh](https://naviigps.com/gps-tracker/himachal-pradesh) | 4 | 0 | Review substantive state/city gaps; preserve URLs |
 | Jharkhand | [/gps-tracker/jharkhand](https://naviigps.com/gps-tracker/jharkhand) | 0 | 1 | Priority: deepen existing state/city guidance |
+| Ladakh | [/gps-tracker/ladakh](https://naviigps.com/gps-tracker/ladakh) | 0 | 0 | Published 28 Nov via PR #148; eight-district UT guide |
 | Karnataka | [/gps-tracker/karnataka](https://naviigps.com/gps-tracker/karnataka) | 93 | 1 | Review substantive state/city gaps; preserve URLs |
 | Kerala | [/gps-tracker/kerala](https://naviigps.com/gps-tracker/kerala) | 42 | 1 | Review substantive state/city gaps; preserve URLs |
 | Madhya Pradesh | [/gps-tracker/madhya-pradesh](https://naviigps.com/gps-tracker/madhya-pradesh) | 165 | 0 | Review substantive state/city gaps; preserve URLs |
@@ -49,13 +52,13 @@ Eight UT names cross-checked against the Ministry of Home Affairs directory on 2
 
 ## Missing UT backlog
 
-| UT | Status | Distinct research needed before implementation |
+| UT | Status | Next research / action |
 | --- | --- | --- |
-| Puducherry | Published 28 Nov 2026 via PR #146; one canonical four-region hub | Four regions; preserve one UT route and avoid a Pondicherry alias or thin region pages |
-| Jammu and Kashmir | [/gps-tracker/jammu-and-kashmir](https://naviigps.com/gps-tracker/jammu-and-kashmir) | 0 | 0 | Published 28 Nov via PR #147; two-division guide for 20 districts |
-| Ladakh | Candidate `/gps-tracker/ladakh` in `seo/ladakh-eight-district-guide-20261128` | — | — | Review eight notified districts including Sankoo; exact PR-head CI and production gates pending |
-| Andaman and Nicobar Islands | Pending, no route published | Island-specific vehicle bases, road/sea handovers and permitted journey scope |
-| Lakshadweep | Pending, no route published | Island-specific relevance and whether a substantive vehicle guide is useful before creating a page |
+| Puducherry | Published 28 Nov 2026 via PR #146 | One canonical four-region guide; no Pondicherry alias |
+| Jammu and Kashmir | Published 28 Nov 2026 via PR #147 | One two-division guide covering 20 districts |
+| Ladakh | Published 28 Nov 2026 via PR #148 | One guide covering eight notified districts |
+| Andaman and Nicobar Islands | PR #149 exact-head CI passed; merge/deployment pending | One canonical three-district guide; distinguish road-connected Andaman routes from maritime Nicobar handovers |
+| Lakshadweep | Pending; no route published | Check official vehicle/fleet and permit evidence; only create a substantive guide if useful, not a thin doorway page |
 
 ## Active batch: national discovery and rollout planning
 
@@ -71,7 +74,7 @@ Eight UT names cross-checked against the Ministry of Home Affairs directory on 2
 
 1. Resume any unfinished national-discovery batch before adding another route. Read its PR evidence and current main first.
 2. Shared buyer-information PR #108 and Delhi locality PR #139 are published (evidence below). Do not merge combined review branch #142 or unrelated panel/shop work without inspecting its scope and exact base.
-3. Complete the Ladakh candidate in branch `seo/ladakh-eight-district-guide-20261128` through hosted CI and publication verification; then continue Andaman and Nicobar Islands. Research whether Lakshadweep merits a substantive vehicle/fleet guide before creating a route.
+3. Complete Andaman and Nicobar PR #149 publication after its exact-head CI pass; then research whether Lakshadweep merits a substantive vehicle/fleet guide before creating a route.
 4. Improve existing Bihar, Odisha, West Bengal and Jharkhand guides in small locally distinct batches, then fill useful gaps in other state/city hierarchies. Route counts alone are not completion criteria.
 5. Continue Chandigarh, Dera Bassi, Mohali, Zirakpur and Kharar maintenance and existing Punjab/Haryana/Himachal/Delhi locality improvements. Avoid duplicate locality URLs.
 
@@ -132,7 +135,7 @@ For every batch record changed canonical URLs, source dates, tests, merge SHA, e
 - [x] PR CI [46102466858](https://github.com/skdhall450-code/navii-gps-pro/actions/runs/46102466858) passed source SEO, lint, 147 regression tests, customer QR, production build, 2,039-URL rendered audit and all browser suites. The dedicated mobile/no-JS journey checked both divisions, all 20 districts, four visible/schema FAQs, metadata, directory discovery and no overflow at 320/390px.
 - [x] Main CI [46103014527](https://github.com/skdhall450-code/navii-gps-pro/actions/runs/46103014527) passed. Vercel commit status for the exact merge SHA was success. IndexNow [46103644362](https://github.com/skdhall450-code/navii-gps-pro/actions/runs/46103644362) accepted the exact production sitemap of 2,039 URLs. This is submission acknowledgement only; Google indexing/ranking remains unverified.
 - [x] Direct live page/robots/sitemap fetch was unavailable; no direct page HTTP 200 or Google indexing is claimed. No www/DNS settings changed.
-- [ ] Next: complete Ladakh's eight-district guide, then Andaman and Nicobar Islands. Preserve all five northern priority locations; no panel/backend/database/service changes.
+- [x] Ladakh's eight-district guide is published through PR #148; see the 29 November Andaman continuation and the Ladakh evidence above. Preserve all five northern priority locations; no panel/backend/database/service changes.
 
 
 ## 28 November 2026 Ladakh and Andaman & Nicobar continuation
@@ -144,3 +147,14 @@ For every batch record changed canonical URLs, source dates, tests, merge SHA, e
 - [x] Candidate branch is Vercel-preview-disabled with a regression assertion. Browser acceptance covers three districts/headquarters, five FAQ parity checks, metadata/canonical, directory discovery and no overflow at 320/390px with JS on/off.
 - [ ] Run exact-head hosted CI, source SEO/lint/build/rendered audit and browser acceptance. Do not merge until all checks pass. Verify Ladakh production deployment READY and exact live page/sitemap separately.
 - [ ] After Andaman & Nicobar, assess Lakshadweep only if official evidence supports substantive fleet intent; then improve Bihar, Odisha, Jharkhand and West Bengal guides. Preserve Chandigarh, Dera Bassi, Mohali, Zirakpur and Kharar.
+
+
+## 29 November 2026 Andaman and Nicobar release continuation
+
+- [x] Rechecked current main `3304778b81452a86747d6c00e916a46528c0082b`, all open PRs and exact route registry before resuming PR #149. It is based on current main with no commits behind; unrelated #142 and non-SEO drafts remain untouched.
+- [x] Official source checks on 29 November: UT Administration lists three districts and 836 islands/islets/rocky outcrops with 31 inhabited islands (https://andamannicobar.gov.in/about); State Transport Authority minutes dated 15 May 2025 explain road connectivity across the three Andaman districts and maritime-only connections among Nicobar islands, with island-specific commercial permits (https://transport.and.nic.in/announce/STA04-06-2025.pdf); the official VLT & EAS portal describes the AIS-140 solution and vendor enlistment/testing (https://vlts.and.nic.in/home and https://vlts.and.nic.in/how-to-apply). No claim that NAVII or a NAVII device is enlisted/approved.
+- [x] One canonical route candidate `/gps-tracker/andaman-and-nicobar-islands`; three district cards, five visible/schema FAQ pairs, unique title/description, self-canonical, social metadata, WebPage/Service/FAQ/Breadcrumb schema, official sources and India-directory/contact navigation. No extra island aliases, city subpages, local office, installation availability, device/network guarantee or pricing claim.
+- [x] Exact PR-head hosted workflow [46147466063](https://github.com/skdhall450-code/navii-gps-pro/actions/runs/46147466063), job 140986563101, passed SEO source validation, lint, 147/147 regressions, customer QR verification, production build, all 2,041 public rendered URLs, and GPS/product/Home/Shop Chromium suites. The A&N journey passed at 320px/390px with JavaScript on/off, three district cards, five visible/schema FAQs, metadata/canonical, national directory discovery and no horizontal overflow.
+- [x] Earlier failed exact-head attempts were investigated, not discarded: run [46133879938](https://github.com/skdhall450-code/navii-gps-pro/actions/runs/46133879938) failed the rendered SEO audit because the page title was missing the required NAVII brand suffix. The current head `0b7b0626972ecb376af7724fc728aeaf938c125a` includes the duplicate-brand correction and the complete required workflow now passes. Previous failure evidence remains in GitHub Actions.
+- [ ] Merge PR #149 only after updating its summary with the successful checks; then verify exact main CI, Vercel production deployment SHA, the live canonical page and sitemap/robots where directly retrievable, and IndexNow acknowledgement. Do not infer Google indexing/ranking from submission acceptance.
+- [ ] Next: assess Lakshadweep only if primary sources support a genuinely useful vehicle/fleet guide; otherwise skip a thin page and begin the ordered Bihar/Odisha/Jharkhand/West Bengal improvements. Keep the five northern priority locations and all existing state/UT canonicals; international expansion remains on hold.
