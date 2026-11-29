@@ -662,5 +662,24 @@ Resume this ledger and inspect open PRs before choosing a batch. Publishing a gu
 - [x] Candidate branch `seo/ladakh-eight-district-guide-20261128` adds one canonical `/gps-tracker/ladakh` page and one North India UT registry entry; no district subpages or alternate spellings.
 - [x] Page includes source-backed district/headquarters cards, four visible/schema FAQs, unique metadata, self-canonical, WebPage/Service/FAQ/Breadcrumb schema, official government links, and cautious route/SIM/device reporting guidance. It makes no continuous coverage, road access, local office or fitting availability claims.
 - [x] Browser acceptance covers eight districts, four FAQ pairs, canonical/metadata, directory discovery and responsive no-JS layout at 320/390px; exact branch remains preview-disabled in Vercel and regression guard.
-- [ ] Await exact-head CI, source SEO/lint/build, full rendered audit and hosted browser checks. Do not merge on a partial check; verify exact production SHA and deployment separately after publication.
-- [ ] Next: Andaman and Nicobar Islands; assess Lakshadweep only if official evidence supports substantive fleet intent. Preserve all five northern priority locations and existing canonicals.
+- [x] Published via PR #148 as `3304778b81452a86747d6c00e916a46528c0082b`; exact PR-head CI [46117720945](https://github.com/skdhall450-code/navii-gps-pro/actions/runs/46117720945) passed source SEO, lint, regressions, build, rendered SEO and responsive browser checks. The exact main commit's Vercel status later reported deployment completed.
+- [x] Next batch is Andaman and Nicobar Islands; its exact PR-head validation is recorded below. Preserve all five northern priority locations and existing canonicals.
+
+
+### 2026-11-28 Andaman & Nicobar island-aware candidate
+
+- [x] Official UT Administration lists three districts: South Andaman, North & Middle Andaman and Nicobar.
+- [x] State Transport Authority minutes distinguish road connectivity across the three Andaman districts from Nicobar's separate islands connected by maritime transport, with island-specific commercial vehicle permits.
+- [x] Official VLT & EAS portal describes the UT's AIS-140 solution and enlistment/activation process. Copy explicitly does not claim NAVII or any particular product is enlisted or approved.
+- [x] One canonical candidate route `/gps-tracker/andaman-and-nicobar-islands`; three district cards, five visible/schema FAQs, official source links, route/ferry handover guidance and device/SIM verification.
+- [x] Registry discovery and Vercel preview-disable regression guard updated; mobile/no-JS browser acceptance added for 320px and 390px.
+- [x] Exact PR-head workflow [46147466063](https://github.com/skdhall450-code/navii-gps-pro/actions/runs/46147466063), job 140986563101, passed SEO source validation, lint, 147/147 regressions, QR verification, production build, the full 2,041-public-URL rendered audit and all Chromium browser suites. The A&N mobile/no-JS journey passed at 320px and 390px, including three district cards, five visible/schema FAQs, canonical/metadata, India-directory discovery and no overflow.
+
+
+### 2026-11-29 Andaman & Nicobar exact-head validation
+
+- [x] Current main before this batch was `3304778b81452a86747d6c00e916a46528c0082b`; PR #149 head `0b7b0626972ecb376af7724fc728aeaf938c125a` was 11 commits ahead and zero behind. The branch adds one canonical UT route and registry entry; no duplicate aliases.
+- [x] Official source verification: Administration's current profile lists three districts; STA meeting minutes dated 15 May 2025 distinguish road-linked Andaman districts from Nicobar islands connected by maritime transport and island-specific commercial permits; the UT's VLT & EAS portal describes AIS-140 and its vendor enlistment/testing process. The page does not claim NAVII or any NAVII device is enlisted or approved.
+- [x] The earlier rendered audit failure in run [46133879938](https://github.com/skdhall450-code/navii-gps-pro/actions/runs/46133879938) was a genuine title-brand validation issue: the A&N page lacked the required NAVII brand suffix. The current head adds the title correction; exact-head run [46147466063](https://github.com/skdhall450-code/navii-gps-pro/actions/runs/46147466063) passed all required checks. Earlier failure evidence remains in GitHub Actions.
+- [x] Exact-head CI passed 147 regression tests, source SEO, lint, customer QR, production build, all 2,041 public URLs and GPS/product/Home/Shop Chromium suites. Dedicated A&N mobile/no-JS browser checks passed at 320/390px, all three district cards, five visible/schema FAQs, canonical/metadata, India directory discovery and no horizontal overflow.
+- [ ] Next: merge only this validated SEO PR, verify main CI and production deployment, then record IndexNow acknowledgement if the existing workflow accepts the exact deployed sitemap. Direct live page/robots/sitemap retrieval and Google indexing/ranking must be reported separately from CI/deployment evidence.
