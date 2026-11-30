@@ -20,7 +20,7 @@ Eight UT names cross-checked against the Ministry of Home Affairs directory on 2
 | Andhra Pradesh | [/gps-tracker/andhra-pradesh](https://naviigps.com/gps-tracker/andhra-pradesh) | 84 | 1 | Review substantive state/city gaps; preserve URLs |
 | Arunachal Pradesh | [/gps-tracker/arunachal-pradesh](https://naviigps.com/gps-tracker/arunachal-pradesh) | 0 | 1 | Review substantive state/city gaps; preserve URLs |
 | Assam | [/gps-tracker/assam](https://naviigps.com/gps-tracker/assam) | 0 | 4 | Review substantive state/city gaps; preserve URLs |
-| Bihar | [/gps-tracker/bihar](https://naviigps.com/gps-tracker/bihar) | 0 | 1 | Priority: deepen existing state/city guidance |
+| Bihar | [/gps-tracker/bihar](https://naviigps.com/gps-tracker/bihar) | 0 | 1 | Patna city guide district-accuracy improvement in review; preserve canonical |
 | Chandigarh | [/gps-tracker/chandigarh](https://naviigps.com/gps-tracker/chandigarh) | 0 | 0 | Review substantive state/city gaps; preserve URLs |
 | Chhattisgarh | [/gps-tracker/chhattisgarh](https://naviigps.com/gps-tracker/chhattisgarh) | 99 | 0 | Review substantive state/city gaps; preserve URLs |
 | Dadra and Nagar Haveli and Daman and Diu | [/gps-tracker/dadra-nagar-haveli-daman-diu](https://naviigps.com/gps-tracker/dadra-nagar-haveli-daman-diu) | 0 | 4 | Review substantive state/city gaps; preserve URLs |
@@ -177,3 +177,14 @@ For every batch record changed canonical URLs, source dates, tests, merge SHA, e
 - [x] IndexNow [46347050242](https://github.com/skdhall450-code/navii-gps-pro/actions/runs/46347050242) verified the exact production commit and accepted 2,042 URLs with HTTP 200. This is submission acknowledgement only; Google indexing and ranking remain unverified.
 - [ ] Direct web retrieval of the Lakshadweep and Andaman pages, robots.txt, sitemap.xml, www host and sampled Himachal Pradesh/Delhi pages remained unavailable. Homepage, India hub, Chandigarh, Punjab and Haryana were readable. Treat failed retrieval as a tool limitation, not proof of a site outage; do not claim HTTP status for inaccessible pages. No DNS/domain settings changed.
 - [ ] Next content batch: deepen the existing Patna city guide without adding a new route. Patna district's official portal lists six subdivisions and 23 blocks ([subdivision directory](https://patna.nic.in/subdivision-blocks/)); the Patna Metropolitan Area Authority lists planning zones including Patna Urban, Danapur, Maner, Bihta, Naubatpur and Fatuha ([zonal plan](https://pmaa.bihar.gov.in/zonal-development-plan)). Correct the current Patna area list so Hajipur is not presented as a Patna locality: Vaishali's official site identifies Hajipur as Vaishali district headquarters ([Vaishali district](https://vaishali.nic.in/about-district/)). Preserve `/gps-tracker/patna`, add a distinct operational planning note, then continue Odisha, Jharkhand and West Bengal. Preserve all five northern priority locations and existing northern canonicals. International expansion remains on hold.
+
+
+## 2026-11-30 Patna city-guide accuracy update
+
+- [x] Reviewed the existing canonical `/gps-tracker/patna`; no new city, district or alias URL is created.
+- [x] Official Patna District portal confirms six subdivisions and 23 blocks (https://patna.nic.in/subdivision-blocks/). PMAA's published Zonal Development Plan identifies distinct planning zones including Patna Urban, Danapur, Maner, Bihta, Naubatpur and Fatuha (https://pmaa.bihar.gov.in/zonal-development-plan).
+- [x] Corrected the existing area chips: removed Hajipur from Patna localities and replaced it with Barh and Fatuha. Vaishali District Administration identifies Hajipur as Vaishali district headquarters, not Patna (https://vaishali.nic.in/about-district/).
+- [x] Added a local operational planning note covering depot/subdivision/block/route context, and explicitly distinguishes Hajipur as a separate cross-district operating point. No NAVII local-office, fitting, network or service-availability promise.
+- [x] Added dedicated mobile/no-JS browser checks for Patna at 320px and 390px, including area labels, district-boundary wording, canonical, structured data, FAQ and Bihar navigation.
+- [ ] Await exact-head CI, source SEO/lint/build, full rendered audit and all Chromium suites. Do not merge or publish until every required check passes.
+- [ ] Next after Patna: assess the existing Odisha city/state content, then Jharkhand and West Bengal; do not add thin duplicate URLs. Keep all five northern priority locations and existing canonicals. International expansion remains on hold.
