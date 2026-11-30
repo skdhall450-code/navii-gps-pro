@@ -2,6 +2,8 @@
 
 Updated 30 November 2026. This inventory expands the earlier northern-city programme; it is not a claim of full locality coverage, local offices, installation availability, Google indexing or rankings.
 
+International scope clarification: current main retains the previously approved `internationalSeoEnabled = true` setting, so already-published international routes remain in the existing robots/sitemap configuration. This batch added no international pages and did not change that switch. The hold applies to further international expansion, not deindexing existing approved routes.
+
 ## Baseline and counting method
 
 Original 24 November baseline: main a7fd38241814ac80c81c1c71da3ea9e1364168f4, 31 state/UT hubs and 2,037 unique site URLs. Current main after PR #150: 56c9f5f0e8d34219fd2bdfe5573cde4f43aba207, with 36 state/UT hubs (28 states and eight UTs) and 2,042 unique public URLs. PR #150 added the 36th and final missing UT hub. Exact-head CI run 46345308519 and main CI run 46346412489 both passed the rendered audit for all 2,042 public URLs. Vercel reports the exact main commit deployed successfully, and IndexNow run 46347050242 accepted the 2,042-URL production sitemap with HTTP 200. These are deployment and submission checks, not proof of Google indexing or ranking. Current web retrieval can read the homepage and India hub and sampled Chandigarh, Punjab and Haryana pages. Direct retrieval of the Lakshadweep and Andaman pages, robots.txt, sitemap.xml, www host and sampled Himachal Pradesh/Delhi pages failed; do not infer an outage or claim unobserved HTTP statuses.
