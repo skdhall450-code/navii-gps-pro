@@ -153,27 +153,27 @@ export default function LakshadweepGpsPage() {
         <section className="bg-slate-50 py-16 md:py-20">
           <div className="mx-auto max-w-6xl px-6">
             <h2 className="text-3xl font-extrabold text-slate-900 md:text-4xl">Vehicle registration authority varies by island</h2>
-            <p className="mt-5 max-w-4xl leading-8 text-slate-600">The Department of Road Transport names the Motor Vehicle Inspector as the Licensing Authority for the UT and the Registration Authority in Kavaratti. Sub-Divisional Officers and Deputy Collectors act as ex-officio Registration Authorities for vehicles on their respective islands. Check the current record with the authority responsible for the vehicle's actual base.</p>
+            <p className="mt-5 max-w-4xl leading-8 text-slate-600">The Department of Road Transport names the Motor Vehicle Inspector as the Licensing Authority for the UT and the Registration Authority in Kavaratti. Sub-Divisional Officers and Deputy Collectors act as ex-officio Registration Authorities for vehicles on their respective islands. Check the current record with the authority responsible for the vehicle&apos;s actual base.</p>
             <div className="mt-9 grid gap-6 md:grid-cols-2">
               <article className="rounded-2xl border border-slate-200 bg-white p-7">
                 <p className="text-sm font-bold tracking-wide text-cyan-700">KAVARATTI</p>
                 <h3 className="mt-2 text-2xl font-bold text-slate-900">Motor Vehicle Inspector</h3>
-                <p className="mt-4 leading-7 text-slate-700">The official department profile identifies the Motor Vehicle Inspector as the vehicle Registration Authority in Kavaratti. Keep the registration reference and vehicle's regular base together in the fleet record.</p>
+                <p className="mt-4 leading-7 text-slate-700">The official department profile identifies the Motor Vehicle Inspector as the vehicle Registration Authority in Kavaratti. Keep the registration reference and vehicle&apos;s regular base together in the fleet record.</p>
               </article>
               <article className="rounded-2xl border border-slate-200 bg-white p-7">
                 <p className="text-sm font-bold tracking-wide text-cyan-700">OTHER ISLAND BASES</p>
                 <h3 className="mt-2 text-2xl font-bold text-slate-900">SDO or Deputy Collector</h3>
-                <p className="mt-4 leading-7 text-slate-700">The Road Transport Department describes Sub-Divisional Officers and Deputy Collectors as ex-officio Registration Authorities for their respective islands. Confirm the correct office for the vehicle's registration island before finalising records.</p>
+                <p className="mt-4 leading-7 text-slate-700">The Road Transport Department describes Sub-Divisional Officers and Deputy Collectors as ex-officio Registration Authorities for their respective islands. Confirm the correct office for the vehicle&apos;s registration island before finalising records.</p>
               </article>
             </div>
-            <p className="mt-6 leading-8 text-slate-600">The Administration describes ten subdivisions, with eight Sub-Divisional Officers and two Deputy Collectors posted across inhabited islands. Bangaram is attached to the Agatti subdivision and is not one of the ten inhabited islands. Read the <a className="font-semibold text-blue-700 underline" href="https://lakshadweep.gov.in/department-of-road-transport/" target="_blank" rel="noreferrer">Road Transport Department profile</a> and <a className="font-semibold text-blue-700 underline" href="https://lakshadweep.gov.in/about-lakshadweep/administrative-setup/" target="_blank" rel="noreferrer">Administration's subdivision details</a>.</p>
+            <p className="mt-6 leading-8 text-slate-600">The Administration describes ten subdivisions, with eight Sub-Divisional Officers and two Deputy Collectors posted across inhabited islands. Bangaram is attached to the Agatti subdivision and is not one of the ten inhabited islands. Read the <a className="font-semibold text-blue-700 underline" href="https://lakshadweep.gov.in/department-of-road-transport/" target="_blank" rel="noreferrer">Road Transport Department profile</a> and <a className="font-semibold text-blue-700 underline" href="https://lakshadweep.gov.in/about-lakshadweep/administrative-setup/" target="_blank" rel="noreferrer">Administration&apos;s subdivision details</a>.</p>
           </div>
         </section>
 
         <section className="bg-white py-16 md:py-20">
           <div className="mx-auto max-w-6xl px-6">
             <h2 className="text-3xl font-extrabold text-slate-900 md:text-4xl">Separate road movement from a vessel handover</h2>
-            <p className="mt-5 max-w-4xl leading-8 text-slate-600">The UT's Port, Shipping and Aviation Department manages passenger, inter-island and cargo transport. For a vehicle or consignment moved by sea, keep the last tracker report separate from the loading and receiving records. A vehicle GPS tracker is not a vessel-tracking service. Review the official <a className="font-semibold text-blue-700 underline" href="https://lakshadweep.gov.in/departments/port-shipping-aviation/" target="_blank" rel="noreferrer">Port, Shipping and Aviation Department profile</a> for the transport context.</p>
+            <p className="mt-5 max-w-4xl leading-8 text-slate-600">The UT&apos;s Port, Shipping and Aviation Department manages passenger, inter-island and cargo transport. For a vehicle or consignment moved by sea, keep the last tracker report separate from the loading and receiving records. A vehicle GPS tracker is not a vessel-tracking service. Review the official <a className="font-semibold text-blue-700 underline" href="https://lakshadweep.gov.in/departments/port-shipping-aviation/" target="_blank" rel="noreferrer">Port, Shipping and Aviation Department profile</a> for the transport context.</p>
             <div className="mt-9 grid gap-6 lg:grid-cols-3">
               {handoverSteps.map(({ title, text }, index) => (
                 <article key={title} className="rounded-2xl border border-slate-200 bg-slate-50 p-6">
