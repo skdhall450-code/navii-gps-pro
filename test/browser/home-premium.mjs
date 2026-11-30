@@ -532,6 +532,52 @@ async function verifyLakshadweepGuideMobileJourney() {
   console.log('PASS Lakshadweep guide: one district, ten inhabited islands, registration-authority guidance, five visible/schema FAQs, canonical/metadata, national directory discovery and mobile layout at 320/390px with JavaScript on/off.');
 }
 
+async function verifyPatnaGuideMobileJourney() {
+  const path = '/gps-tracker/patna';
+  const expectedAreas = ['Patliputra', 'Danapur', 'Phulwari Sharif', 'Bihta', 'Barh', 'Fatuha'];
+  for (const javaScriptEnabled of [true, false]) {
+    for (const width of [320, 390]) {
+      const context = await isolatedContext({ javaScriptEnabled, viewport: { width, height: 844 }, isMobile: true, hasTouch: true });
+      try {
+        const page = await context.newPage();
+        const errors = [];
+        page.on('pageerror', error => errors.push(error.message));
+        await page.goto(base + path, { waitUntil: 'networkidle' });
+        await dismissConsent(page);
+        assert.equal(await page.locator('h1').count(), 1);
+        assert.match(await page.locator('h1').textContent(), /GPS Tracker in Patna/);
+        assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'), 'https://naviigps.com' + path);
+        assert.equal(await page.locator('meta[name="description"]').getAttribute('content'), await page.locator('meta[property="og:description"]').getAttribute('content'));
+        const planningSection = page.locator('section').filter({ has: page.getByRole('heading', { name: 'Vehicle Tracking for Patna Operations', exact: true }) });
+        assert.ok(await planningSection.getByText(/six subdivisions and 23 blocks/).isVisible());
+        assert.ok(await planningSection.getByText(/Hajipur is the headquarters of neighbouring Vaishali district, not a Patna locality/).isVisible());
+        const coverageHeading = planningSection.getByRole('heading', { name: 'Coverage Across Key Patna Areas', exact: true });
+        const areaLabels = await coverageHeading.locator('xpath=..').locator('span.rounded-full').allTextContents();
+        assert.deepEqual(areaLabels, expectedAreas, 'Only Patna district locations appear in the Patna area list');
+        const graph = await page.locator('script[type="application/ld+json"]').evaluateAll(scripts => scripts.flatMap(script => {
+          const value = JSON.parse(script.textContent);
+          return value['@graph'] || [value];
+        }));
+        assert.ok(graph.some(item => item['@type'] === 'WebPage' && item.url === 'https://naviigps.com' + path));
+        assert.ok(graph.some(item => item['@type'] === 'Service' && item.url === 'https://naviigps.com' + path && item.areaServed?.name === 'Patna'));
+        const faqSchema = graph.find(item => item['@type'] === 'FAQPage');
+        assert.ok(faqSchema);
+        assert.equal(faqSchema.mainEntity.length, 4);
+        const faqSection = page.locator('section').filter({ has: page.getByRole('heading', { name: 'GPS Tracking in Patna: FAQs', exact: true }) });
+        assert.equal(await faqSection.locator('article').count(), 4);
+        assert.ok(await page.evaluate(limit => document.documentElement.scrollWidth <= limit, width), 'No horizontal overflow');
+        await page.screenshot({ path: output + '/patna-' + width + '-js-' + javaScriptEnabled + '.png' });
+        await page.getByRole('link', { name: 'View Bihar Coverage', exact: true }).click();
+        await page.waitForURL(base + '/gps-tracker/bihar');
+        assert.deepEqual(errors, [], 'No Patna guide runtime errors');
+      } finally {
+        await context.close();
+      }
+    }
+  }
+  console.log('PASS Patna guide: six subdivisions/23 blocks context, Hajipur correctly separated into Vaishali district, six Patna-only area labels, canonical/schema/FAQ and mobile/no-JS layouts at 320/390px.');
+}
+
 async function isolatedContext(options = {}) {
   const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, reducedMotion: 'reduce', serviceWorkers: 'block', ...options });
   // Local document/assets only. Never submit forms, call production, or invoke local APIs.
@@ -650,6 +696,7 @@ try {
   await verifyLadakhGuideMobileJourney();
   await verifyAndamanNicobarGuideMobileJourney();
   await verifyLakshadweepGuideMobileJourney();
+  await verifyPatnaGuideMobileJourney();
 
   const motionContext = await isolatedContext({ reducedMotion: 'no-preference' });
   const motionPage = await motionContext.newPage();
