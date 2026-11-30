@@ -307,11 +307,11 @@ async function verifyJammuKashmirGuideMobileJourney() {
           await disclosure.locator('summary').click();
           assert.ok(await disclosure.locator('p').isVisible(), 'FAQ answer readable with JavaScript on/off');
         }
-        assert.equal(await page.getByRole('link', { name: 'Discuss Your Fleet', exact: true }).getAttribute('href'), '/contact');
-        assert.equal(await page.getByRole('link', { name: 'View India Coverage', exact: true }).getAttribute('href'), '/gps-tracker-india');
+        assert.equal(await page.getByRole('link', { name: 'Discuss Your Fleet', exact: true }).first().getAttribute('href'), '/contact');
+        assert.equal(await page.getByRole('link', { name: 'View India Coverage', exact: true }).first().getAttribute('href'), '/gps-tracker-india');
         assert.ok(await page.evaluate(limit => document.documentElement.scrollWidth <= limit, width), 'No horizontal overflow');
         await page.screenshot({ path: `${output}/jammu-kashmir-${width}-js-${javaScriptEnabled}.png` });
-        await page.getByRole('link', { name: 'View India Coverage', exact: true }).click();
+        await page.getByRole('link', { name: 'View India Coverage', exact: true }).first().click();
         await page.waitForURL(base + '/gps-tracker-india');
         const northSection = page.locator('#north-india');
         const directoryLink = northSection.locator('a[href="' + path + '"]').first();
