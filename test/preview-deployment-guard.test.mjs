@@ -13,5 +13,6 @@ test('Panel review and SEO draft branches disable Vercel deployment; other branc
     'seo/ladakh-eight-district-guide-20261128': false,
     'seo/andaman-nicobar-island-fleet-guide-20261128': false,
     'seo/lakshadweep-island-fleet-guide-20261130': false,
+    'seo/patna-district-accurate-fleet-guide-20261130': false,
   });
 });
