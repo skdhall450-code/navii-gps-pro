@@ -6,7 +6,7 @@ import Footer from "@/components/layout/FooterV2";
 
 const url = "https://naviigps.com/gps-tracker/lakshadweep";
 const title = "GPS Tracker in Lakshadweep | Vehicle Tracking System";
-const description = "Plan vehicle GPS tracking across Lakshadweep's single district and ten inhabited islands with island-specific registration, SIM checks and maritime handover records.";
+const description = "Plan GPS tracking across Lakshadweep's one district and ten inhabited islands, with island-specific registration, SIM checks and vessel handovers.";
 
 const inhabitedIslands = [
   "Kavaratti",
