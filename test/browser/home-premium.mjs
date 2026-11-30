@@ -240,11 +240,11 @@ async function verifyPuducherryGuideMobileJourney() {
           await disclosure.locator('summary').click();
           assert.ok(await disclosure.locator('p').isVisible(), 'FAQ answer readable with JavaScript on/off');
         }
-        assert.equal(await page.getByRole('link', { name: 'Discuss Your Fleet', exact: true }).first().getAttribute('href'), '/contact');
-        assert.equal(await page.getByRole('link', { name: 'View India Coverage', exact: true }).first().getAttribute('href'), '/gps-tracker-india');
+        assert.equal(await page.getByRole('link', { name: 'Discuss Your Fleet', exact: true }).getAttribute('href'), '/contact');
+        assert.equal(await page.getByRole('link', { name: 'View India Coverage', exact: true }).getAttribute('href'), '/gps-tracker-india');
         assert.ok(await page.evaluate(limit => document.documentElement.scrollWidth <= limit, width), 'No horizontal overflow');
         await page.screenshot({ path: `${output}/puducherry-${width}-js-${javaScriptEnabled}.png` });
-        await page.getByRole('link', { name: 'View India Coverage', exact: true }).first().click();
+        await page.getByRole('link', { name: 'View India Coverage', exact: true }).click();
         await page.waitForURL(base + '/gps-tracker-india');
         const directoryLink = page.locator('a[href="/gps-tracker/puducherry"]');
         assert.equal(await directoryLink.count(), 1, 'National directory links to exactly one Puducherry canonical');
@@ -307,11 +307,11 @@ async function verifyJammuKashmirGuideMobileJourney() {
           await disclosure.locator('summary').click();
           assert.ok(await disclosure.locator('p').isVisible(), 'FAQ answer readable with JavaScript on/off');
         }
-        assert.equal(await page.getByRole('link', { name: 'Discuss Your Fleet', exact: true }).first().getAttribute('href'), '/contact');
-        assert.equal(await page.getByRole('link', { name: 'View India Coverage', exact: true }).first().getAttribute('href'), '/gps-tracker-india');
+        assert.equal(await page.getByRole('link', { name: 'Discuss Your Fleet', exact: true }).getAttribute('href'), '/contact');
+        assert.equal(await page.getByRole('link', { name: 'View India Coverage', exact: true }).getAttribute('href'), '/gps-tracker-india');
         assert.ok(await page.evaluate(limit => document.documentElement.scrollWidth <= limit, width), 'No horizontal overflow');
         await page.screenshot({ path: `${output}/jammu-kashmir-${width}-js-${javaScriptEnabled}.png` });
-        await page.getByRole('link', { name: 'View India Coverage', exact: true }).first().click();
+        await page.getByRole('link', { name: 'View India Coverage', exact: true }).click();
         await page.waitForURL(base + '/gps-tracker-india');
         const northSection = page.locator('#north-india');
         const directoryLink = northSection.locator('a[href="' + path + '"]').first();
@@ -510,12 +510,12 @@ async function verifyLakshadweepGuideMobileJourney() {
           await disclosure.locator('summary').click();
           assert.ok(await disclosure.locator('p').isVisible(), 'FAQ answer readable with JavaScript on/off');
         }
-        assert.equal(await page.getByRole('link', { name: 'Discuss Your Fleet', exact: true }).getAttribute('href'), '/contact');
-        assert.equal(await page.getByRole('link', { name: 'View India Coverage', exact: true }).getAttribute('href'), '/gps-tracker-india');
+        assert.equal(await page.getByRole('link', { name: 'Discuss Your Fleet', exact: true }).first().getAttribute('href'), '/contact');
+        assert.equal(await page.getByRole('link', { name: 'View India Coverage', exact: true }).first().getAttribute('href'), '/gps-tracker-india');
         assert.equal(await page.getByRole('link', { name: 'Related Andaman and Nicobar guide', exact: true }).getAttribute('href'), '/gps-tracker/andaman-and-nicobar-islands');
         assert.ok(await page.evaluate(limit => document.documentElement.scrollWidth <= limit, width), 'No horizontal overflow');
         await page.screenshot({ path: output + '/lakshadweep-' + width + '-js-' + javaScriptEnabled + '.png' });
-        await page.getByRole('link', { name: 'View India Coverage', exact: true }).click();
+        await page.getByRole('link', { name: 'View India Coverage', exact: true }).first().click();
         await page.waitForURL(base + '/gps-tracker-india');
         const directoryLink = page.locator('a[href="' + path + '"]');
         assert.equal(await directoryLink.count(), 1, 'India directory links to exactly one Lakshadweep canonical');
