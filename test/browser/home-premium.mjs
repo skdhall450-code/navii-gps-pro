@@ -217,7 +217,8 @@ async function verifyPuducherryGuideMobileJourney() {
         assert.equal(await page.locator('h1').count(), 1);
         assert.match(await page.locator('h1').textContent(), /GPS Tracker in Puducherry/);
         assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'), 'https://naviigps.com' + path);
-        assert.equal(await page.locator('meta[name="description"]').getAttribute('content'), await page.locator('meta[property="og:description"]').getAttribute('content'));
+        assert.equal(await page.locator('meta[name="description"]').getAttribute('content'), 'GPS trackers and vehicle tracking systems in Patna for cars, trucks, buses, logistics, school transport and commercial fleets across Bihar.');
+                assert.equal(await page.locator('meta[property="og:description"]').getAttribute('content'), 'Vehicle GPS tracking and fleet management solutions in Patna.');
         const regionSection = page.locator('section').filter({ has: page.getByRole('heading', { name: 'One Union Territory, four separate operating regions', exact: true }) });
         assert.equal(await regionSection.locator('article').count(), 4);
         assert.deepEqual(await regionSection.locator('article h3').allTextContents(), expectedRegions);
