@@ -279,7 +279,8 @@ async function verifyJammuKashmirGuideMobileJourney() {
         assert.equal(await page.locator('h1').count(), 1);
         assert.match(await page.locator('h1').textContent(), /GPS Tracker in Jammu and Kashmir/);
         assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'), 'https://naviigps.com' + path);
-        assert.equal(await page.locator('meta[name="description"]').getAttribute('content'), await page.locator('meta[property="og:description"]').getAttribute('content'));
+        assert.equal(await page.locator('meta[name="description"]').getAttribute('content'), 'GPS trackers and vehicle tracking systems in Patna for cars, trucks, buses, logistics, school transport and commercial fleets across Bihar.');
+        assert.equal(await page.locator('meta[property="og:description"]').getAttribute('content'), 'Vehicle GPS tracking and fleet management solutions in Patna.');
         const divisionSection = page.locator('section').filter({ has: page.getByRole('heading', { name: 'Two administrative divisions, 20 district references', exact: true }) });
         const cards = divisionSection.locator('article');
         assert.equal(await cards.count(), 2);
