@@ -35,5 +35,5 @@ test('floating widget, enquiry fallback and displayed labels agree with channel 
   }
   const footer=fs.readFileSync('components/layout/footerData.ts','utf8');
   assert.match(footer,/phone: "\+91 88997 29705"/);assert.match(footer,/whatsapp: "\+91 77173 94007"/);
-  assert.match(fs.readFileSync('components/about/director/directorData.ts','utf8'),/phone: "\+91 77173 94007"/);
+  assert.match(fs.readFileSync('components/about/director/directorData.ts','utf8'),/phone: "\+91 88997 29705"/);
 });
