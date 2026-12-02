@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Download, FileText, MessageCircle } from "lucide-react";
+import { ArrowRight, Download, FileText, MessageCircle, Package } from "lucide-react";
 import type { Product } from "../data/productsData";
 import styles from "../product-showcase.module.css";
 
@@ -12,7 +12,7 @@ export default function ProductCard({ product }: { product: Product }) {
       <div className={styles.stage}>
         <span className={styles.number} aria-hidden="true">{String(product.id).padStart(2, "0")}</span>
         {product.badge && <span className={styles.badge}>{product.badge}</span>}
-        <Image src={product.image} alt={product.name} width={420} height={420} sizes="(max-width: 639px) 90vw, (max-width: 1279px) 45vw, 390px" />
+        {product.image ? <Image src={product.image} alt={product.name} width={420} height={420} sizes="(max-width: 639px) 90vw, (max-width: 1279px) 45vw, 390px" /> : <div className="flex h-full w-full flex-col items-center justify-center gap-3 bg-gradient-to-br from-slate-50 to-blue-50 text-slate-500"><Package size={42} strokeWidth={1.3} aria-hidden="true" /><span className="text-sm font-semibold tracking-wide">{product.name}</span><span className="text-xs">Product image available on request</span></div>}
       </div>
       <div className={styles.body}>
         <span className={styles.category}>{product.category}</span>
