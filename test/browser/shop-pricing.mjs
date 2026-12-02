@@ -54,6 +54,13 @@ try {
     assert.ok(url.searchParams.get('text').includes('Shipping & handling: INR 250.00 + GST INR 45.00'));
   }
   await page.getByRole('link',{name:'View BT-50 GPS specifications'}).click();await page.waitForURL('**/products/bt50-vehicle-gps-tracker');await page.goBack({waitUntil:'domcontentloaded'});
+  for(const [id,path] of [['gx03','gx03-gps-tracker'],['s15','s15-wireless-magnetic-gps-tracker']]){
+    await page.locator(`[data-offer="${id}"] a[href^="/products/"]`).click();
+    await page.waitForURL(`**/products/${path}`);
+    assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'),`https://naviigps.com/products/${path}`);
+    assert.match(await page.locator('h1').textContent(),id==='gx03'?/GX03 GPS Tracker/:/S15 Wireless Magnetic GPS Tracker/);
+    await page.goBack({waitUntil:'domcontentloaded'});
+  }
   await mkdir('test-results/shop-browser',{recursive:true});
   // Both shared headers open the approved store in a new tab.
   // The store is fulfilled by an isolated fixture; all other external requests are blocked.
