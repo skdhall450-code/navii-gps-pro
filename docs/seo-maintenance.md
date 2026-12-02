@@ -709,7 +709,7 @@ Resume this ledger and inspect open PRs before choosing a batch. Publishing a gu
 - [x] Add official district context: Patna has six subdivisions and 23 blocks; PMAA's Zonal Development Plan lists separate planning zones including Patna Urban, Danapur, Maner, Bihta, Naubatpur and Fatuha. Sources: https://patna.nic.in/subdivision-blocks/ ; https://pmaa.bihar.gov.in/zonal-development-plan ; https://vaishali.nic.in/about-district/
 - [x] Add depot, subdivision/block, route and stale-location dispatch planning guidance without claiming local installation, service coverage or network guarantees.
 - [x] Extend the Home Chromium suite with Patna mobile/no-JS checks at 320px and 390px for canonical, district accuracy, exact area chips, schema, FAQs and Bihar navigation.
-- [ ] Required CI and production publication are pending; do not claim the page is live with these changes until the PR passes and is merged.
+- [x] Required CI passed and PR #152 merged; production deployment reached READY on 2 Dec 2026. Direct live URL retrieval remains unconfirmed.
 
 
 ## 2026-12-02 Patna release and product SEO batch
