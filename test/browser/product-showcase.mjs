@@ -90,8 +90,8 @@ try {
   const home = page.locator('[aria-labelledby="home-products-heading"]');
   assert.equal(await home.locator('article').count(), 9);
   assert.ok(await home.getByRole('link', { name: 'Learn More', exact: true }).count() >= 9);
-  assert.ok(await home.getByText('GX03 GPS Tracker', { exact: true }).isVisible());
-  assert.ok(await home.getByText('S15 Wireless Magnetic GPS Tracker', { exact: true }).isVisible());
+  assert.ok(await home.locator('h3').filter({ hasText: 'GX03 GPS Tracker' }).isVisible());
+  assert.ok(await home.locator('h3').filter({ hasText: 'S15 Wireless Magnetic GPS Tracker' }).isVisible());
   for (const image of await home.locator('img').all()) {
     await image.scrollIntoViewIfNeeded();
     await image.evaluate(image => image.decode());
