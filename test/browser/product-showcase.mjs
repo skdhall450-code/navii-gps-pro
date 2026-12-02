@@ -29,7 +29,7 @@ try {
   const consent = page.getByRole('button', { name: 'Necessary Only', exact: true });
   if (await consent.isVisible()) await consent.click();
   const originalCount = await page.locator('#product-catalog article').count();
-  assert.equal(originalCount, 7);
+  assert.equal(originalCount, 9);
   assert.equal(await page.locator('h1').count(), 1);
   assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'), 'https://naviigps.com/products');
   for (const image of await page.locator('#product-catalog img').all()) {
