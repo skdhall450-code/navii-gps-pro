@@ -42,7 +42,7 @@ async function verifyMobileTarget(locator, label) {
 async function verifyPublicPhone(page) {
   const phones = await page.locator('a[href^="tel:"]').evaluateAll(links => links.map(link => link.getAttribute('href')));
   assert.ok(phones.length > 0, 'Public page offers a call contact');
-  assert.ok(phones.every(phone => phone === 'tel:+917717394007'), 'All public call links use the owner-confirmed number');
+  assert.ok(phones.every(phone => phone === 'tel:+918899729705'), 'All public call links use the owner-confirmed number');
   const schemaPhones = await page.locator('script[type="application/ld+json"]').evaluateAll(scripts => {
     const phones = [];
     function visit(value) {
