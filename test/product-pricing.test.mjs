@@ -27,3 +27,16 @@ test('obsolete G17 posters and distance-based prices are not advertised on Shop 
   const cards=fs.readFileSync('components/shop/ShopOffers.tsx','utf8');
   assert.doesNotMatch(cards,/500 km|Offer_Status_Poster|G17_Product_Catalogue/);
 });
+
+test('GX03 and S15 have distinct canonical product records and owner-supplied device prices', () => {
+  const gx03=products.find(product=>product.slug==='gx03-gps-tracker');
+  const s15=products.find(product=>product.slug==='s15-wireless-magnetic-gps-tracker');
+  assert.equal(gx03.name,'GX03 GPS Tracker');
+  assert.equal(s15.name,'S15 Wireless Magnetic GPS Tracker');
+  assert.deepEqual(gx03.gallery,[]);
+  assert.deepEqual(s15.gallery,[]);
+  assert.equal(shopOffers.find(offer=>offer.id==='gx03').variants[0].baseInr,1500);
+  assert.equal(shopOffers.find(offer=>offer.id==='s15').variants[0].baseInr,3000);
+  assert.equal(shopOffers.find(offer=>offer.id==='gx03').productHref,'/products/' + gx03.slug);
+  assert.equal(shopOffers.find(offer=>offer.id==='s15').productHref,'/products/' + s15.slug);
+});
