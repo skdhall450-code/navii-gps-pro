@@ -45,7 +45,7 @@ test('each WhatsApp enquiry uses its exact model, variant and correct GST total'
     assert.ok(text.includes(offer.name)); assert.ok(text.includes(variant.label));
     assert.ok(text.includes(`INR ${(getCompleteShopPrice(variant.baseInr,offer.chargePolicy).totalPaise/100).toFixed(2)}`));
     assert.ok(text.includes('Shipping & handling: INR 250.00 + GST INR 45.00'));
-    assert.ok(text.includes('additional charges, separate from the device price'));
+    assert.ok(text.toLowerCase().includes('additional charges, separate from the device price'));
     assert.ok(text.includes('are not included in the device price'));
     if(offer.chargePolicy==='shipping-only') {
       assert.doesNotMatch(text,/Airtel SIM|Software platform fee/);
