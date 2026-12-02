@@ -6,7 +6,7 @@ export interface Product {
   badge?: string;
   shortDescription: string;
   description: string;
-  image: string;
+  image?: string;
   gallery: string[];
   features: string[];
   featureDescriptions: string[];
@@ -112,6 +112,33 @@ export const products: Product[] = [
     features: ["Electronic Lock Workflow", "Tamper Status Monitoring", "Access History Support", "Location Association", "Configurable Security Alerts", "Logistics Platform Integration"],
     featureDescriptions: ["Support authorized locking and unlocking processes for configured cargo workflows.", "Monitor available lock and tamper-status data reported by the selected hardware.", "Review supported access events retained by the connected security workflow.", "Associate available lock activity with location data from the integrated platform.", "Configure security notifications according to hardware capabilities and deployment needs.", "Connect supported lock data with an approved cargo or logistics platform setup."],
     specifications: [{ label: "Application", value: "Cargo and logistics security" }, { label: "Control", value: "Authorized workflow dependent" }, { label: "Monitoring", value: "Lock and tamper status" }, { label: "Connectivity", value: "Configuration dependent" }, { label: "Integration", value: "Subject to deployment validation" }],
+    brochure: "", whatsapp: salesWhatsApp,
+  },
+
+  {
+    id: 8,
+    slug: "gx03-gps-tracker",
+    name: "GX03 GPS Tracker",
+    category: "Vehicle GPS",
+    shortDescription: "Explore the NAVII GX03 GPS tracking device for vehicle monitoring. Confirm protocol compatibility, installation requirements and platform support for your exact unit before ordering.",
+    description: "The GX03 is listed by NAVII GPS as a vehicle GPS tracking device. Device-specific protocol, network, voltage, wiring and supported tracking functions should be confirmed against the exact hardware supplied before installation or platform activation. Contact NAVII GPS for a compatibility review and current device availability.",
+    gallery: [],
+    features: ["GX03 Vehicle GPS Device", "Protocol Compatibility Review", "Installation Requirement Check", "NAVII GPS Platform Compatibility Review"],
+    featureDescriptions: ["A GPS tracking device model listed in the NAVII GPS catalogue.", "Ask the team to confirm the protocol and firmware for the exact GX03 unit before purchase.", "Confirm vehicle power, wiring and installation requirements with a qualified installer for the supplied device.", "Confirm that the supplied hardware and firmware are supported by the intended NAVII GPS platform setup."],
+    specifications: [{ label: "Model", value: "GX03" }, { label: "Category", value: "Vehicle GPS tracking device" }, { label: "Protocol", value: "Confirm for exact supplied unit" }, { label: "Power and wiring", value: "Confirm against device label and datasheet" }, { label: "Platform compatibility", value: "Confirm before purchase" }],
+    brochure: "", whatsapp: salesWhatsApp,
+  },
+  {
+    id: 9,
+    slug: "s15-wireless-magnetic-gps-tracker",
+    name: "S15 Wireless Magnetic GPS Tracker",
+    category: "Wireless GPS",
+    shortDescription: "Explore the NAVII S15 wireless magnetic GPS tracker. Confirm battery runtime, charging requirements, mounting suitability and platform compatibility for the supplied unit.",
+    description: "The S15 is listed by NAVII GPS as a wireless magnetic GPS tracking device. Battery capacity, operating runtime, charging method, reporting interval, network compatibility and supported platform functions can vary by hardware revision. Ask NAVII GPS to confirm the exact supplied unit's datasheet and operating requirements before ordering.",
+    gallery: [],
+    features: ["Wireless Magnetic GPS Device", "Magnetic Mounting Format", "Battery and Runtime Confirmation", "Platform Compatibility Review"],
+    featureDescriptions: ["A wireless magnetic GPS tracking device model listed in the NAVII GPS catalogue.", "Confirm the intended mounting surface and retention requirements for the vehicle or asset.", "Battery capacity, charging method and expected runtime must be confirmed for the exact supplied unit.", "Confirm network, protocol and NAVII GPS platform compatibility before purchase and activation."],
+    specifications: [{ label: "Model", value: "S15" }, { label: "Device type", value: "Wireless magnetic GPS tracker" }, { label: "Mounting", value: "Magnetic" }, { label: "Battery and runtime", value: "Confirm for exact supplied unit" }, { label: "Platform compatibility", value: "Confirm before purchase" }],
     brochure: "", whatsapp: salesWhatsApp,
   },
 ];
