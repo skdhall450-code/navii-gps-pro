@@ -43,6 +43,14 @@ export const products = [
     href: "/products/bt50-vehicle-gps-tracker",
   },
   {
+    name: "GX03 GPS Tracker",
+    href: "/products/gx03-gps-tracker",
+  },
+  {
+    name: "S15 Wireless Magnetic GPS",
+    href: "/products/s15-wireless-magnetic-gps-tracker",
+  },
+  {
     name: "EV02 GPS Tracker",
     href: "/products/ev02-gps-tracker",
   },
