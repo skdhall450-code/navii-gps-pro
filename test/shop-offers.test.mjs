@@ -103,8 +103,8 @@ test('final payable rounds to nearest rupee without altering GST or components',
   for(const offer of shopOffers)for(const variant of offer.variants){
     const price=getCompleteShopPrice(variant.baseInr,offer.chargePolicy);
     const text=new URL(getShopEnquiryUrl(offer,variant)).searchParams.get('text');
-    assert.ok(text.includes(`Final payable: INR ${(price.payablePaise/100).toFixed(2)}`));
-    assert.ok(text.includes(offer.chargePolicy==='shipping-only'?'Round-off: +INR 0.00':'Round-off: -INR 0.20'));
+    assert.ok(text.includes(`Estimated final payable: INR ${(price.payablePaise/100).toFixed(2)}`));
+    assert.ok(text.includes(offer.chargePolicy==='shipping-only'?'Estimated round-off: +INR 0.00':'Estimated round-off: -INR 0.20'));
   }
 });
 
