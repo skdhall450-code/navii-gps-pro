@@ -22,7 +22,7 @@ require.extensions['.tsx'] = require.extensions['.ts'] = (module, filename) => {
 const { default: FAQ } = require('../components/contact/faq/ContactFAQ.tsx');
 const { default: Specifications } = require('../components/products/details/ProductSpecifications.tsx');
 const { products } = require('../components/products/data/productsData.ts');
-const { default: ProductPage } = require('../app/products/[slug]/page.tsx');
+const { default: ProductPage, generateMetadata } = require('../app/products/[slug]/page.tsx');
 const render = (Component, props) => renderToStaticMarkup(React.createElement(Component, props));
 const jsonLdDocuments = html => [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(match => JSON.parse(match[1]));
 const schemas = html => jsonLdDocuments(html).flatMap(data => data['@graph'] || (Array.isArray(data) ? data : [data]));
@@ -118,6 +118,9 @@ test('GX03 and S15 have separate model-specific metadata, FAQ schema and explici
     assert.ok(faq && faq.mainEntity.length === 4, slug);
     assert.ok(faq.mainEntity.some(item => item.name === faqPart), slug);
     assert.ok(html.includes(titlePart), `Unique visible product heading includes ${titlePart}`);
+    const metadata = await generateMetadata({ params: Promise.resolve({ slug }) });
+    assert.ok(metadata.title.includes(titlePart), `Unique SEO title includes ${titlePart}`);
+    assert.equal(metadata.alternates.canonical, 'https://naviigps.com/products/' + slug);
     assert.match(html, /Airtel SIM, GPS software\/platform and shipping\/handling are extra charges/);
     assert.match(html, /\/shop-now/);
   }
