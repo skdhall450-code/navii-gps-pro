@@ -710,3 +710,12 @@ Resume this ledger and inspect open PRs before choosing a batch. Publishing a gu
 - [x] Add depot, subdivision/block, route and stale-location dispatch planning guidance without claiming local installation, service coverage or network guarantees.
 - [x] Extend the Home Chromium suite with Patna mobile/no-JS checks at 320px and 390px for canonical, district accuracy, exact area chips, schema, FAQs and Bihar navigation.
 - [ ] Required CI and production publication are pending; do not claim the page is live with these changes until the PR passes and is merged.
+
+
+## 2026-12-02 Patna release and product SEO batch
+
+- PR [#152](https://github.com/skdhall450-code/navii-gps-pro/pull/152) merged after exact-head workflow [#516](https://github.com/skdhall450-code/navii-gps-pro/actions/runs/46797400584) passed. Merge SHA: `fa8010196a483c0b41c25f574271960b977a01b6`.
+- Vercel production deployment for the exact merge SHA reached READY and listed `naviigps.com` as an alias. Direct live URL retrieval is still not confirmed; do not claim Google indexing/ranking.
+- Product SEO review branch: `seo/g17-bt50-gx03-wireless-product-promotion-20261202`. It adds canonical GX03 and S15 detail routes, distinct FAQs, product navigation and explicit price disclosures. GX03 protocol/power and S15 battery/runtime/charging remain confirmation-only until exact device datasheets/photos are supplied.
+- Shop Now and WhatsApp enquiry copy now identifies Airtel SIM, GPS software/platform and shipping/handling as additional charges separate from device price; combined totals are estimates requiring confirmation. Keep source device prices unchanged.
+- This product batch is not yet merged or deployed. Full exact-head CI, rendered SEO audit and browser/mobile tests are required before merge.
