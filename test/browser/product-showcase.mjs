@@ -54,6 +54,15 @@ try {
   await page.getByRole('link', { name: 'View Details', exact: true }).click();
   await page.waitForURL('**/products/g17-gps-tracker');
   await page.goBack({ waitUntil: 'networkidle' });
+  await page.getByRole('searchbox').fill('GX03');
+  assert.equal(await page.locator('#product-catalog article').count(), 1);
+  await page.getByRole('link', { name: 'View Details', exact: true }).click();
+  await page.waitForURL('**/products/gx03-gps-tracker');
+  assert.match(await page.locator('h1').textContent(), /GX03 GPS Tracker/);
+  await page.goto(base + '/products/s15-wireless-magnetic-gps-tracker', { waitUntil: 'networkidle' });
+  assert.match(await page.locator('h1').textContent(), /S15 Wireless Magnetic GPS Tracker/);
+  assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'), 'https://naviigps.com/products/s15-wireless-magnetic-gps-tracker');
+  await page.goto(base + '/products', { waitUntil: 'networkidle' });
   await page.getByRole('searchbox').fill('');
   assert.equal(await page.locator('#product-catalog article').count(), originalCount);
   for (const width of [320, 390, 768]) {
