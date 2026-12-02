@@ -103,3 +103,22 @@ test('school bus software and deployment routes retain separate canonicals and d
   assert.match(html, /request a demonstration before promising it to families/);
   assert.doesNotMatch(html, /Parent access requires separate configuration/);
 });
+
+test('GX03 and S15 have separate model-specific metadata, FAQ schema and explicit extra-charge disclosure', async () => {
+  for (const [slug, titlePart, faqPart] of [
+    ['gx03-gps-tracker', 'GX03 GPS Tracker', 'Which protocol does GX03 use?'],
+    ['s15-wireless-magnetic-gps-tracker', 'S15 Wireless Magnetic GPS Tracker', 'How long does the S15 battery last?'],
+  ]) {
+    const html = renderToStaticMarkup(await ProductPage({ params: Promise.resolve({ slug }) }));
+    const graph = schemas(html);
+    const product = graph.find(item => item['@type'] === 'Product');
+    const faq = graph.find(item => item['@type'] === 'FAQPage');
+    assert.ok(product, slug);
+    assert.equal(product.image, undefined, 'Do not publish unverified product imagery');
+    assert.ok(faq && faq.mainEntity.length === 4, slug);
+    assert.ok(faq.mainEntity.some(item => item.name === faqPart), slug);
+    assert.match(html, new RegExp(titlePart.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
+    assert.match(html, /Airtel SIM, GPS software\/platform and shipping\/handling are extra charges/);
+    assert.match(html, /\/shop-now/);
+  }
+});
