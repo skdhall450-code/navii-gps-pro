@@ -22,7 +22,7 @@ export const shopOffers: ShopOffer[] = [
     variants: [{ id: "device", label: "Device price", baseInr: 1200 }],
   },
   {
-    id: "gx03", name: "GX03 GPS", category: "GPS device", mrpInr: 3500,
+    id: "gx03", name: "GX03 GPS", category: "GPS device", mrpInr: 3500, productHref: "/products/gx03-gps-tracker",
     variants: [{ id: "device", label: "Device price", baseInr: 1500 }],
   },
   {
@@ -31,7 +31,7 @@ export const shopOffers: ShopOffer[] = [
     variants: [{ id: "device", label: "Device price", baseInr: 1500 }],
   },
   {
-    id: "s15", name: "S-15 Magnetic GPS", category: "Wireless GPS", mrpInr: 5600,
+    id: "s15", name: "S-15 Magnetic GPS", category: "Wireless GPS", mrpInr: 5600, productHref: "/products/s15-wireless-magnetic-gps-tracker",
     variants: [{ id: "device", label: "Device price", baseInr: 3000 }],
   },
   {
@@ -73,7 +73,7 @@ export function getShopEnquiryUrl(offer: ShopOffer, variant: ShopOffer["variants
   const price = getCompleteShopPrice(variant.baseInr, offer.chargePolicy);
   const money = (paise: number) => `INR ${(paise / 100).toFixed(2)}`;
   const chargeSummary = price.charges.map(charge => `${charge.label}: ${money(charge.basePaise)} + GST ${money(charge.gstPaise)}`).join("; ");
-  const message = `Hello NAVII GPS, I am interested in ${offer.name} (${variant.label}). Device: ${money(price.device.basePaise)} + GST ${money(price.device.gstPaise)}. ${chargeSummary}. Total including 18% GST and these charges: ${money(price.totalPaise)}. Round-off: ${price.roundOffPaise < 0 ? "-" : "+"}${money(Math.abs(price.roundOffPaise))}. Final payable: ${money(price.payablePaise)}. Please confirm availability, exact service/validity inclusions, installation charges and final order details. No payment has been made.`;
+  const message = `Hello NAVII GPS, I am interested in ${offer.name} (${variant.label}). Device price (excluding GST): ${money(price.device.basePaise)}. Device GST: ${money(price.device.gstPaise)}. Additional charges, separate from the device price: ${chargeSummary}. Estimated combined amount for these listed line items including GST: ${money(price.totalPaise)}. Estimated round-off: ${price.roundOffPaise < 0 ? "-" : "+"}${money(Math.abs(price.roundOffPaise))}. Estimated total: ${money(price.payablePaise)}. SIM, software/platform and shipping/handling are extra and are not included in the device price. Please confirm current extra charges, availability, service/validity inclusions, installation charges and final order details. No payment has been made.`;
 
   return `https://wa.me/${SHOP_WHATSAPP}?text=${encodeURIComponent(message)}`;
 }
