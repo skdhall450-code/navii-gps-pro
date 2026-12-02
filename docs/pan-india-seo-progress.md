@@ -188,3 +188,11 @@ For every batch record changed canonical URLs, source dates, tests, merge SHA, e
 - [x] Added dedicated mobile/no-JS browser checks for Patna at 320px and 390px, including area labels, district-boundary wording, canonical, structured data, FAQ and Bihar navigation.
 - [ ] Await exact-head CI, source SEO/lint/build, full rendered audit and all Chromium suites. Do not merge or publish until every required check passes.
 - [ ] Next after Patna: assess the existing Odisha city/state content, then Jharkhand and West Bengal; do not add thin duplicate URLs. Keep all five northern priority locations and existing canonicals. International expansion remains on hold.
+
+
+## 2026-12-02 Patna city guide published
+
+- [x] PR [#152](https://github.com/skdhall450-code/navii-gps-pro/pull/152) merged after exact-head CI run [#516](https://github.com/skdhall450-code/navii-gps-pro/actions/runs/46797400584) passed source SEO, lint, regression tests, QR verification, production build, rendered SEO audit and all Chromium suites.
+- [x] Production merge commit: `fa8010196a483c0b41c25f574271960b977a01b6`. Vercel production deployment reached READY with `naviigps.com` alias attached.
+- [ ] Direct live HTTP verification of the Patna URL remains unconfirmed; deployment alias/READY is not a claim of Google indexing or ranking.
+- [ ] Next batch: G17, BT-50, GX03 and S15 Wireless product promotion. Keep device price separate from GST, Airtel SIM, GPS software/platform and shipping/handling charges. Do not invent GX03 protocol or S15 battery/runtime specifications; model pages should request confirmation for exact supplied units. International expansion remains on hold.
