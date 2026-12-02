@@ -5,7 +5,7 @@ import type { Product } from "../data/productsData";
 import styles from "../product-showcase.module.css";
 
 export default function ProductCard({ product }: { product: Product }) {
-  const enquiryUrl = `https://wa.me/${product.whatsapp}?text=${encodeURIComponent(`Hello NAVII GPS, I am interested in ${product.name}. Please share price, availability and installation details.`)}`;
+  const enquiryUrl = `https://wa.me/${product.whatsapp}?text=${encodeURIComponent(`Hello NAVII GPS, I am interested in ${product.name}. Please share device price, additional SIM/software/shipping charges, availability and installation details.`)}`;
   const brochureRequestUrl = `https://wa.me/${product.whatsapp}?text=${encodeURIComponent(`Hello NAVII GPS, please share the latest brochure and specifications for ${product.name}.`)}`;
   return (
     <article className={styles.card}>
