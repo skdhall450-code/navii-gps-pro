@@ -30,11 +30,6 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const isBT50 = product.slug === "bt50-vehicle-gps-tracker";
   const isGX03 = product.slug === "gx03-gps-tracker";
   const isS15 = product.slug === "s15-wireless-magnetic-gps-tracker";
-  const shopOffer = shopOffers.find((offer) => offer.productHref === `/products/${product.slug}`);
-  const devicePrice = shopOffer?.variants[0]?.baseInr;
-  const isBT50 = product.slug === "bt50-vehicle-gps-tracker";
-  const isGX03 = product.slug === "gx03-gps-tracker";
-  const isS15 = product.slug === "s15-wireless-magnetic-gps-tracker";
   const isAIDashCamera = product.slug === "ai-dash-camera";
   const isFuelSensor = product.slug === "fuel-monitoring-sensor";
   const isSmartELock = product.slug === "smart-e-lock";
@@ -95,6 +90,11 @@ export default async function ProductDetailsPage({ params }: PageProps) {
   if (!product) notFound();
   const productUrl = `https://naviigps.com/products/${product.slug}`;
   const isG17 = product.slug === "g17-gps-tracker";
+  const isBT50 = product.slug === "bt50-vehicle-gps-tracker";
+  const isGX03 = product.slug === "gx03-gps-tracker";
+  const isS15 = product.slug === "s15-wireless-magnetic-gps-tracker";
+  const shopOffer = shopOffers.find((offer) => offer.productHref === `/products/${product.slug}`);
+  const devicePrice = shopOffer?.variants[0]?.baseInr;
   const breadcrumbStructuredData = { "@context": "https://schema.org", "@type": "BreadcrumbList", "@id": `${productUrl}#breadcrumb`, itemListElement: [
     { "@type": "ListItem", position: 1, name: "Home", item: "https://naviigps.com/" },
     { "@type": "ListItem", position: 2, name: "Products", item: "https://naviigps.com/products" },
