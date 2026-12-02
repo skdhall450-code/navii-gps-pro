@@ -700,3 +700,13 @@ Resume this ledger and inspect open PRs before choosing a batch. Publishing a gu
 
 - Existing international routes remain configured with `internationalSeoEnabled = true`; no new international URLs were added in this batch and the shared switch was not changed. The international hold applies to further expansion, not deindexing previously approved pages.
 - Live Chandigarh page retrieval displays “Call +91 77173 94007”, which is the WhatsApp channel. Owner-correct routing is calling +91 88997 29705 and WhatsApp +91 77173 94007. Draft [PR #145](https://github.com/skdhall450-code/navii-gps-pro/pull/145) already contains a channel-routing correction and its own CI passed, but it remains draft, preview/production deployment-disabled and based on an older main commit. It was not rebased, merged or deployed during this SEO run; handle it as a separate public contact-data correction after current-main reconciliation.
+
+
+## 2026-11-30 Patna district-accurate city guide
+
+- [x] Preserve the existing `/gps-tracker/patna` canonical; no new route or alias.
+- [x] Correct Patna's displayed operating areas to Patliputra, Danapur, Phulwari Sharif, Bihta, Barh and Fatuha. Hajipur is removed from the Patna area list because the Vaishali district portal identifies it as Vaishali district headquarters.
+- [x] Add official district context: Patna has six subdivisions and 23 blocks; PMAA's Zonal Development Plan lists separate planning zones including Patna Urban, Danapur, Maner, Bihta, Naubatpur and Fatuha. Sources: https://patna.nic.in/subdivision-blocks/ ; https://pmaa.bihar.gov.in/zonal-development-plan ; https://vaishali.nic.in/about-district/
+- [x] Add depot, subdivision/block, route and stale-location dispatch planning guidance without claiming local installation, service coverage or network guarantees.
+- [x] Extend the Home Chromium suite with Patna mobile/no-JS checks at 320px and 390px for canonical, district accuracy, exact area chips, schema, FAQs and Bihar navigation.
+- [ ] Required CI and production publication are pending; do not claim the page is live with these changes until the PR passes and is merged.
