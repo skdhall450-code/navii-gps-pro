@@ -186,7 +186,7 @@ For every batch record changed canonical URLs, source dates, tests, merge SHA, e
 - [x] Corrected the existing area chips: removed Hajipur from Patna localities and replaced it with Barh and Fatuha. Vaishali District Administration identifies Hajipur as Vaishali district headquarters, not Patna (https://vaishali.nic.in/about-district/).
 - [x] Added a local operational planning note covering depot/subdivision/block/route context, and explicitly distinguishes Hajipur as a separate cross-district operating point. No NAVII local-office, fitting, network or service-availability promise.
 - [x] Added dedicated mobile/no-JS browser checks for Patna at 320px and 390px, including area labels, district-boundary wording, canonical, structured data, FAQ and Bihar navigation.
-- [ ] Await exact-head CI, source SEO/lint/build, full rendered audit and all Chromium suites. Do not merge or publish until every required check passes.
+- [x] Exact-head CI, source SEO/lint/build, full rendered audit and all Chromium suites passed in run #516; PR #152 merged and production deployment reached READY (merge SHA recorded below).
 - [ ] Next after Patna: assess the existing Odisha city/state content, then Jharkhand and West Bengal; do not add thin duplicate URLs. Keep all five northern priority locations and existing canonicals. International expansion remains on hold.
 
 
