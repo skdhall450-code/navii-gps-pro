@@ -117,7 +117,7 @@ test('GX03 and S15 have separate model-specific metadata, FAQ schema and explici
     assert.equal(product.image, undefined, 'Do not publish unverified product imagery');
     assert.ok(faq && faq.mainEntity.length === 4, slug);
     assert.ok(faq.mainEntity.some(item => item.name === faqPart), slug);
-    assert.match(html, new RegExp(titlePart.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
+    assert.ok(html.includes(titlePart), `Unique visible product heading includes ${titlePart}`);
     assert.match(html, /Airtel SIM, GPS software\/platform and shipping\/handling are extra charges/);
     assert.match(html, /\/shop-now/);
   }
