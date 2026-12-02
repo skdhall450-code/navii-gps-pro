@@ -53,7 +53,7 @@ test('each WhatsApp enquiry uses its exact model, variant and correct GST total'
       assert.ok(text.includes('Airtel SIM · 12 months: INR 540.00 + GST INR 97.20'));
       assert.ok(text.includes('Software platform fee: INR 150.00 + GST INR 27.00'));
     }
-    assert.match(text,/confirm availability, exact service\/validity inclusions, installation charges/);
+    assert.match(text,/confirm current extra charges, availability, service\/validity inclusions, installation charges/);
   }
 });
 test('invalid price inputs fail safely', () => {
