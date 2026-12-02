@@ -52,7 +52,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const seoDescription = isG17
     ? "G17 GPS Tracker for cars, trucks, buses and commercial fleets with real-time GPS tracking, ignition monitoring, route history, geofencing and fleet alerts."
     : isBT50
-      ? "BT50 vehicle GPS tracker with 9V-90V input for location monitoring, route history, geofencing and fleet tracking with NAVII GPS."
+      ? "BT50 vehicle GPS tracker with 9V-90V input and wired installation. Confirm protocol and platform compatibility for the exact supplied unit before ordering."
       : isGX03
         ? "Explore the NAVII GX03 GPS tracking device. Confirm protocol, power, installation and platform compatibility for your exact unit before ordering."
         : isS15
