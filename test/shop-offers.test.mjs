@@ -25,9 +25,13 @@ test('AIS 140 has distinct validity options and no invented MRP', () => {
   assert.equal(getShopOfferPrice(5000).totalPaise,590000);
   assert.equal(getShopOfferPrice(6500).totalPaise,767000);
 });
-test('GX03 is not GS900 and unverified product photos/spec links are absent', () => {
+test('GX03 and S15 have separate model-specific canonical detail pages without invented product photos', () => {
   assert.notEqual(byId('gx03').id,byId('gs900').id);
-  for (const id of ['gx03','s15','ais140','obd','ai-dashcam','non-ai-dashcam']) {
+  for (const [id,href] of [['gx03','/products/gx03-gps-tracker'],['s15','/products/s15-wireless-magnetic-gps-tracker']]) {
+    assert.equal(byId(id).image,undefined);
+    assert.equal(byId(id).productHref,href);
+  }
+  for (const id of ['ais140','obd','ai-dashcam','non-ai-dashcam']) {
     assert.equal(byId(id).image,undefined);
     assert.equal(byId(id).productHref,undefined);
   }
@@ -41,6 +45,8 @@ test('each WhatsApp enquiry uses its exact model, variant and correct GST total'
     assert.ok(text.includes(offer.name)); assert.ok(text.includes(variant.label));
     assert.ok(text.includes(`INR ${(getCompleteShopPrice(variant.baseInr,offer.chargePolicy).totalPaise/100).toFixed(2)}`));
     assert.ok(text.includes('Shipping & handling: INR 250.00 + GST INR 45.00'));
+    assert.ok(text.includes('additional charges, separate from the device price'));
+    assert.ok(text.includes('are not included in the device price'));
     if(offer.chargePolicy==='shipping-only') {
       assert.doesNotMatch(text,/Airtel SIM|Software platform fee/);
     }else{
@@ -80,7 +86,9 @@ test('two-year AIS validity does not silently double the 12-month SIM or platfor
   const two=getCompleteShopPrice(offer.variants[1].baseInr);
   assert.deepEqual(one.charges,two.charges);
   const cards=fs.readFileSync('components/shop/ShopOffers.tsx','utf8');
-  assert.match(cards,/SIM shown covers 12 months only/);
+  assert.match(cards,/SIM line item covers 12 months only/);
+  assert.match(cards,/additional line items, separate from the device price/);
+  assert.match(cards,/not included in the device price/);
   assert.match(cards,/Confirm platform coverage/);
 });
 
