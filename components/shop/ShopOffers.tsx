@@ -14,7 +14,7 @@ export default function ShopOffers() {
             <p className={styles.eyebrow}>THE NAVII COLLECTION</p>
             <h2 id="device-offers-title">Your device. Clear pricing.</h2>
           </div>
-          <p>Choose your model below. See device prices, 18% GST and shipping/handling clearly. GPS, OBD and AIS offers also include the listed SIM and platform charges; dash cam offers add shipping/handling only.</p>
+          <p>Choose your model below. Device prices are shown separately from GST and additional charges. Airtel SIM, GPS software/platform and shipping/handling are extra; they are not included in the device price.</p>
         </div>
         <div className={styles.grid}>
           {shopOffers.map((offer) => (
@@ -62,7 +62,7 @@ export default function ShopOffers() {
         </div>
         <div className={styles.note}>
           <Package size={22} aria-hidden="true" />
-          <p>Final payable is rounded to the nearest rupee, with the adjustment shown separately. All offers include 18% GST and ₹250 shipping/handling before GST. GPS, OBD and AIS offers also include Airtel SIM at ₹45 × 12 months and a ₹150 software platform fee before GST. Dash cam prices do not include any SIM or platform charge. Installation is not included; confirm charges before ordering. AIS 140 validity is the selected device/service offer, while the SIM shown covers 12 months only. Confirm platform coverage, activation requirements and renewal terms before ordering.</p>
+          <p>Device price is exclusive of applicable GST. Airtel SIM, GPS software/platform and shipping/handling are additional line items, separate from the device price; the breakdown below is an estimate and must be confirmed before ordering. Installation is extra unless separately quoted. Dash cam offers use the shipping-only policy shown. AIS 140 validity is the selected device/service option, while the SIM line item covers 12 months only. Confirm platform coverage, activation requirements, service validity and all current charges before payment.</p>
         </div>
       </div>
     </section>
