@@ -719,3 +719,12 @@ Resume this ledger and inspect open PRs before choosing a batch. Publishing a gu
 - Product SEO review branch: `seo/g17-bt50-gx03-wireless-product-promotion-20261202`. It adds canonical GX03 and S15 detail routes, distinct FAQs, product navigation and explicit price disclosures. GX03 protocol/power and S15 battery/runtime/charging remain confirmation-only until exact device datasheets/photos are supplied.
 - Shop Now and WhatsApp enquiry copy now identifies Airtel SIM, GPS software/platform and shipping/handling as additional charges separate from device price; combined totals are estimates requiring confirmation. Keep source device prices unchanged.
 - This product batch is not yet merged or deployed. Full exact-head CI, rendered SEO audit and browser/mobile tests are required before merge.
+
+
+## 2026-12-03 GPS product SEO continuation
+
+PR #153 proposes focused promotion for G17, BT-50, GX03 and S15 Wireless while preserving existing G17/BT-50 canonicals and adding GX03/S15 detail routes only because dedicated detail records were absent. Keep model-specific title, description, visible FAQ and matching structured data aligned. Keep Shop Now, product catalogue, Mega Menu, footer, internal links and WhatsApp enquiry paths consistent. Never invent unverified protocol, voltage, firmware, battery runtime, capacity, charging method, reporting interval, certification or product imagery. Confirm exact supplied-unit compatibility before purchase.
+
+Owner-supplied device prices (before applicable GST): G17 ₹1,200; BT-50 ₹1,200; GX03 ₹1,500; S15 Wireless ₹3,000. Device price is separate from Airtel SIM, GPS software/platform and shipping/handling; display each extra and applicable GST as separate line items, never as included in hardware price. Existing shop source-of-truth charges are Airtel SIM ₹45 x 12 months, platform ₹150 and shipping/handling ₹250 before GST; confirm final current quote before payment. Do not alter those values without new owner-approved source data.
+
+PR #153 first CI run found root JSON-LD telephone fields still using the WhatsApp number. The PR branch corrects Organization/LocalBusiness and both ContactPoint telephone fields to +91 88997 29705; WhatsApp remains +91 77173 94007. Treat the correction as pending until exact-head CI passes. Search/web live snapshots show stale homepage/footer and Shop Now copy alongside a current Contact page; crawl snapshots are not uniform and do not by themselves prove deployment failure. Recheck exact live pages after release.
