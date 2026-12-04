@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, MessageCircle, Package } from "lucide-react";
 import { formatInrPaise } from "@/lib/product-pricing";
-import { getShopEnquiryUrl, getCompleteShopPrice, shopOffers, SHOP_GST_PERCENT } from "@/lib/shop-offers";
+import { getShopEnquiryUrl, getShopOfferPrice, shopOffers, SHOP_GST_PERCENT } from "@/lib/shop-offers";
 import styles from "./shop-offers.module.css";
 
 export default function ShopOffers() {
@@ -14,14 +14,14 @@ export default function ShopOffers() {
             <p className={styles.eyebrow}>THE NAVII COLLECTION</p>
             <h2 id="device-offers-title">Your device. Clear pricing.</h2>
           </div>
-          <p>Choose your model below. Device prices are shown separately from GST and additional charges. Airtel SIM, GPS software/platform and shipping/handling are extra; they are not included in the device price.</p>
+          <p>Choose your model below. Device prices are shown separately from applicable GST. SIM, GPS software/platform, shipping/handling and installation are extra charges, quoted separately after order requirements are confirmed.</p>
         </div>
         <div className={styles.grid}>
           {shopOffers.map((offer) => (
             <article key={offer.id} id={offer.id} data-offer={offer.id} className={styles.card}>
               <div className={styles.stage}>
                 {offer.image ? (
-                  <Image src={offer.image} alt={`${offer.name} device`} width={440} height={330} sizes="(max-width: 767px) 100vw, (max-width: 1199px) 50vw, 33vw" className={styles.image} />
+                  <Image src={offer.image} alt={offer.name + " device"} width={440} height={330} sizes="(max-width: 767px) 100vw, (max-width: 1199px) 50vw, 33vw" className={styles.image} />
                 ) : (
                   <div className={styles.placeholder}>
                     <Package aria-hidden="true" size={36} strokeWidth={1.25} />
@@ -34,26 +34,22 @@ export default function ShopOffers() {
               <div className={styles.body}>
                 <div className={styles.titleRow}>
                   <h3>{offer.name}</h3>
-                  {offer.productHref && <Link href={offer.productHref} aria-label={`View ${offer.name} specifications`} className={styles.details}><ArrowUpRight size={20} /></Link>}
+                  {offer.productHref && <Link href={offer.productHref} aria-label={"View " + offer.name + " specifications"} className={styles.details}><ArrowUpRight size={20} /></Link>}
                 </div>
                 {offer.mrpInr !== undefined && <p className={styles.mrp}>MRP <strong>{formatInrPaise(offer.mrpInr * 100)}</strong></p>}
                 <div className={styles.variants}>
                   {offer.variants.map((variant) => {
-                    const price = getCompleteShopPrice(variant.baseInr, offer.chargePolicy);
+                    const price = getShopOfferPrice(variant.baseInr);
                     return (
                       <div key={variant.id} data-variant={variant.id} className={styles.variant}>
                         <p className={styles.variantLabel}>{variant.label}</p>
-                        <p className={styles.price}>{formatInrPaise(price.device.basePaise)}<span>+ {SHOP_GST_PERCENT}% GST</span></p>
+                        <p className={styles.price}>{formatInrPaise(price.basePaise)}<span>+ {SHOP_GST_PERCENT}% GST</span></p>
                         <dl className={styles.breakdown}>
-                          <div><dt>Device GST ({SHOP_GST_PERCENT}%)</dt><dd>{formatInrPaise(price.device.gstPaise)}</dd></div>
-                          {price.charges.map(charge => <div key={charge.id}><dt>{charge.label}<small className={styles.feeTax}>{formatInrPaise(charge.basePaise)} + GST {formatInrPaise(charge.gstPaise)}</small></dt><dd>{formatInrPaise(charge.totalPaise)}</dd></div>)}
-                          <div><dt>Total incl. GST & charges</dt><dd>{formatInrPaise(price.totalPaise)}</dd></div>
-                          <div><dt>Round-off</dt><dd>{price.roundOffPaise < 0 ? "−" : "+"}{formatInrPaise(Math.abs(price.roundOffPaise))}</dd></div>
-                          <div className={styles.total}><dt>Final payable</dt><dd>{formatInrPaise(price.payablePaise)}</dd></div>
+                          <div><dt>Device GST ({SHOP_GST_PERCENT}%)</dt><dd>{formatInrPaise(price.gstPaise)}</dd></div>
                         </dl>
-                        <a href={getShopEnquiryUrl(offer, variant)} target="_blank" rel="noopener noreferrer" className={styles.enquire} aria-label={`Enquire about ${offer.name}, ${variant.label}`}><MessageCircle size={17} aria-hidden="true" /> Enquire on WhatsApp <ArrowUpRight size={16} aria-hidden="true" /></a>
+                        <p className={styles.noteText}>SIM, GPS software/platform, shipping/handling and installation are extra. Final charges will be quoted separately.</p>
+                        <a href={getShopEnquiryUrl(offer, variant)} target="_blank" rel="noopener noreferrer" className={styles.enquire} aria-label={"Enquire about " + offer.name + ", " + variant.label}><MessageCircle size={17} aria-hidden="true" /> Enquire on WhatsApp <ArrowUpRight size={16} aria-hidden="true" /></a>
                       </div>
-                    );
                   })}
                 </div>
               </div>
@@ -62,7 +58,7 @@ export default function ShopOffers() {
         </div>
         <div className={styles.note}>
           <Package size={22} aria-hidden="true" />
-          <p>Device price is exclusive of applicable GST. Airtel SIM, GPS software/platform and shipping/handling are additional line items, separate from the device price; the breakdown below is an estimate and must be confirmed before ordering. Installation is extra unless separately quoted. Dash cam offers use the shipping-only policy shown. AIS 140 validity is the selected device/service option, while the SIM line item covers 12 months only. Confirm platform coverage, activation requirements, service validity and all current charges before payment.</p>
+          <p>Device prices exclude applicable GST. SIM, GPS software/platform, shipping/handling and installation are additional charges, separate from the device price. No estimated combined total or final payable is displayed because these extra charges depend on the confirmed order requirements. Please request a current quotation before payment.</p>
         </div>
       </div>
     </section>
