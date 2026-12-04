@@ -50,6 +50,7 @@ export default function ShopOffers() {
                         <p className={styles.noteText}>SIM, GPS software/platform, shipping/handling and installation are extra. Final charges will be quoted separately.</p>
                         <a href={getShopEnquiryUrl(offer, variant)} target="_blank" rel="noopener noreferrer" className={styles.enquire} aria-label={"Enquire about " + offer.name + ", " + variant.label}><MessageCircle size={17} aria-hidden="true" /> Enquire on WhatsApp <ArrowUpRight size={16} aria-hidden="true" /></a>
                       </div>
+                    );
                   })}
                 </div>
               </div>
