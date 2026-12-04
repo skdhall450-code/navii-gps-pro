@@ -728,3 +728,10 @@ PR #153 proposes focused promotion for G17, BT-50, GX03 and S15 Wireless while p
 Owner-supplied device prices (before applicable GST): G17 ₹1,200; BT-50 ₹1,200; GX03 ₹1,500; S15 Wireless ₹3,000. Device price is separate from Airtel SIM, GPS software/platform and shipping/handling; display each extra and applicable GST as separate line items, never as included in hardware price. Existing shop source-of-truth charges are Airtel SIM ₹45 x 12 months, platform ₹150 and shipping/handling ₹250 before GST; confirm final current quote before payment. Do not alter those values without new owner-approved source data.
 
 PR #153 first CI run found root JSON-LD telephone fields still using the WhatsApp number. The PR branch corrects Organization/LocalBusiness and both ContactPoint telephone fields to +91 88997 29705; WhatsApp remains +91 77173 94007. Treat the correction as pending until exact-head CI passes. Search/web live snapshots show stale homepage/footer and Shop Now copy alongside a current Contact page; crawl snapshots are not uniform and do not by themselves prove deployment failure. Recheck exact live pages after release.
+
+
+## 2026-12-04 GX03 / S15 rendered metadata correction
+
+The first exact-head rendered audit for PR #153 identified two actionable issues on each new product route: inline title text duplicated the root `NAVII GPS INDIA` title-template suffix, and missing product photography caused page-level Open Graph/Twitter images to be omitted. The product routes now rely on the shared title template exactly once and fall back to the existing generic `/og-image.jpg` for social cards while keeping Product schema free of an invented product image. Do not fabricate model imagery. Confirm the next exact-head `npm run seo:audit` and mobile/social metadata tests pass before merging.
+
+Owner-supplied device prices remain unchanged and exclusive of applicable GST: G17 ₹1,200; BT-50 ₹1,200; GX03 ₹1,500; S15 ₹3,000. Airtel SIM, GPS software/platform and shipping/handling are separate additional charges. Installation and final payable amount require confirmation; do not imply these extras are included in the device price.
