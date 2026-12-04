@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const product = products.find((item) => item.slug === slug);
   if (!product) return { title: "Product Not Found", robots: { index: false, follow: false } };
   const productUrl = `https://naviigps.com/products/${product.slug}`;
-  const productImage = product.image ? `https://naviigps.com${product.image}` : undefined;
+  const productImage = product.image ? `https://naviigps.com${product.image}` : "https://naviigps.com/og-image.jpg";
   const isG17 = product.slug === "g17-gps-tracker";
   const isBT50 = product.slug === "bt50-vehicle-gps-tracker";
   const isGX03 = product.slug === "gx03-gps-tracker";
@@ -39,9 +39,9 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     : isBT50
       ? "BT50 Vehicle GPS Tracker | 9V-90V"
       : isGX03
-        ? "GX03 GPS Tracker | NAVII GPS"
+        ? "GX03 GPS Tracker"
         : isS15
-          ? "S15 Wireless Magnetic GPS Tracker | NAVII GPS"
+          ? "S15 Wireless Magnetic GPS Tracker"
           : isAIDashCamera
         ? "AI Dash Camera for Vehicles & Fleets"
         : isFuelSensor
