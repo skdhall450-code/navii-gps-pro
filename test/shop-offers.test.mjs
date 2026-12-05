@@ -5,7 +5,8 @@ import { shopOffers, getShopOfferPrice, getShopEnquiryUrl, SHOP_EXTRA_CHARGES, S
 const byId = id => shopOffers.find(offer => offer.id === id);
 
 test('owner device prices are ex-GST and GST is calculated independently', () => {
-  assert.equal(SHOP_GST_PERCENT, 18);\n  assert.deepEqual(SHOP_EXTRA_CHARGES,{airtelSim12MonthsInr:540,softwarePlatform12MonthsInr:150,shippingHandlingInr:250});
+  assert.equal(SHOP_GST_PERCENT, 18);
+  assert.deepEqual(SHOP_EXTRA_CHARGES, { airtelSim12MonthsInr: 540, softwarePlatform12MonthsInr: 150, shippingHandlingInr: 250 });
   for (const [id, base, gst, total] of [['g17',1200,216,1416],['bt50',1200,216,1416],['gx03',1500,270,1770],['gs900',1500,270,1770],['s15',3000,540,3540],['obd',2000,360,2360],['ai-dashcam',7000,1260,8260],['non-ai-dashcam',5000,900,5900]]) {
     assert.equal(byId(id).variants[0].baseInr, base);
     assert.deepEqual(getShopOfferPrice(base), {basePaise:base*100,gstPaise:gst*100,totalPaise:total*100});
