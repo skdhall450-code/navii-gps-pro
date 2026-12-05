@@ -41,11 +41,11 @@ test('WhatsApp enquiry lists device price and GST but quotes all extras separate
     assert.ok(message.includes('INR ' + (price.basePaise/100).toFixed(2)));
     assert.ok(message.includes('INR ' + (price.gstPaise/100).toFixed(2)));
     if (['g17','bt50','gx03','gs900','s15','obd','ais140'].includes(offer.id)) {
-      assert.match(message,/Airtel IoT SIM, 12 months INR 540\\.00 \\+ GST INR 97\\.20/);
-      assert.match(message,/NAVII GPS software\\/platform, 12 months INR 150\\.00 \\+ GST INR 27\\.00/);
-      assert.match(message,/shipping\\/handling INR 250\\.00 \\+ GST INR 45\\.00/);
+      assert.ok(message.includes('Airtel IoT SIM, 12 months INR 540.00 + GST INR 97.20'));
+      assert.ok(message.includes('NAVII GPS software/platform, 12 months INR 150.00 + GST INR 27.00'));
+      assert.ok(message.includes('shipping/handling INR 250.00 + GST INR 45.00'));
     } else {
-      assert.match(message,/Shipping\\/handling and installation are additional charges/);
+      assert.ok(message.includes('Shipping/handling and installation are additional charges'));
     }
     assert.match(message,/confirm current charges/);
     assert.doesNotMatch(message,/Estimated combined|Estimated final payable|Airtel SIM · 12 months|Software platform fee: INR 150|Shipping & handling: INR 250/);
