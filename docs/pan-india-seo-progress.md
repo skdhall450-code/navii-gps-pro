@@ -186,5 +186,42 @@ For every batch record changed canonical URLs, source dates, tests, merge SHA, e
 - [x] Corrected the existing area chips: removed Hajipur from Patna localities and replaced it with Barh and Fatuha. Vaishali District Administration identifies Hajipur as Vaishali district headquarters, not Patna (https://vaishali.nic.in/about-district/).
 - [x] Added a local operational planning note covering depot/subdivision/block/route context, and explicitly distinguishes Hajipur as a separate cross-district operating point. No NAVII local-office, fitting, network or service-availability promise.
 - [x] Added dedicated mobile/no-JS browser checks for Patna at 320px and 390px, including area labels, district-boundary wording, canonical, structured data, FAQ and Bihar navigation.
-- [ ] Await exact-head CI, source SEO/lint/build, full rendered audit and all Chromium suites. Do not merge or publish until every required check passes.
+- [x] Exact-head CI, source SEO/lint/build, full rendered audit and all Chromium suites passed in run #516; PR #152 merged and production deployment reached READY (merge SHA recorded below).
 - [ ] Next after Patna: assess the existing Odisha city/state content, then Jharkhand and West Bengal; do not add thin duplicate URLs. Keep all five northern priority locations and existing canonicals. International expansion remains on hold.
+
+
+## 2026-12-02 Patna city guide published
+
+- [x] PR [#152](https://github.com/skdhall450-code/navii-gps-pro/pull/152) merged after exact-head CI run [#516](https://github.com/skdhall450-code/navii-gps-pro/actions/runs/46797400584) passed source SEO, lint, regression tests, QR verification, production build, rendered SEO audit and all Chromium suites.
+- [x] Production merge commit: `fa8010196a483c0b41c25f574271960b977a01b6`. Vercel production deployment reached READY with `naviigps.com` alias attached.
+- [ ] Direct live HTTP verification of the Patna URL remains unconfirmed; deployment alias/READY is not a claim of Google indexing or ranking.
+- [ ] Next batch: G17, BT-50, GX03 and S15 Wireless product promotion. Keep device price separate from GST, Airtel SIM, GPS software/platform and shipping/handling charges. Do not invent GX03 protocol or S15 battery/runtime specifications; model pages should request confirmation for exact supplied units. International expansion remains on hold.
+
+
+## 2026-12-03 continuation reconciliation
+
+- [x] Re-read current main, open PRs, state/UT route inventory, sitemap-generation notes, this ledger and `docs/seo-maintenance.md`. Current main is `fa8010196a483c0b41c25f574271960b977a01b6`; PR #152 (Patna) is merged into main. Its district-accurate guide retains `/gps-tracker/patna`; the former next-step checkbox above is superseded by the merged-main evidence.
+- [ ] Active next content backlog remains existing Odisha/Bhubaneswar, Jharkhand/Ranchi and West Bengal/Kolkata guides; preserve all five northern priority locations. Do not create duplicate city URLs without a reviewed gap.
+- [ ] Product promotion batch is under review in PR #153: G17, BT-50, GX03 and S15 Wireless. Existing canonical G17/BT-50 URLs remain; GX03 and S15 use distinct proposed product routes because the current product registry did not contain dedicated detail records. Owner-supplied device prices remain G17 ₹1,200, BT-50 ₹1,200, GX03 ₹1,500 and S15 ₹3,000, exclusive of applicable GST. Airtel SIM, GPS software/platform and shipping/handling are separate extra line items, not included in device price. The current shop offer source lists SIM ₹45 x 12 months, platform ₹150 and shipping/handling ₹250 before GST; final quote/charges must be confirmed before payment.
+- [ ] No invented GX03 protocol/power/features or S15 runtime/capacity/charging/reporting interval. Product imagery is not fabricated; missing owner images use an explicit image-available-on-request placeholder. Confirm exact supplied-unit compatibility before ordering.
+- [ ] PR #153 initial hosted CI exposed a real source-of-truth mismatch: root Organization/LocalBusiness and ContactPoint JSON-LD still advertised the WhatsApp number as the telephone number. Updated all three schema telephone fields on the PR branch to owner-approved calling number +91 88997 29705; WhatsApp remains +91 77173 94007 in the enquiry configuration. New exact-head CI must pass before merge. No main change or production release from this product batch yet.
+- [ ] Live crawl samples read homepage, India hub, products, Shop Now, G17 and BT-50. Search/web snapshots are temporally inconsistent: the homepage/footer and Shop Now crawl still show older contact/pricing copy while the Contact page and India hub show the corrected sales number. GX03/S15, robots and sitemap could not be retrieved in this run. Treat these as observed crawl discrepancies/retrieval limits, not proof of an origin outage; repeat against the exact production deployment after release.
+- International expansion remains on hold for new work; do not change the existing approved international-indexing switch. No GSC Wizard. No backend, panel, database, GPS server, device or DNS changes.
+
+
+## 2026-12-04 product SEO validation follow-up
+
+- PR #153 remains open; exact current branch head before this follow-up was `e1bcb393596f4b1a1a93a199093524a4ed1256f2`. Its prior hosted rendered audit failed specifically because the new GX03 and S15 pages had titles that repeated the brand suffix already supplied by the root title template and had no social image when product photography was intentionally unavailable.
+- Follow-up commit `fe380fac5a8bb846cb7efdeaac5b2e5f8a832af3` removes the duplicated inline brand suffix and uses the existing generic `/og-image.jpg` as social-card fallback only; no product image is fabricated. Await exact-head CI before publication.
+- Keep source-of-truth device prices unchanged: G17 ₹1,200, BT-50 ₹1,200, GX03 ₹1,500, S15 ₹3,000, all exclusive of applicable GST. Airtel SIM, GPS software/platform and shipping/handling remain separate additional line items. No hardware capability claim added.
+- Next: verify product-page metadata and social previews in rendered audit, product/Shop Now browser journeys and all mobile checks. PR #153 must not merge until every required check passes.
+
+
+## 2026-12-05 live pricing audit and product batch correction
+
+- [x] Directly opened production `/shop-now` and `/products` on 5 Dec 2026. The current public Shop Now still displays the older combined package model: Airtel SIM, platform and shipping lines are added into a total/final amount and described as included in the offer. This conflicts with the owner instruction that the hardware price, applicable GST, Airtel SIM, platform and shipping/handling remain distinct line items. Production catalogue still shows seven featured products and does not expose GX03/S15 cards. Treat this as a confirmed live content mismatch, not a generic search snapshot.
+- [x] On PR #153, keep owner device prices unchanged (G17 ₹1,200; BT-50 ₹1,200; GX03 ₹1,500; S15 ₹3,000, all before applicable GST). Add separate reference charges to the source of truth: Airtel IoT SIM 12 months ₹540 + GST ₹97.20; NAVII GPS software/platform 12 months ₹150 + GST ₹27; shipping/handling ₹250 + GST ₹45. Do not calculate or display an aggregate order total; installation remains separately quoted. WhatsApp enquiries list the same itemized lines.
+- [x] Exact-head regression failure on 4 Dec was a source-level assertion colliding with explanatory wording that said no aggregate was shown. Reworded that sentence without changing the pricing policy, then strengthened tests to assert the actual separate SIM/platform/shipping and GST amounts. Latest branch commit at this documentation update: `80cd472e7fbb547cc37f166914ea9d98c282c3f9`; its hosted CI must pass before merge.
+- [ ] Product promotion is still not published. Preserve the current main and production until exact-head source SEO, lint, regressions, build, full rendered SEO audit, product/Home/Shop Chromium suites and Vercel deployment preview all pass. No production merge or IndexNow submission yet.
+- [ ] Live direct opens of new GX03/S15 routes, Patna, robots.txt and sitemap.xml failed in this web session; do not infer status/outage. Existing production Shop Now and Products pages were readable. Recheck the new routes and full sitemap after the exact deployment.
+- [ ] After #153 release, continue existing East India improvements (Odisha/Bhubaneswar, Jharkhand/Ranchi, West Bengal/Kolkata), while preserving Chandigarh, Dera Bassi, Mohali, Zirakpur and Kharar. International expansion remains on hold; no GSC Wizard, backend, panel, database, GPS server, device or DNS changes.

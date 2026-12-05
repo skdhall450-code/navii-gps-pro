@@ -43,6 +43,14 @@ export const products = [
     href: "/products/bt50-vehicle-gps-tracker",
   },
   {
+    name: "GX03 GPS Tracker",
+    href: "/products/gx03-gps-tracker",
+  },
+  {
+    name: "S15 Wireless Magnetic GPS",
+    href: "/products/s15-wireless-magnetic-gps-tracker",
+  },
+  {
     name: "EV02 GPS Tracker",
     href: "/products/ev02-gps-tracker",
   },
@@ -64,7 +72,7 @@ export const contactInfo = {
   company: "NAVII GPS INDIA (OPC) PVT LTD",
   address:
     "SCO 46, Barwala Road, Dera Bassi, Punjab – 140507, India",
-  phone: "+91 77173 94007",
+  phone: "+91 88997 29705",
   whatsapp: "+91 77173 94007",
   email: "helpline@naviigps.com",
   website: "www.naviigps.com",

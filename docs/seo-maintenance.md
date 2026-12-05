@@ -709,4 +709,36 @@ Resume this ledger and inspect open PRs before choosing a batch. Publishing a gu
 - [x] Add official district context: Patna has six subdivisions and 23 blocks; PMAA's Zonal Development Plan lists separate planning zones including Patna Urban, Danapur, Maner, Bihta, Naubatpur and Fatuha. Sources: https://patna.nic.in/subdivision-blocks/ ; https://pmaa.bihar.gov.in/zonal-development-plan ; https://vaishali.nic.in/about-district/
 - [x] Add depot, subdivision/block, route and stale-location dispatch planning guidance without claiming local installation, service coverage or network guarantees.
 - [x] Extend the Home Chromium suite with Patna mobile/no-JS checks at 320px and 390px for canonical, district accuracy, exact area chips, schema, FAQs and Bihar navigation.
-- [ ] Required CI and production publication are pending; do not claim the page is live with these changes until the PR passes and is merged.
+- [x] Required CI passed and PR #152 merged; production deployment reached READY on 2 Dec 2026. Direct live URL retrieval remains unconfirmed.
+
+
+## 2026-12-02 Patna release and product SEO batch
+
+- PR [#152](https://github.com/skdhall450-code/navii-gps-pro/pull/152) merged after exact-head workflow [#516](https://github.com/skdhall450-code/navii-gps-pro/actions/runs/46797400584) passed. Merge SHA: `fa8010196a483c0b41c25f574271960b977a01b6`.
+- Vercel production deployment for the exact merge SHA reached READY and listed `naviigps.com` as an alias. Direct live URL retrieval is still not confirmed; do not claim Google indexing/ranking.
+- Product SEO review branch: `seo/g17-bt50-gx03-wireless-product-promotion-20261202`. It adds canonical GX03 and S15 detail routes, distinct FAQs, product navigation and explicit price disclosures. GX03 protocol/power and S15 battery/runtime/charging remain confirmation-only until exact device datasheets/photos are supplied.
+- Shop Now and WhatsApp enquiry copy now identifies Airtel SIM, GPS software/platform and shipping/handling as additional charges separate from device price; combined totals are estimates requiring confirmation. Keep source device prices unchanged.
+- This product batch is not yet merged or deployed. Full exact-head CI, rendered SEO audit and browser/mobile tests are required before merge.
+
+
+## 2026-12-03 GPS product SEO continuation
+
+PR #153 proposes focused promotion for G17, BT-50, GX03 and S15 Wireless while preserving existing G17/BT-50 canonicals and adding GX03/S15 detail routes only because dedicated detail records were absent. Keep model-specific title, description, visible FAQ and matching structured data aligned. Keep Shop Now, product catalogue, Mega Menu, footer, internal links and WhatsApp enquiry paths consistent. Never invent unverified protocol, voltage, firmware, battery runtime, capacity, charging method, reporting interval, certification or product imagery. Confirm exact supplied-unit compatibility before purchase.
+
+Owner-supplied device prices (before applicable GST): G17 ₹1,200; BT-50 ₹1,200; GX03 ₹1,500; S15 Wireless ₹3,000. Device price is separate from Airtel SIM, GPS software/platform and shipping/handling; display each extra and applicable GST as separate line items, never as included in hardware price. Existing shop source-of-truth charges are Airtel SIM ₹45 x 12 months, platform ₹150 and shipping/handling ₹250 before GST; confirm final current quote before payment. Do not alter those values without new owner-approved source data.
+
+PR #153 first CI run found root JSON-LD telephone fields still using the WhatsApp number. The PR branch corrects Organization/LocalBusiness and both ContactPoint telephone fields to +91 88997 29705; WhatsApp remains +91 77173 94007. Treat the correction as pending until exact-head CI passes. Search/web live snapshots show stale homepage/footer and Shop Now copy alongside a current Contact page; crawl snapshots are not uniform and do not by themselves prove deployment failure. Recheck exact live pages after release.
+
+
+## 2026-12-04 GX03 / S15 rendered metadata correction
+
+The first exact-head rendered audit for PR #153 identified two actionable issues on each new product route: inline title text duplicated the root `NAVII GPS INDIA` title-template suffix, and missing product photography caused page-level Open Graph/Twitter images to be omitted. The product routes now rely on the shared title template exactly once and fall back to the existing generic `/og-image.jpg` for social cards while keeping Product schema free of an invented product image. Do not fabricate model imagery. Confirm the next exact-head `npm run seo:audit` and mobile/social metadata tests pass before merging.
+
+Owner-supplied device prices remain unchanged and exclusive of applicable GST: G17 ₹1,200; BT-50 ₹1,200; GX03 ₹1,500; S15 ₹3,000. Airtel SIM, GPS software/platform and shipping/handling are separate additional charges. Installation and final payable amount require confirmation; do not imply these extras are included in the device price.
+
+
+## 2026-12-05 GPS device price disclosure and live audit
+
+For G17, BT-50, GX03 and S15 Wireless, the owner-approved device prices remain ₹1,200, ₹1,200, ₹1,500 and ₹3,000 respectively, before applicable GST. Show device GST as its own line. For GPS tracker offers, show the following reference extras as separate rows and never add them into a combined total: Airtel IoT SIM for 12 months ₹540 + 18% GST ₹97.20; NAVII GPS software/platform for 12 months ₹150 + 18% GST ₹27; shipping/handling ₹250 + 18% GST ₹45. Installation is quoted separately. Confirm current charges and service/validity inclusions before payment. Dashcam offers must not inherit SIM/platform charges unless the owner approves them.
+
+Production audit on 5 December directly read /shop-now and /products: the current live Shop Now still displays the previous bundled package totals and final payable amounts; the live product catalogue still lists seven products and lacks GX03/S15 cards. This is a confirmed live content mismatch. PR #153 addresses the product promotion and price disclosure. It must remain unmerged until exact-head source SEO, lint, regression, production build, full rendered audit, product/Home/Shop browser suites and Vercel preview all pass. The initial CI source-level test failure was corrected; latest branch head at the time of this note is 3f8ac577cd356b77a3fe6f2ced7a3f458b5cfd4e, with CI pending.

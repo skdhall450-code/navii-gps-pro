@@ -30,6 +30,14 @@ export default function MegaMenu() {
               BT50 Vehicle GPS
             </Link>
 
+            <Link href="/products/gx03-gps-tracker" className={productLinkClass}>
+              GX03 GPS Tracker
+            </Link>
+
+            <Link href="/products/s15-wireless-magnetic-gps-tracker" className={productLinkClass}>
+              S15 Wireless Magnetic GPS
+            </Link>
+
             <Link
               href="/products/ev02-gps-tracker"
               className={productLinkClass}
