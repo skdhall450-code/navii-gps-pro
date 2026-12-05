@@ -5,7 +5,7 @@ import { shopOffers, getShopOfferPrice, getShopEnquiryUrl, SHOP_EXTRA_CHARGES, S
 const byId = id => shopOffers.find(offer => offer.id === id);
 
 test('owner device prices are ex-GST and GST is calculated independently', () => {
-  assert.equal(SHOP_GST_PERCENT, 18);
+  assert.equal(SHOP_GST_PERCENT, 18);\n  assert.deepEqual(SHOP_EXTRA_CHARGES,{airtelSim12MonthsInr:540,softwarePlatform12MonthsInr:150,shippingHandlingInr:250});
   for (const [id, base, gst, total] of [['g17',1200,216,1416],['bt50',1200,216,1416],['gx03',1500,270,1770],['gs900',1500,270,1770],['s15',3000,540,3540],['obd',2000,360,2360],['ai-dashcam',7000,1260,8260],['non-ai-dashcam',5000,900,5900]]) {
     assert.equal(byId(id).variants[0].baseInr, base);
     assert.deepEqual(getShopOfferPrice(base), {basePaise:base*100,gstPaise:gst*100,totalPaise:total*100});
@@ -40,8 +40,14 @@ test('WhatsApp enquiry lists device price and GST but quotes all extras separate
     assert.ok(message.includes(variant.label));
     assert.ok(message.includes('INR ' + (price.basePaise/100).toFixed(2)));
     assert.ok(message.includes('INR ' + (price.gstPaise/100).toFixed(2)));
-    assert.match(message,/SIM, GPS software\/platform, shipping\/handling and installation are additional charges/);
-    assert.match(message,/quoted separately/);
+    if (['g17','bt50','gx03','gs900','s15','obd','ais140'].includes(offer.id)) {
+      assert.match(message,/Airtel IoT SIM, 12 months INR 540\\.00 \\+ GST INR 97\\.20/);
+      assert.match(message,/NAVII GPS software\\/platform, 12 months INR 150\\.00 \\+ GST INR 27\\.00/);
+      assert.match(message,/shipping\\/handling INR 250\\.00 \\+ GST INR 45\\.00/);
+    } else {
+      assert.match(message,/Shipping\\/handling and installation are additional charges/);
+    }
+    assert.match(message,/confirm current charges/);
     assert.doesNotMatch(message,/Estimated combined|Estimated final payable|Airtel SIM · 12 months|Software platform fee: INR 150|Shipping & handling: INR 250/);
   }
 });
@@ -57,7 +63,7 @@ test('Shop Now does not display estimated combined totals or final payable', () 
   const cards=fs.readFileSync('components/shop/ShopOffers.tsx','utf8');
   assert.doesNotMatch(cards,/Total incl\. GST|Final payable|Estimated combined|round-off/i);
   assert.match(cards,/quoted separately/);
-  assert.match(cards,/No estimated combined total or final payable is displayed/);
+  assert.match(cards,/A complete order amount can be provided once these extra charges are confirmed/);
 });
 
 test('the catalogue contains nine offers and ten model/validity variants', () => {
