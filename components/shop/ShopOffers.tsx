@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, MessageCircle, Package } from "lucide-react";
 import { formatInrPaise } from "@/lib/product-pricing";
-import { getShopEnquiryUrl, getShopOfferPrice, shopOffers, SHOP_GST_PERCENT } from "@/lib/shop-offers";
+import { getShopEnquiryUrl, getShopOfferPrice, shopOffers, SHOP_EXTRA_CHARGES, SHOP_GST_PERCENT } from "@/lib/shop-offers";
 import styles from "./shop-offers.module.css";
 
 export default function ShopOffers() {
@@ -47,7 +47,14 @@ export default function ShopOffers() {
                         <dl className={styles.breakdown}>
                           <div><dt>Device GST ({SHOP_GST_PERCENT}%)</dt><dd>{formatInrPaise(price.gstPaise)}</dd></div>
                         </dl>
-                        <p className="mt-3 text-xs leading-6 text-slate-300">SIM, GPS software/platform, shipping/handling and installation are extra. Final charges will be quoted separately.</p>
+                        {["g17", "bt50", "gx03", "gs900", "s15", "obd", "ais140"].includes(offer.id) ? (
+                          <dl className={styles.breakdown}>
+                            <div><dt>Airtel IoT SIM · 12 months</dt><dd>{formatInrPaise(SHOP_EXTRA_CHARGES.airtelSim12MonthsInr * 100)} + GST {formatInrPaise(Math.round(SHOP_EXTRA_CHARGES.airtelSim12MonthsInr * 100 * SHOP_GST_PERCENT / 100))}</dd></div>
+                            <div><dt>NAVII GPS software/platform · 12 months</dt><dd>{formatInrPaise(SHOP_EXTRA_CHARGES.softwarePlatform12MonthsInr * 100)} + GST {formatInrPaise(Math.round(SHOP_EXTRA_CHARGES.softwarePlatform12MonthsInr * 100 * SHOP_GST_PERCENT / 100))}</dd></div>
+                            <div><dt>Shipping/handling</dt><dd>{formatInrPaise(SHOP_EXTRA_CHARGES.shippingHandlingInr * 100)} + GST {formatInrPaise(Math.round(SHOP_EXTRA_CHARGES.shippingHandlingInr * 100 * SHOP_GST_PERCENT / 100))}</dd></div>
+                          </dl>
+                        ) : null}
+                        <p className="mt-3 text-xs leading-6 text-slate-300">SIM, GPS software/platform and shipping/handling are separate from the device price. Installation is quoted separately. Confirm current charges before ordering.</p>
                         <a href={getShopEnquiryUrl(offer, variant)} target="_blank" rel="noopener noreferrer" className={styles.enquire} aria-label={"Enquire about " + offer.name + ", " + variant.label}><MessageCircle size={17} aria-hidden="true" /> Enquire on WhatsApp <ArrowUpRight size={16} aria-hidden="true" /></a>
                       </div>
                     );
