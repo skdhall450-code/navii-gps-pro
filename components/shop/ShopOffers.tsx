@@ -59,7 +59,7 @@ export default function ShopOffers() {
         </div>
         <div className={styles.note}>
           <Package size={22} aria-hidden="true" />
-          <p>Device prices exclude applicable GST. SIM, GPS software/platform, shipping/handling and installation are additional charges, separate from the device price. No estimated combined total or final payable is displayed because these extra charges depend on the confirmed order requirements. Please request a current quotation before payment.</p>
+          <p>Device prices exclude applicable GST. SIM, GPS software/platform, shipping/handling and installation are additional charges, separate from the device price. A complete order amount can be provided once these extra charges are confirmed against the order requirements. Please request a current quotation before payment.</p>
         </div>
       </div>
     </section>
