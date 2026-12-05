@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import fs from 'node:fs';
-import { shopOffers, getShopOfferPrice, getShopEnquiryUrl, SHOP_GST_PERCENT } from '../lib/shop-offers.ts';
+import { shopOffers, getShopOfferPrice, getShopEnquiryUrl, SHOP_EXTRA_CHARGES, SHOP_GST_PERCENT } from '../lib/shop-offers.ts';
 const byId = id => shopOffers.find(offer => offer.id === id);
 
 test('owner device prices are ex-GST and GST is calculated independently', () => {
