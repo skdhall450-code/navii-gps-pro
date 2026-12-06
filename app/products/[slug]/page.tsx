@@ -99,7 +99,8 @@ export default async function ProductDetailsPage({ params }: PageProps) {
   const isS15 = product.slug === "s15-wireless-magnetic-gps-tracker";
   const shopOffer = shopOffers.find((offer) => offer.productHref === `/products/${product.slug}`);
   const devicePrice = shopOffer?.variants[0]?.baseInr;
-  const chargeDisclosure = shopOffer?.chargePolicy === "shipping-only"
+  const isDashCamera = product.category.toLowerCase().includes("dash") || product.slug.includes("dash-camera");
+  const chargeDisclosure = isDashCamera
     ? "Shipping and handling are additional charges beyond the device price. SIM and GPS software/platform fees are not applied to this dash cam offer. Installation is extra unless separately quoted; confirm the final amount before ordering."
     : "Airtel SIM, GPS software/platform and shipping/handling are extra charges, separate from the device price. Installation, availability and final charges are confirmed before ordering.";
   const breadcrumbStructuredData = { "@context": "https://schema.org", "@type": "BreadcrumbList", "@id": `${productUrl}#breadcrumb`, itemListElement: [
