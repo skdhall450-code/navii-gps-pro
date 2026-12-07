@@ -55,7 +55,7 @@ async function verifyPublicPhone(page) {
     for (const script of scripts) visit(JSON.parse(script.textContent));
     return phones;
   });
-  assert.ok(schemaPhones.length > 0 && schemaPhones.every(phone => phone === '+917717394007'), 'Business schema agrees with call links');
+  assert.ok(schemaPhones.length > 0 && schemaPhones.every(phone => phone === '+918899729705'), 'Business schema agrees with call links');
 }
 async function verifyLocalMobileJourney() {
   const results = [];
