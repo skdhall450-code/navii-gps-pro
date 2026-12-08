@@ -9,11 +9,11 @@ import ShopOffers from "@/components/shop/ShopOffers";
 export const metadata: Metadata = {
   title: "Shop GPS Devices & Dash Cams | Model-wise Prices",
   description: "Explore NAVII GPS model-wise device prices, GST, Airtel SIM, platform and shipping charges, with AIS 140 validity options.",
-  alternates: { canonical: "https://naviigps.com/shop-now" },
+  alternates: { canonical: "https://shop.naviigps.com/" },
   openGraph: {
     title: "Shop NAVII GPS Devices | Model-wise Prices",
     description: "Compare GPS device and dash cam prices and AIS 140 validity options with clear GST and service-charge breakdowns.",
-    url: "https://naviigps.com/shop-now",
+    url: "https://shop.naviigps.com/",
     type: "website",
     images: [{ url: "/assets/products/bt50/main.png", alt: "NAVII BT-50 GPS device" }],
   },
