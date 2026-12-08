@@ -29,7 +29,7 @@ export default function ProductHero({ searchQuery, onSearchChange }: ProductHero
       <div className={styles.heroStage}>
         <div className={styles.heroStageInner}>
           <span className={styles.number}>THE COLLECTION / 01</span>
-          <Image src={featured.image} alt={featured.name} fill priority sizes="(max-width: 639px) 90vw, (max-width: 1279px) 45vw, 500px" />
+          <Image src={featured.image ?? "/assets/products/g17/main.png"} alt={featured.name} fill priority sizes="(max-width: 639px) 90vw, (max-width: 1279px) 45vw, 500px" />
         </div>
         <div className={styles.heroCaption}><div><span className={styles.category}>VEHICLE GPS</span><h2 className={styles.title}>G17 GPS Tracker</h2><p>GT06-compatible wired tracking</p></div><Link href={`/products/${featured.slug}`} className={styles.primary} aria-label="Explore G17 GPS Tracker"><ArrowRight size={20} aria-hidden="true" /></Link></div>
       </div>

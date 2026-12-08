@@ -29,7 +29,7 @@ try {
   const consent = page.getByRole('button', { name: 'Necessary Only', exact: true });
   if (await consent.isVisible()) await consent.click();
   const originalCount = await page.locator('#product-catalog article').count();
-  assert.equal(originalCount, 7);
+  assert.equal(originalCount, 9);
   assert.equal(await page.locator('h1').count(), 1);
   assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'), 'https://naviigps.com/products');
   for (const image of await page.locator('#product-catalog img').all()) {
@@ -39,6 +39,10 @@ try {
   await page.evaluate(() => window.scrollTo(0, 0));
   await page.screenshot({ path: 'test-results/product-browser/catalog-desktop-top.png' });
   await page.screenshot({ path: 'test-results/product-browser/catalog-desktop.png', fullPage: true });
+  await page.getByRole('button', { name: 'Wireless GPS', exact: true }).click();
+  assert.equal(await page.locator('#product-catalog article').count(), 1);
+  assert.match(await page.locator('#product-catalog article h3').textContent(), /S15 Wireless Magnetic GPS Tracker/);
+  await page.getByRole('button', { name: 'All Products', exact: true }).click();
   await page.getByRole('button', { name: 'AI Dashcam', exact: true }).click();
   assert.equal(await page.locator('#product-catalog article').count(), 1);
   await page.getByRole('button', { name: 'All Products', exact: true }).click();
@@ -54,6 +58,15 @@ try {
   await page.getByRole('link', { name: 'View Details', exact: true }).click();
   await page.waitForURL('**/products/g17-gps-tracker');
   await page.goBack({ waitUntil: 'networkidle' });
+  await page.getByRole('searchbox').fill('GX03');
+  assert.equal(await page.locator('#product-catalog article').count(), 1);
+  await page.getByRole('link', { name: 'View Details', exact: true }).click();
+  await page.waitForURL('**/products/gx03-gps-tracker');
+  assert.match(await page.locator('h1').textContent(), /GX03 GPS Tracker/);
+  await page.goto(base + '/products/s15-wireless-magnetic-gps-tracker', { waitUntil: 'networkidle' });
+  assert.match(await page.locator('h1').textContent(), /S15 Wireless Magnetic GPS Tracker/);
+  assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'), 'https://naviigps.com/products/s15-wireless-magnetic-gps-tracker');
+  await page.goto(base + '/products', { waitUntil: 'networkidle' });
   await page.getByRole('searchbox').fill('');
   assert.equal(await page.locator('#product-catalog article').count(), originalCount);
   for (const width of [320, 390, 768]) {
@@ -75,7 +88,10 @@ try {
   }
   await page.goto(base, { waitUntil: 'networkidle' });
   const home = page.locator('[aria-labelledby="home-products-heading"]');
-  assert.equal(await home.locator('article').count(), 7);
+  assert.equal(await home.locator('article').count(), 9);
+  assert.ok(await home.getByRole('link', { name: 'Learn More', exact: true }).count() >= 9);
+  assert.ok(await home.locator('h3').filter({ hasText: 'GX03 GPS Tracker' }).isVisible());
+  assert.ok(await home.locator('h3').filter({ hasText: 'S15 Wireless Magnetic GPS Tracker' }).isVisible());
   for (const image of await home.locator('img').all()) {
     await image.scrollIntoViewIfNeeded();
     await image.evaluate(image => image.decode());

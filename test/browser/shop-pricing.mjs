@@ -33,27 +33,40 @@ try {
   assert.equal(await page.locator('[data-variant]').count(),10);
   assert.equal(await page.locator('h1').count(),1);
   assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'),'https://naviigps.com/shop-now');
-  for(const [id,amount] of [['g17','₹2,525.00'],['bt50','₹2,525.00'],['gx03','₹2,879.00'],['gs900','₹2,879.00'],['s15','₹4,649.00'],['obd','₹3,469.00'],['ai-dashcam','₹8,555.00'],['non-ai-dashcam','₹6,195.00']])assert.ok((await page.locator(`[data-offer="${id}"]`).innerText()).includes(amount));
-  assert.ok((await page.locator('[data-offer="ais140"]').innerText()).includes('₹7,009.00'));
-  assert.ok((await page.locator('[data-offer="ais140"]').innerText()).includes('₹8,779.00'));
-  assert.ok(!(await page.locator('[data-offer="ais140"]').innerText()).includes('MRP'));
-  assert.equal(await page.getByText('−₹0.20',{exact:true}).count(),8);
+  for(const [id,amount] of [['g17','₹1,200.00'],['bt50','₹1,200.00'],['gx03','₹1,500.00'],['s15','₹3,000.00']]){
+    const card=page.locator(`[data-offer="${id}"]`);const text=await card.innerText();
+    assert.ok(text.includes(amount),`${id} shows its source-of-truth device price`);
+    assert.ok(text.includes('Device GST (18%)'),`${id} separates device GST`);
+    assert.ok(text.includes('Airtel IoT SIM · 12 months'),`${id} discloses SIM separately`);
+    assert.ok(text.includes('NAVII GPS software/platform · 12 months'),`${id} discloses platform separately`);
+    assert.ok(text.includes('Shipping/handling'),`${id} discloses shipping separately`);
+    assert.doesNotMatch(text,/Year-one total|Final payable|Complete package total|₹2,525\.00|₹2,879\.00|₹4,649\.00/);
+  }
+  const aisText=await page.locator('[data-offer="ais140"]').innerText();
+  assert.ok(aisText.includes('₹5,000.00')&&aisText.includes('₹6,500.00'),'AIS 140 validity prices remain separate');
+  assert.ok(!aisText.includes('MRP'));
   assert.equal(await page.getByText('Product photo coming soon',{exact:true}).count(),6);
   for(const id of ['ai-dashcam','non-ai-dashcam']){
     const card=page.locator(`[data-offer="${id}"]`);
     assert.doesNotMatch(await card.innerText(),/Airtel SIM|Software platform fee/);
-    assert.match(await card.innerText(),/Shipping & handling/);
+    assert.match(await card.innerText(),/Shipping\/handling/);
     const enquiry=new URL(await card.locator('a[href^="https://wa.me/"]').getAttribute('href')).searchParams.get('text');
     assert.doesNotMatch(enquiry,/Airtel SIM|Software platform fee/);
   }
-  assert.equal(await page.getByText('+₹0.00',{exact:true}).count(),2);
-  assert.ok((await page.locator('#g17').innerText()).includes('₹2,500.00'));
+  assert.ok((await page.locator('#g17').innerText()).includes('₹2,500.00'),'G17 MRP remains separately labelled');
   assert.ok(!(await page.locator('main').innerText()).includes('500 km'));
   for(const link of await page.locator('#device-offers a[href^="https://wa.me/"]').all()){
     const url=new URL(await link.getAttribute('href'));assert.equal(url.pathname,'/917717394007');
-    assert.ok(url.searchParams.get('text').includes('Shipping & handling: INR 250.00 + GST INR 45.00'));
+    assert.ok(url.searchParams.get('text').includes('shipping/handling INR 250.00 + GST INR 45.00'));
   }
   await page.getByRole('link',{name:'View BT-50 GPS specifications'}).click();await page.waitForURL('**/products/bt50-vehicle-gps-tracker');await page.goBack({waitUntil:'domcontentloaded'});
+  for(const [id,path] of [['gx03','gx03-gps-tracker'],['s15','s15-wireless-magnetic-gps-tracker']]){
+    await page.locator(`[data-offer="${id}"] a[href^="/products/"]`).click();
+    await page.waitForURL(`**/products/${path}`);
+    assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'),`https://naviigps.com/products/${path}`);
+    assert.match(await page.locator('h1').textContent(),id==='gx03'?/GX03 GPS Tracker/:/S15 Wireless Magnetic GPS Tracker/);
+    await page.goBack({waitUntil:'domcontentloaded'});
+  }
   await mkdir('test-results/shop-browser',{recursive:true});
   // Both shared headers open the approved store in a new tab.
   // The store is fulfilled by an isolated fixture; all other external requests are blocked.
@@ -199,6 +212,6 @@ try {
     await apps.screenshot({path:`test-results/shop-browser/apps-${width}.png`});
   }
   assert.deepEqual(errors,[]);
-  const nojs=await browser.newContext({javaScriptEnabled:false,viewport:{width:390,height:844}});await nojs.route('**/*',r=>new URL(r.request().url()).origin===base?r.continue():r.abort());const staticPage=await nojs.newPage();await staticPage.goto(base+'/shop-now');assert.equal(await staticPage.locator('[data-offer]').count(),9);assert.ok((await staticPage.locator('[data-offer="bt50"]').innerText()).includes('₹2,525.20'));await nojs.close();
-  console.log('Shop pricing: ten options, arithmetic, links, responsive cards, both shared headers, keyboard/mobile navigation and no-JS PASS. No WhatsApp message sent.');
+  const nojs=await browser.newContext({javaScriptEnabled:false,viewport:{width:390,height:844}});await nojs.route('**/*',r=>new URL(r.request().url()).origin===base?r.continue():r.abort());const staticPage=await nojs.newPage();await staticPage.goto(base+'/shop-now');assert.equal(await staticPage.locator('[data-offer]').count(),9);assert.ok((await staticPage.locator('[data-offer="bt50"]').innerText()).includes('₹1,200.00'));assert.ok((await staticPage.locator('[data-offer="bt50"]').innerText()).includes('Airtel IoT SIM · 12 months'));await nojs.close();
+  console.log('Shop pricing: separate device/GST/SIM/platform/shipping disclosure, no aggregate total, links, responsive cards, both shared headers, keyboard/mobile navigation and no-JS PASS. No WhatsApp message sent.');
 }finally{if(browser)await browser.close();server.kill('SIGTERM');}

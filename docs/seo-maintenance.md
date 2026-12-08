@@ -709,4 +709,56 @@ Resume this ledger and inspect open PRs before choosing a batch. Publishing a gu
 - [x] Add official district context: Patna has six subdivisions and 23 blocks; PMAA's Zonal Development Plan lists separate planning zones including Patna Urban, Danapur, Maner, Bihta, Naubatpur and Fatuha. Sources: https://patna.nic.in/subdivision-blocks/ ; https://pmaa.bihar.gov.in/zonal-development-plan ; https://vaishali.nic.in/about-district/
 - [x] Add depot, subdivision/block, route and stale-location dispatch planning guidance without claiming local installation, service coverage or network guarantees.
 - [x] Extend the Home Chromium suite with Patna mobile/no-JS checks at 320px and 390px for canonical, district accuracy, exact area chips, schema, FAQs and Bihar navigation.
-- [ ] Required CI and production publication are pending; do not claim the page is live with these changes until the PR passes and is merged.
+- [x] Required CI passed and PR #152 merged; production deployment reached READY on 2 Dec 2026. Direct live URL retrieval remains unconfirmed.
+
+
+## 2026-12-02 Patna release and product SEO batch
+
+- PR [#152](https://github.com/skdhall450-code/navii-gps-pro/pull/152) merged after exact-head workflow [#516](https://github.com/skdhall450-code/navii-gps-pro/actions/runs/46797400584) passed. Merge SHA: `fa8010196a483c0b41c25f574271960b977a01b6`.
+- Vercel production deployment for the exact merge SHA reached READY and listed `naviigps.com` as an alias. Direct live URL retrieval is still not confirmed; do not claim Google indexing/ranking.
+- Product SEO review branch: `seo/g17-bt50-gx03-wireless-product-promotion-20261202`. It adds canonical GX03 and S15 detail routes, distinct FAQs, product navigation and explicit price disclosures. GX03 protocol/power and S15 battery/runtime/charging remain confirmation-only until exact device datasheets/photos are supplied.
+- Shop Now and WhatsApp enquiry copy now identifies Airtel SIM, GPS software/platform and shipping/handling as additional charges separate from device price; combined totals are estimates requiring confirmation. Keep source device prices unchanged.
+- This product batch is not yet merged or deployed. Full exact-head CI, rendered SEO audit and browser/mobile tests are required before merge.
+
+
+## 2026-12-03 GPS product SEO continuation
+
+PR #153 proposes focused promotion for G17, BT-50, GX03 and S15 Wireless while preserving existing G17/BT-50 canonicals and adding GX03/S15 detail routes only because dedicated detail records were absent. Keep model-specific title, description, visible FAQ and matching structured data aligned. Keep Shop Now, product catalogue, Mega Menu, footer, internal links and WhatsApp enquiry paths consistent. Never invent unverified protocol, voltage, firmware, battery runtime, capacity, charging method, reporting interval, certification or product imagery. Confirm exact supplied-unit compatibility before purchase.
+
+Owner-supplied device prices (before applicable GST): G17 ₹1,200; BT-50 ₹1,200; GX03 ₹1,500; S15 Wireless ₹3,000. Device price is separate from Airtel SIM, GPS software/platform and shipping/handling; display each extra and applicable GST as separate line items, never as included in hardware price. Existing shop source-of-truth charges are Airtel SIM ₹45 x 12 months, platform ₹150 and shipping/handling ₹250 before GST; confirm final current quote before payment. Do not alter those values without new owner-approved source data.
+
+PR #153 first CI run found root JSON-LD telephone fields still using the WhatsApp number. The PR branch corrects Organization/LocalBusiness and both ContactPoint telephone fields to +91 88997 29705; WhatsApp remains +91 77173 94007. Treat the correction as pending until exact-head CI passes. Search/web live snapshots show stale homepage/footer and Shop Now copy alongside a current Contact page; crawl snapshots are not uniform and do not by themselves prove deployment failure. Recheck exact live pages after release.
+
+
+## 2026-12-04 GX03 / S15 rendered metadata correction
+
+The first exact-head rendered audit for PR #153 identified two actionable issues on each new product route: inline title text duplicated the root `NAVII GPS INDIA` title-template suffix, and missing product photography caused page-level Open Graph/Twitter images to be omitted. The product routes now rely on the shared title template exactly once and fall back to the existing generic `/og-image.jpg` for social cards while keeping Product schema free of an invented product image. Do not fabricate model imagery. Confirm the next exact-head `npm run seo:audit` and mobile/social metadata tests pass before merging.
+
+Owner-supplied device prices remain unchanged and exclusive of applicable GST: G17 ₹1,200; BT-50 ₹1,200; GX03 ₹1,500; S15 ₹3,000. Airtel SIM, GPS software/platform and shipping/handling are separate additional charges. Installation and final payable amount require confirmation; do not imply these extras are included in the device price.
+
+
+## 2026-12-05 GPS device price disclosure and live audit
+
+For G17, BT-50, GX03 and S15 Wireless, the owner-approved device prices remain ₹1,200, ₹1,200, ₹1,500 and ₹3,000 respectively, before applicable GST. Show device GST as its own line. For GPS tracker offers, show the following reference extras as separate rows and never add them into a combined total: Airtel IoT SIM for 12 months ₹540 + 18% GST ₹97.20; NAVII GPS software/platform for 12 months ₹150 + 18% GST ₹27; shipping/handling ₹250 + 18% GST ₹45. Installation is quoted separately. Confirm current charges and service/validity inclusions before payment. Dashcam offers must not inherit SIM/platform charges unless the owner approves them.
+
+Production audit on 5 December directly read /shop-now and /products: the current live Shop Now still displays the previous bundled package totals and final payable amounts; the live product catalogue still lists seven products and lacks GX03/S15 cards. This is a confirmed live content mismatch. PR #153 addresses the product promotion and price disclosure. It must remain unmerged until exact-head source SEO, lint, regression, production build, full rendered audit, product/Home/Shop browser suites and Vercel preview all pass. The initial CI source-level test failure was corrected; latest branch head at the time of this note is 3f8ac577cd356b77a3fe6f2ced7a3f458b5cfd4e, with CI pending.
+
+
+## 2026-12-06 Product SEO release gate
+
+- G17 and BT-50 retain their established canonical routes; GX03 and S15 have distinct dedicated routes because no dedicated detail records existed. Product prices are ex-GST: G17 ₹1,200, BT-50 ₹1,200, GX03 ₹1,500 and S15 ₹3,000. SIM (12 months ₹540 + GST), GPS software/platform (12 months ₹150 + GST) and shipping/handling (₹250 + GST) are separately disclosed. Do not calculate a combined payable total; installation is quoted separately. Do not invent GX03 protocol/electrical specifications or S15 runtime/battery/charging specifications. Use no fabricated product imagery.
+- PR #153 adds product FAQs/schema, metadata, catalogue/shop navigation and WhatsApp enquiry details. Exact head `f1fa6a5afff8b6f089c38f6f00b93030e93aeb4f` failed production build because product detail referenced removed `ShopOffer.chargePolicy`. Fixed on the same PR branch in `7469958f17f02def7f22e90918a0b5650f650049` by deriving the dashcam-specific disclosure from product category/slug. Exact-head CI [47600720584](https://github.com/skdhall450-code/navii-gps-pro/actions/runs/47600720584) was queued at handoff; no release claim until build, rendered SEO audit and all browser suites pass.
+- Live crawl 6 December reconfirmed old Shop Now bundled SIM/platform/shipping totals and final payable, and old homepage header Sales number. India hub, robots and sitemap were not retrievable in this crawl; this is not proof of outage. Verify after production deployment and reconcile the separate contact-routing correction without merging unrelated PR #145 or combined review #142.
+
+
+## 7 December 2026 product release handoff
+
+PR #153 remains unmerged. Its 6 December exact-head failure was isolated to a contradictory browser assertion: call links and the Organization/LocalBusiness telephone schema use the owner-confirmed calling number +91 88997 29705, but the test expected the WhatsApp number +91 77173 94007 for every JSON-LD telephone. The assertion was corrected in commit 33a2e638740ab23910926c5f0a54e66922c2429b. Exact-head workflow 47739055808 is running; no release until all required build, rendered SEO and browser checks pass. On 7 December, homepage and Chandigarh crawls still showed the WhatsApp number in the Sales display while India hub showed the correct calling number. The live Shop Now crawl still shows bundled SIM/platform/shipping and aggregate payable totals; this is not fixed in production yet. Treat failed robots/sitemap and selected page fetches as retrieval limitations, not outage proof. After the product release, create a separate current-main contact-routing correction, then continue Odisha/Bhubaneswar, Jharkhand/Ranchi and West Bengal/Kolkata. Preserve device prices and separate GST/SIM/platform/shipping; never add a combined total. No GSC Wizard, international expansion, backend/panel/database/device changes.
+
+
+## 8 December 2026 Shop Now test alignment
+
+The 7 Dec exact-head workflow [47739129111](https://github.com/skdhall450-code/navii-gps-pro/actions/runs/47739129111) passed source SEO for 2,044 URLs, lint, regression, QR, production build, GPS browser, product showcase, premium Home browser and all sampled geography mobile/no-JS checks. The only failure was `test/browser/shop-pricing.mjs`, whose assertions still expected retired combined package totals and discount rows even though `ShopOffers` now renders the approved device price, device GST, SIM, software/platform and shipping as separate disclosures. The test is corrected to assert the four owner-approved device prices, separate charges, no former aggregate totals, separate AIS 140 validity prices, dashcam exclusions and no-JavaScript output. Test correction commit: `a584f1436018c346857cb519400ac3a411cb790b`. Await exact-head CI and preview before release; do not weaken or skip the browser gate.
+
+
+A follow-up review of the corrected WhatsApp assertion found one remaining wording mismatch: the enquiry message deliberately uses `shipping/handling` (not `Shipping & handling:`). Updated the browser assertion to match the actual separately itemized message, retaining the exact ₹250 + ₹45 GST check. Commit `6c06d560b18b776392c0307cd49c548de4ccba81`. Await a fresh exact-head workflow; no merge until it passes.

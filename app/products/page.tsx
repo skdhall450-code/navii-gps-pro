@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   title:
     "GPS Tracking Devices for Cars & Fleets",
   description:
-    "Explore GPS tracking devices and car GPS trackers for live vehicle monitoring, plus AI dash cameras, fuel sensors, smart e-locks and fleet IoT products.",
+    "Explore G17, BT-50, GX03 and S15 wireless GPS trackers for vehicle monitoring, plus AI dash cameras, fuel sensors, smart e-locks and fleet IoT products.",
   alternates: {
     canonical:
       "https://naviigps.com/products",
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     title:
       "GPS Tracking Devices for Cars & Fleets | NAVII GPS INDIA",
     description:
-      "Explore GPS tracking devices, car GPS trackers, vehicle security and connected fleet IoT products.",
+      "Explore G17, BT-50, GX03 and S15 wireless GPS trackers, vehicle security and connected fleet IoT products.",
     url:
       "https://naviigps.com/products",
     type: "website",
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
     title:
       "GPS Tracking Devices for Cars & Fleets | NAVII GPS INDIA",
     description:
-      "GPS tracking devices, car GPS trackers, vehicle security and fleet IoT products.",
+      "G17, BT-50, GX03 and S15 wireless GPS trackers, vehicle security and fleet IoT products.",
     images: ["/og-image.jpg"],
   },
 };
