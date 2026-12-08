@@ -12,7 +12,7 @@ export default function ProductCard({ product }: { product: Product }) {
       <div className={styles.stage}>
         <span className={styles.number} aria-hidden="true">{String(product.id).padStart(2, "0")}</span>
         {product.badge && <span className={styles.badge}>{product.badge}</span>}
-        <Image src={product.image} alt={product.name} width={420} height={420} sizes="(max-width: 639px) 90vw, (max-width: 1279px) 45vw, 390px" />
+        <Image src={product.image} unoptimized alt={product.name} width={420} height={420} sizes="(max-width: 639px) 90vw, (max-width: 1279px) 45vw, 390px" />
       </div>
       <div className={styles.body}>
         <span className={styles.category}>{product.category}</span>
