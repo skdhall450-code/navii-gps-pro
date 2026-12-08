@@ -13,6 +13,8 @@ export interface Product {
   specifications: { label: string; value: string }[];
   brochure: string;
   whatsapp: string;
+  priceInclusiveGstInr?: number;
+  shippingNote?: string;
 }
 
 const salesWhatsApp = "917717394007";
@@ -86,6 +88,60 @@ export const products: Product[] = [
     featureDescriptions: ["Use a connected AI dash camera for vehicle and commercial fleet video monitoring according to the selected model.", "Record journey footage according to the selected camera, channel and storage setup.", "Review available video associated with configured driving or vehicle events.", "Connect supported footage and vehicle-location context within a fleet monitoring workflow.", "Use configured camera functions to support driver coaching, incident review and safety workflows.", "Access supported camera information remotely when network connectivity is available."],
     specifications: [{ label: "Application", value: "Vehicle and fleet video telematics" }, { label: "Camera Channels", value: "Model dependent" }, { label: "Storage", value: "Configuration dependent" }, { label: "Connectivity", value: "Model and network dependent" }, { label: "AI Functions", value: "Selected configuration dependent" }],
     brochure: "", whatsapp: salesWhatsApp,
+  },
+  {
+    id: 8,
+    slug: "d6-dash-dual-dash-camera",
+    name: "D6 DASH Full HD Dual Dash Camera",
+    category: "Dual Dash Camera",
+    badge: "FRONT + REAR RECORDING",
+    shortDescription: "NAVII GPS D6 DASH dual dash camera with 1080P Full HD video, 12MP image resolution, a 2.4-inch LCD, 170° front lens, WDR and IR LED night vision, G-sensor file protection and loop recording.",
+    description: "The NAVII GPS D6 DASH is a front-and-rear car dashboard camera for recording journeys and preserving important driving footage. The source product specification lists 1080P Full HD video, 12MP image resolution, a 2.4-inch LCD screen, a 170° front wide-angle lens, an f/1.8 aperture with WDR and IR LED night vision, built-in G-sensor footage locking, seamless loop recording and motion detection. The included suction mount attaches to the windshield. The camera is described as starting recording when the vehicle is ignited and saving footage when the engine is switched off. Rear-camera resolution and memory-card inclusion are not specified in the source listing and should be confirmed before ordering.",
+    image: "https://ausha.co.in/cdn/shop/files/B_a2a19fb0-2522-41b9-8cb7-cd6865cb9cd6_medium.jpg?v=1704884908",
+    gallery: [
+      "https://ausha.co.in/cdn/shop/files/B_a2a19fb0-2522-41b9-8cb7-cd6865cb9cd6_medium.jpg?v=1704884908",
+      "https://ausha.co.in/cdn/shop/files/1_263780d5-de75-45ce-bac4-ceae148c1886_medium.jpg?v=1704884908",
+      "https://ausha.co.in/cdn/shop/files/2_9430e200-5a28-4254-9e54-324ee28a9047_medium.jpg?v=1704884908",
+      "https://ausha.co.in/cdn/shop/files/3_3fb9f7a0-cb14-45f0-9556-d538e37ab5a5_medium.jpg?v=1704884908",
+    ],
+    features: [
+      "1080P Full HD Video Recording",
+      "12MP Image Resolution",
+      "2.4-Inch LCD Display",
+      "170° Front Wide-Angle Lens",
+      "WDR + IR LED Night Vision",
+      "G-Sensor Footage Protection",
+      "Seamless Loop Recording",
+      "Motion Detection",
+    ],
+    featureDescriptions: [
+      "Record driving footage at the 1080P Full HD video resolution listed for the D6 DASH.",
+      "The product listing specifies 12MP image resolution for clearer captured images.",
+      "Review camera footage on the integrated 2.4-inch LCD screen.",
+      "The front camera uses a 170° wide-angle lens to cover a broad view ahead of the vehicle.",
+      "An f/1.8 large-aperture sensor, WDR and IR LED night-vision features are listed for low-light recording.",
+      "The built-in G-sensor can detect a sudden shake or collision and lock the related footage against loop overwrite.",
+      "Loop recording automatically replaces older unlocked footage when storage is full.",
+      "Motion detection can trigger recording when movement is detected in front of the camera; the source recommends disabling it during normal continuous use.",
+    ],
+    specifications: [
+      { label: "Model / SKU", value: "D6 DASH" },
+      { label: "Camera Setup", value: "Front + rear dual camera" },
+      { label: "Video Resolution", value: "1080P Full HD" },
+      { label: "Image Resolution", value: "12MP" },
+      { label: "Display", value: "2.4-inch LCD" },
+      { label: "Front Lens Angle", value: "170° wide angle" },
+      { label: "Low-Light Recording", value: "f/1.8 aperture, WDR and IR LED night vision" },
+      { label: "G-Sensor", value: "Automatic event footage lock" },
+      { label: "Recording", value: "Seamless loop recording" },
+      { label: "Additional Function", value: "Motion detection" },
+      { label: "Mounting", value: "Windshield suction mount" },
+      { label: "Vehicle Operation", value: "Starts recording on ignition; saves footage when engine is switched off" },
+    ],
+    brochure: "",
+    whatsapp: salesWhatsApp,
+    priceInclusiveGstInr: 3800,
+    shippingNote: "₹3,800 includes product GST. Shipping and handling are extra; the current shop calculation adds ₹250 + GST. Confirm availability and delivery charge with NAVII GPS before ordering.",
   },
   {
     id: 6,
