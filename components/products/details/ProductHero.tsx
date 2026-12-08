@@ -19,7 +19,9 @@ interface ProductHeroProps {
 
 export default function ProductHero({ product }: ProductHeroProps) {
   const enquiryMessage = encodeURIComponent(
-    `Hello NAVII GPS, I am interested in ${product.name}. Please share price, availability and installation details.`,
+    product.priceInclusiveGstInr !== undefined
+      ? `Hello NAVII GPS, I am interested in ${product.name} at ₹${product.priceInclusiveGstInr.toLocaleString("en-IN")} including GST. Please confirm availability, shipping/handling charge and installation details.`
+      : `Hello NAVII GPS, I am interested in ${product.name}. Please share price, availability and installation details.`,
   );
 
   const brochureMessage = encodeURIComponent(
