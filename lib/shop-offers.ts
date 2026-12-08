@@ -39,6 +39,15 @@ export const shopOffers: ShopOffer[] = [
     variants: [{ id: "device", label: "Device price", baseInr: 2000 }],
   },
   {
+    id: "d6-dash",
+    name: "NAVII GPS D6 DASH Dual Dash Camera",
+    category: "Dual dash camera",
+    chargePolicy: "shipping-only",
+    image: "https://ausha.co.in/cdn/shop/files/B_a2a19fb0-2522-41b9-8cb7-cd6865cb9cd6_medium.jpg?v=1704884908",
+    productHref: "/products/d6-dash-dual-dash-camera",
+    variants: [{ id: "device", label: "Product price: ₹3,800 incl. GST", baseInr: 3220 }],
+  },
+  {
     id: "non-ai-dashcam", name: "NAVII Non-AI Dash Cam", category: "Non-AI dash cam", mrpInr: 8500, chargePolicy: "shipping-only",
     variants: [{ id: "device", label: "Device price", baseInr: 5000 }],
   },

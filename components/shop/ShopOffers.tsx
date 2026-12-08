@@ -21,7 +21,7 @@ export default function ShopOffers() {
             <article key={offer.id} id={offer.id} data-offer={offer.id} className={styles.card}>
               <div className={styles.stage}>
                 {offer.image ? (
-                  <Image src={offer.image} alt={`${offer.name} device`} width={440} height={330} sizes="(max-width: 767px) 100vw, (max-width: 1199px) 50vw, 33vw" className={styles.image} />
+                  <Image src={offer.image} unoptimized alt={`${offer.name} device`} width={440} height={330} sizes="(max-width: 767px) 100vw, (max-width: 1199px) 50vw, 33vw" className={styles.image} />
                 ) : (
                   <div className={styles.placeholder}>
                     <Package aria-hidden="true" size={36} strokeWidth={1.25} />

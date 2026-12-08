@@ -19,7 +19,9 @@ interface ProductHeroProps {
 
 export default function ProductHero({ product }: ProductHeroProps) {
   const enquiryMessage = encodeURIComponent(
-    `Hello NAVII GPS, I am interested in ${product.name}. Please share price, availability and installation details.`,
+    product.priceInclusiveGstInr !== undefined
+      ? `Hello NAVII GPS, I am interested in ${product.name} at ₹${product.priceInclusiveGstInr.toLocaleString("en-IN")} including GST. Please confirm availability, shipping/handling charge and installation details.`
+      : `Hello NAVII GPS, I am interested in ${product.name}. Please share price, availability and installation details.`,
   );
 
   const brochureMessage = encodeURIComponent(
@@ -83,6 +85,14 @@ export default function ProductHero({ product }: ProductHeroProps) {
           <p className="mt-8 max-w-3xl text-lg leading-9 text-slate-300">
             {product.description}
           </p>
+
+          {product.priceInclusiveGstInr !== undefined && (
+            <div className="mt-8 inline-flex flex-col rounded-2xl border border-cyan-300/30 bg-slate-950/40 px-6 py-4 text-white shadow-lg shadow-blue-950/30">
+              <span className="text-xs font-bold tracking-[.18em] text-cyan-200">NAVII GPS PRODUCT PRICE</span>
+              <span className="mt-1 text-3xl font-extrabold">₹{product.priceInclusiveGstInr.toLocaleString("en-IN")} <span className="text-sm font-semibold text-cyan-100">incl. GST</span></span>
+              {product.shippingNote && <span className="mt-2 max-w-xl text-xs leading-5 text-slate-300">{product.shippingNote}</span>}
+            </div>
+          )}
 
           <div className="mt-10 flex flex-wrap gap-4">
             <a
