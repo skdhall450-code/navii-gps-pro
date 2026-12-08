@@ -173,7 +173,7 @@ export default async function AIS140CityPage({ params }: PageProps) {
         <section className="bg-white py-16">
           <div className="mx-auto max-w-7xl px-6">
             <h2 className="text-3xl font-extrabold text-slate-900">Nearby AIS-140 service areas</h2>
-            <p className="mt-4 max-w-3xl leading-7 text-slate-600">For vehicles operating across state borders, confirm the registration state and applicable authority process rather than assuming one city's activation rules apply everywhere.</p>
+            <p className="mt-4 max-w-3xl leading-7 text-slate-600">For vehicles operating across state borders, confirm the registration state and applicable authority process rather than assuming one city&apos;s activation rules apply everywhere.</p>
             <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{guide.nearby.map((place) => <Link key={place.href} href={place.href} className="rounded-xl border border-slate-200 p-5 font-semibold text-blue-700 hover:border-cyan-400 hover:bg-cyan-50">AIS-140 GPS in {place.name} →</Link>)}</div>
             <div className="mt-8 flex flex-wrap gap-5 text-sm font-semibold"><Link href="/gps-tracker/chandigarh" className="text-blue-700 underline">General GPS tracking in Chandigarh</Link><Link href="/gps-tracker/punjab" className="text-blue-700 underline">Punjab GPS coverage</Link><Link href="/gps-tracker/haryana" className="text-blue-700 underline">Haryana GPS coverage</Link><Link href="/products" className="text-blue-700 underline">Explore GPS products</Link></div>
           </div>
