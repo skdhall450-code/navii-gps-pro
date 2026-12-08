@@ -11,6 +11,18 @@ const nextConfig: NextConfig = {
     formats: ["image/avif", "image/webp"],
   },
 
+  async rewrites() {
+    return {
+      beforeFiles: [
+        {
+          source: "/",
+          has: [{ type: "host", value: "shop.naviigps.com" }],
+          destination: "/shop-now",
+        },
+      ],
+    };
+  },
+
   async redirects() {
     return [
       {
