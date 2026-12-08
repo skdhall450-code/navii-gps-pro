@@ -82,6 +82,7 @@ export default async function ProductDetailsPage({ params }: PageProps) {
   if (!product) notFound();
   const productUrl = `https://naviigps.com/products/${product.slug}`;
   const isG17 = product.slug === "g17-gps-tracker";
+  const isD6Dash = product.slug === "d6-dash-dual-dash-camera";
   const breadcrumbStructuredData = { "@context": "https://schema.org", "@type": "BreadcrumbList", "@id": `${productUrl}#breadcrumb`, itemListElement: [
     { "@type": "ListItem", position: 1, name: "Home", item: "https://naviigps.com/" },
     { "@type": "ListItem", position: 2, name: "Products", item: "https://naviigps.com/products" },
