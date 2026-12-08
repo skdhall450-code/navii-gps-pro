@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { slug } = await params;
   const product = products.find((item) => item.slug === slug);
   if (!product) return { title: "Product Not Found", robots: { index: false, follow: false } };
-  const productUrl = `https://naviigps.com/products/${product.slug}`;
+  const productUrl = product.slug === "d6-dash-dual-dash-camera" ? `https://shop.naviigps.com/products/${product.slug}` : `https://naviigps.com/products/${product.slug}`;
   const productImage = product.image.startsWith("http") ? product.image : `https://naviigps.com${product.image}`;
   const isG17 = product.slug === "g17-gps-tracker";
   const isD6Dash = product.slug === "d6-dash-dual-dash-camera";
@@ -80,12 +80,12 @@ export default async function ProductDetailsPage({ params }: PageProps) {
   const { slug } = await params;
   const product = products.find((item) => item.slug === slug);
   if (!product) notFound();
-  const productUrl = `https://naviigps.com/products/${product.slug}`;
+  const productUrl = product.slug === "d6-dash-dual-dash-camera" ? `https://shop.naviigps.com/products/${product.slug}` : `https://naviigps.com/products/${product.slug}`;
   const isG17 = product.slug === "g17-gps-tracker";
   const isD6Dash = product.slug === "d6-dash-dual-dash-camera";
   const breadcrumbStructuredData = { "@context": "https://schema.org", "@type": "BreadcrumbList", "@id": `${productUrl}#breadcrumb`, itemListElement: [
-    { "@type": "ListItem", position: 1, name: "Home", item: "https://naviigps.com/" },
-    { "@type": "ListItem", position: 2, name: "Products", item: "https://naviigps.com/products" },
+    { "@type": "ListItem", position: 1, name: "Home", item: isD6Dash ? "https://shop.naviigps.com/" : "https://naviigps.com/" },
+    { "@type": "ListItem", position: 2, name: "Products", item: isD6Dash ? "https://shop.naviigps.com/" : "https://naviigps.com/products" },
     { "@type": "ListItem", position: 3, name: product.name, item: productUrl },
   ] };
   const d6Faq = isD6Dash ? [
