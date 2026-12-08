@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const product = products.find((item) => item.slug === slug);
   if (!product) return { title: "Product Not Found", robots: { index: false, follow: false } };
   const productUrl = `https://naviigps.com/products/${product.slug}`;
-  const productImage = `https://naviigps.com${product.image}`;
+  const productImage = product.image.startsWith("http") ? product.image : `https://naviigps.com${product.image}`;
   const isG17 = product.slug === "g17-gps-tracker";
   const isD6Dash = product.slug === "d6-dash-dual-dash-camera";
   const isBT50 = product.slug === "bt50-vehicle-gps-tracker";
