@@ -36,6 +36,7 @@ export default function ProductGallery({
             >
               <Image
                 src={image}
+                unoptimized
                 alt={product.name}
                 width={120}
                 height={120}
@@ -62,6 +63,7 @@ export default function ProductGallery({
               >
                 <Image
                   src={selectedImage}
+                  unoptimized
                   alt={product.name}
                   width={800}
                   height={800}
