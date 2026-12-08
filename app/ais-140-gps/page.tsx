@@ -228,7 +228,7 @@ export default function AIS140GPSPage() {
           <div className="mx-auto max-w-7xl px-6">
             <p className="text-sm font-bold tracking-[.18em] text-blue-700">LOCAL AIS-140 GUIDES</p>
             <h2 className="mt-4 text-3xl font-extrabold text-slate-900 md:text-4xl">AIS-140 GPS support across the Chandigarh Tricity</h2>
-            <p className="mt-4 max-w-3xl leading-8 text-slate-600">Review local deployment considerations for Chandigarh, Mohali, Dera Bassi and Panchkula. Vehicle eligibility, device approval and activation must be checked with the authority responsible for the vehicle's registration state.</p>
+            <p className="mt-4 max-w-3xl leading-8 text-slate-600">Review local deployment considerations for Chandigarh, Mohali, Dera Bassi and Panchkula. Vehicle eligibility, device approval and activation must be checked with the authority responsible for the vehicle&apos;s registration state.</p>
             <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
               {[
                 ["Chandigarh", "/ais-140-gps/chandigarh", "Check the Chandigarh VLT and Emergency Alert process."],
