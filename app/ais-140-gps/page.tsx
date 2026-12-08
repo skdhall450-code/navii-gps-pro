@@ -224,6 +224,28 @@ export default function AIS140GPSPage() {
           </div>
         </section>
 
+        <section className="bg-slate-50 py-20">
+          <div className="mx-auto max-w-7xl px-6">
+            <p className="text-sm font-bold tracking-[.18em] text-blue-700">LOCAL AIS-140 GUIDES</p>
+            <h2 className="mt-4 text-3xl font-extrabold text-slate-900 md:text-4xl">AIS-140 GPS support across the Chandigarh Tricity</h2>
+            <p className="mt-4 max-w-3xl leading-8 text-slate-600">Review local deployment considerations for Chandigarh, Mohali, Dera Bassi and Panchkula. Vehicle eligibility, device approval and activation must be checked with the authority responsible for the vehicle's registration state.</p>
+            <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              {[
+                ["Chandigarh", "/ais-140-gps/chandigarh", "Check the Chandigarh VLT and Emergency Alert process."],
+                ["Mohali", "/ais-140-gps/mohali", "Plan Punjab-side fleet requirements and activation."],
+                ["Dera Bassi", "/ais-140-gps/dera-bassi", "Discuss local installation coordination from NAVII GPS."],
+                ["Panchkula", "/ais-140-gps/panchkula", "Review Haryana-specific approval and backend steps."],
+              ].map(([name, href, summary]) => (
+                <article key={href} className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+                  <h3 className="text-xl font-bold text-slate-900">{name}</h3>
+                  <p className="mt-3 min-h-14 leading-7 text-slate-600">{summary}</p>
+                  <Link href={href} className="mt-5 inline-flex font-semibold text-blue-700 underline underline-offset-4">AIS-140 in {name} <ArrowRight size={16} className="ml-2" /></Link>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
         <section className="bg-white py-24">
           <div className="mx-auto max-w-6xl px-6">
             <div className="rounded-[32px] bg-gradient-to-r from-cyan-500 to-blue-700 p-10 text-center text-white md:p-14">
