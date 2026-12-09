@@ -710,3 +710,21 @@ Resume this ledger and inspect open PRs before choosing a batch. Publishing a gu
 - [x] Add depot, subdivision/block, route and stale-location dispatch planning guidance without claiming local installation, service coverage or network guarantees.
 - [x] Extend the Home Chromium suite with Patna mobile/no-JS checks at 320px and 390px for canonical, district accuracy, exact area chips, schema, FAQs and Bihar navigation.
 - [ ] Required CI and production publication are pending; do not claim the page is live with these changes until the PR passes and is merged.
+
+
+## 9 December 2026 maintenance continuation — open batch blockers
+
+- Current production source main is `1818bc91f888c5b30b947d6af1767751d17c6f34`; older open SEO branches based on `fa8010196a483c0b41c25f574271960b977a01b6` must be reconciled before merge so D6 DASH and shop-subdomain canonical behaviour are preserved.
+- PR #153 product SEO remains open, not mergeable and has a canceled Vercel preview. Live Shop Now search output still shows a bundled first-year total and included SIM/platform wording. Preserve owner device prices (G17 ₹1,200, BT-50 ₹1,200, GX03 ₹1,500, S15 ₹3,000 before GST); show applicable device GST, SIM, platform and shipping/handling separately, never an aggregate payable total. Require current-main exact-head CI, rendered audit, GPS/product/Home/Shop/mobile checks and production verification before merge.
+- PR #154 AIS-140 Tricity city pages has a Ready preview but failed exact-head workflow #47991776686 at contact-routing regression 9. The Himachal page call link uses the WhatsApp number +91 77173 94007; the approved call number is +91 88997 29705. Correct channel destinations, reconcile against current main and rerun every required check. Do not imply all GPS products are AIS-140 approved or that NAVII is an authority-approved OEM. Verify vehicle category, state/UT authority, exact model approval, activation, backend and panic-button requirements for each enquiry.
+- Homepage crawl still displays the WhatsApp number as Sales; Contact/India hub distinguish Sales +91 88997 29705 and WhatsApp +91 77173 94007. Track as a separate public contact-routing correction with a test covering all hard-coded tel: and wa.me links.
+- Official references: Chandigarh STA VLT & EAS https://vlts.chd.gov.in/ ; S.A.S. Nagar administrative setup https://sasnagar.nic.in/administrative-setup/ ; MoRTH AIS-140 order https://morth.gov.in/sites/default/files/ASI/14201910518PMAIS-140_0.pdf .
+
+
+## 9 December 2026 — live commercial and CI regression checks
+
+Direct homepage/contact crawls show Sales +91 77173 94007, although the owner-approved Sales/call destination is +91 88997 29705. WhatsApp remains +91 77173 94007. Correct all visible Sales labels, tel: links and Organization/LocalBusiness telephone fields together; retain wa.me and floating WhatsApp on 917717394007.
+
+Direct Shop Now crawl confirms approved device prices (G17 ₹1,200; BT-50 ₹1,200; GX03 ₹1,500; S15 ₹3,000 before GST) and separately itemized SIM/platform/shipping lines, but still shows aggregate final payable totals and says GPS/OBD/AIS offers include SIM/platform. PR #153's owner-approved requirement is to remove aggregate totals and ensure extras are separate from the device price. Do not change owner price data.
+
+Current main 1818bc91f888c5b30b947d6af1767751d17c6f34 failed regression workflow 48080256239: D6 DASH product schema contains duplicate offers, the final-payable rounding test is out of sync with the new offer representation, and dashcam/OBD offer count changed from expected 9 to 10. 146/149 tests passed. Treat this as a main-branch product/schema blocker; preserve evidence and correct the data/test contract, then rerun source SEO, lint, build, full rendered audit and browser journeys. IndexNow 48080529050 was skipped because validation failed.
