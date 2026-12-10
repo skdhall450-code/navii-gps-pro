@@ -188,3 +188,14 @@ For every batch record changed canonical URLs, source dates, tests, merge SHA, e
 - [x] Added dedicated mobile/no-JS browser checks for Patna at 320px and 390px, including area labels, district-boundary wording, canonical, structured data, FAQ and Bihar navigation.
 - [ ] Await exact-head CI, source SEO/lint/build, full rendered audit and all Chromium suites. Do not merge or publish until every required check passes.
 - [ ] Next after Patna: assess the existing Odisha city/state content, then Jharkhand and West Bengal; do not add thin duplicate URLs. Keep all five northern priority locations and existing canonicals. International expansion remains on hold.
+
+
+## 10 December 2026 D6 DASH / shop regression repair
+
+- [x] Re-read current main, open SEO PRs, the state/UT and locality inventory, maintenance rules, route source and sitemap generator. Current main is `1818bc91f888c5b30b947d6af1767751d17c6f34`; PR #153 product promotion, #154 AIS-140 Tricity, #156 status reconciliation, #145 draft contact routing and #142 combined review remain separate. No unrelated PR was merged.
+- [x] Inspected failed main workflow [48080256239](https://github.com/skdhall450-code/navii-gps-pro/actions/runs/48080256239) and its job log. The 147-test regression suite had 3 failures: D6 DASH now correctly has one source-approved ₹3,800 (GST-inclusive) Product Offer on the canonical shop.naviigps.com URL, but the generic test still prohibited all product offers; a round-off assertion hard-coded -₹0.20 although D6 shipping-only pricing yields a different calculated adjustment; the dashcam/OBD test still expected 9 offers/10 variants after D6 was added (actual 10/11). Source SEO and lint passed; build/browser/SEO audit were skipped after test failure.
+- [x] Created branch `fix/d6-shop-regression-tests-20261210` from exact current main. Updated tests to permit only the source-approved D6 offer and canonical, calculate expected round-off from the pricing function rather than hard-code an amount, and expect the current 10 offer/11 variant inventory. No pricing, production UI, panel or backend behaviour was changed.
+- [ ] Await exact-head hosted CI, build, rendered SEO audit and browser checks. These test changes are not a release and must not be merged until the complete required workflow passes.
+- [ ] After this regression gate, resume PR #153 pricing/product promotion and PR #154 Tricity only after each branch is reconciled to current main and its own checks pass. Keep #145 draft, #142 untouched, and international expansion on hold.
+- [ ] Geographic next batch remains existing Odisha/Bhubaneswar, then Jharkhand/Ranchi and West Bengal/Kolkata improvements; retain Chandigarh, Dera Bassi, Mohali, Zirakpur and Kharar priorities. Do not add alternate URLs.
+- [ ] No IndexNow submission or Google indexing/ranking claim for this unmerged branch.
