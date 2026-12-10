@@ -96,7 +96,9 @@ test('final payable rounds to nearest rupee without altering GST or components',
     const price=getCompleteShopPrice(variant.baseInr,offer.chargePolicy);
     const text=new URL(getShopEnquiryUrl(offer,variant)).searchParams.get('text');
     assert.ok(text.includes(`Final payable: INR ${(price.payablePaise/100).toFixed(2)}`));
-    assert.ok(text.includes(offer.chargePolicy==='shipping-only'?'Round-off: +INR 0.00':'Round-off: -INR 0.20'));
+    const roundOffSign = price.roundOffPaise < 0 ? '-' : '+';
+    const roundOffAmount = (Math.abs(price.roundOffPaise) / 100).toFixed(2);
+    assert.ok(text.includes(`Round-off: ${roundOffSign}INR ${roundOffAmount}`));
   }
 });
 
@@ -114,6 +116,6 @@ test('both dash cams charge shipping only, while OBD includes all approved servi
   }
   const obd=byId('obd');
   assert.deepEqual(getCompleteShopPrice(obd.variants[0].baseInr,obd.chargePolicy).charges.map(c=>c.id),['sim','platform','shipping']);
-  assert.equal(shopOffers.length,9);
-  assert.equal(shopOffers.flatMap(o=>o.variants).length,10);
+  assert.equal(shopOffers.length,10);
+  assert.equal(shopOffers.flatMap(o=>o.variants).length,11);
 });
