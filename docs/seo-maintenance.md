@@ -710,3 +710,13 @@ Resume this ledger and inspect open PRs before choosing a batch. Publishing a gu
 - [x] Add depot, subdivision/block, route and stale-location dispatch planning guidance without claiming local installation, service coverage or network guarantees.
 - [x] Extend the Home Chromium suite with Patna mobile/no-JS checks at 320px and 390px for canonical, district accuracy, exact area chips, schema, FAQs and Bihar navigation.
 - [ ] Required CI and production publication are pending; do not claim the page is live with these changes until the PR passes and is merged.
+
+
+## 10 December 2026 D6 DASH regression follow-up
+
+The 8 December current-main workflow 48080256239 failed in the 147-test regression step, not during dependency installation or a network outage. Source SEO and lint passed; build, rendered SEO audit and browser suites were skipped because tests failed. Three stale assertions were isolated: the D6 DASH listing has a source-approved ₹3,800 GST-inclusive Product Offer on its shop-domain canonical; generic product tests incorrectly prohibited that one documented offer; round-off expectations hard-coded -₹0.20 instead of deriving the amount from the pricing calculation; and offer inventory expected 9/10 instead of the current 10 offers/11 variants. A separate branch updates only these test expectations without changing prices, UI or device behaviour. Required release gate remains source SEO, lint, regression, production build, rendered sitemap audit and all existing browser/mobile suites. Do not weaken unrelated checks or merge before the complete gate passes.
+
+
+## 10 December 2026 crawl reconciliation
+
+A fresh bounded crawl of homepage, India hub, Shop Now, G17 and BT-50 returned HTML for all five pages. Homepage and India hub have distinct page headings; G17 and BT-50 each expose a distinct title and one visible H1. The homepage showcase currently has seven cards and does not yet feature GX03/S15; these dedicated product routes remain part of open PR #153. Shop Now itemises device price/GST and each SIM/platform/shipping charge separately, then presents an order-level total. That is not the same as saying those services are included in the device price; keep the breakdown explicit. Direct retrieval of robots.txt, sitemap.xml, Patna and Chandigarh failed in this crawl and must not be reported as HTTP failures or an outage. GitHub confirms PR #152 merged 2 Dec 2026; its earlier unchecked release boxes in the progress ledger need reconciliation against exact production deployment evidence before claiming a live release.
