@@ -710,3 +710,8 @@ Resume this ledger and inspect open PRs before choosing a batch. Publishing a gu
 - [x] Add depot, subdivision/block, route and stale-location dispatch planning guidance without claiming local installation, service coverage or network guarantees.
 - [x] Extend the Home Chromium suite with Patna mobile/no-JS checks at 320px and 390px for canonical, district accuracy, exact area chips, schema, FAQs and Bihar navigation.
 - [ ] Required CI and production publication are pending; do not claim the page is live with these changes until the PR passes and is merged.
+
+
+## 10 December 2026 D6 DASH regression follow-up
+
+The 8 December current-main workflow 48080256239 failed in the 147-test regression step, not during dependency installation or a network outage. Source SEO and lint passed; build, rendered SEO audit and browser suites were skipped because tests failed. Three stale assertions were isolated: the D6 DASH listing has a source-approved ₹3,800 GST-inclusive Product Offer on its shop-domain canonical; generic product tests incorrectly prohibited that one documented offer; round-off expectations hard-coded -₹0.20 instead of deriving the amount from the pricing calculation; and offer inventory expected 9/10 instead of the current 10 offers/11 variants. A separate branch updates only these test expectations without changing prices, UI or device behaviour. Required release gate remains source SEO, lint, regression, production build, rendered sitemap audit and all existing browser/mobile suites. Do not weaken unrelated checks or merge before the complete gate passes.
