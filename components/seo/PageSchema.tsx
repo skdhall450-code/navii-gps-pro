@@ -4,7 +4,7 @@ export function PageSchema({ path, name, description, type = "WebPage" }: {
   description?: string | null;
   type?: "WebPage" | "AboutPage" | "ContactPage" | "CollectionPage" | "ItemPage";
 }) {
-  const url = `https://naviigps.com${path}`;
+  const url = /^https:\/\//i.test(path) ? path : `https://naviigps.com${path}`;
   const schema = {
     "@context": "https://schema.org",
     "@type": type,
