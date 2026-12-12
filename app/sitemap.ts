@@ -48,7 +48,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: baseUrl, changeFrequency: "weekly", priority: 1 },
     { url: `${baseUrl}/about`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${baseUrl}/products`, changeFrequency: "weekly", priority: 0.9 },
-    { url: `${baseUrl}/shop-now`, changeFrequency: "weekly", priority: 0.95 },
     { url: `${baseUrl}/software`, changeFrequency: "weekly", priority: 0.9 },
     { url: `${baseUrl}/industries`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${baseUrl}/ais-140-gps`, changeFrequency: "monthly", priority: 0.9 },
@@ -68,7 +67,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/privacy-policy`, changeFrequency: "yearly", priority: 0.3 },
     { url: `${baseUrl}/terms`, changeFrequency: "yearly", priority: 0.3 },
   ];
-  const productRoutes: MetadataRoute.Sitemap = products.map((product) => ({ url: `${baseUrl}/products/${product.slug}`, changeFrequency: "monthly", priority: 0.8 }));
+  const productRoutes: MetadataRoute.Sitemap = products.filter((product) => product.slug !== "d6-dash-dual-dash-camera").map((product) => ({ url: `${baseUrl}/products/${product.slug}`, changeFrequency: "monthly", priority: 0.8 }));
   const stateRoutes: MetadataRoute.Sitemap = indiaStates.map((state) => ({ url: `${baseUrl}/gps-tracker/${state.slug}`, changeFrequency: "monthly", priority: state.southPriority ? 0.9 : 0.8 }));
   const cities = [...new Map([...priorityCities, ...westIndiaCities].map((city) => [city.slug, city])).values()];
   const cityRoutes: MetadataRoute.Sitemap = cities.map((city) => ({ url: `${baseUrl}/gps-tracker/${city.slug}`, changeFrequency: "monthly", priority: 0.9 }));
