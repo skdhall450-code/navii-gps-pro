@@ -723,3 +723,12 @@ PR #158 exact-head workflow 48924732021 passed source SEO, lint, 147 regression 
 Current open work: #153 product SEO (not mergeable/current-main rebase needed), #154 AIS-140 Tricity (older-base contact-routing regression), #156 progress-ledger reconciliation, #157 D6 test repair and #158 canonical/sitemap plus Product Showcase. Keep them scoped and do not merge unrelated or duplicate branches. Main baseline recorded by the PR bases is 1818bc91f888c5b30b947d6af1767751d17c6f34.
 
 No publication, IndexNow acceptance or Google indexing/ranking claim for the 13 Dec East India continuation branch. International expansion remains on hold; the existing international SEO setting was not changed. GSC Wizard and all backend/panel/database/device systems remain untouched.
+
+
+## 13 December 2026 — live crawl findings for East India continuation
+
+Live homepage and India hub retrieval succeeded. The India hub exposes East India links for Bihar, Jharkhand, Odisha and West Bengal, plus existing city-guide links for Bhubaneswar, Ranchi and Kolkata. The Products page reports eight featured products; G17 and BT-50 detail pages have distinct visible H1/specification sections.
+
+Shop Now currently itemises device price/GST/SIM/platform/shipping but also says GPS/OBD/AIS offers include SIM and platform charges and displays an aggregate final payable. PR #153 remains the scoped correction; do not change owner device prices. Homepage and Contact still show +91 77173 94007 as Sales. Approved routing is call +91 88997 29705 and WhatsApp +91 77173 94007; handle through a current-main reconciliation of draft #145, not by mixing contact changes into the East India content PR.
+
+Direct retrieval of individual Bhubaneswar, Ranchi and Kolkata city pages, robots.txt and sitemap.xml failed in this session. The live India hub confirms their links, while app/sitemap.ts confirms the generated sitemap source. Treat those fetches as retrieval limitations, not evidence of outage or an HTTP status.
