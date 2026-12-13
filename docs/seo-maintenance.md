@@ -710,3 +710,16 @@ Resume this ledger and inspect open PRs before choosing a batch. Publishing a gu
 - [x] Add depot, subdivision/block, route and stale-location dispatch planning guidance without claiming local installation, service coverage or network guarantees.
 - [x] Extend the Home Chromium suite with Patna mobile/no-JS checks at 320px and 390px for canonical, district accuracy, exact area chips, schema, FAQs and Bihar navigation.
 - [ ] Required CI and production publication are pending; do not claim the page is live with these changes until the PR passes and is merged.
+
+
+## 13 December 2026 — East India city-guide content rules and current blockers
+
+Bhubaneswar and Ranchi existing city records were improved in the continuation branch; no new routes were added. Bhubaneswar's planning text now distinguishes the municipal city from the wider Khordha industrial belt and treats Cuttack as a separate neighbouring-city dispatch destination. Ranchi now uses named industrial areas documented by JIADA and explains the district block/circle distinction. Source references: https://www.bmc.gov.in/about ; https://khordha.odisha.gov.in/en/basic-page/support-infrastructure ; https://ranchi.nic.in/subdivision-blocks/ ; https://ranchi.nic.in/economy/ ; https://jiada.jharkhand.gov.in/masterplan .
+
+Do not convert nearby cities or industrial estates into invented NAVII branches or installation coverage. Keep dispatch planning tied to the customer's actual depot, district/block, destination and route. Kolkata remains the next East India content review; preserve its existing canonical city route.
+
+PR #158 exact-head workflow 48924732021 passed source SEO, lint, 147 regression tests, QR, production build, GPS browser checks and rendered SEO audit, but failed Product Showcase Chromium at step 17. The GitHub connector provides the failed step and artifact metadata but not the assertion log; do not guess the new assertion failure or waive the test. PR #158 remains unmerged despite its Ready Vercel preview. Obtain the actual failure log before another correction.
+
+Current open work: #153 product SEO (not mergeable/current-main rebase needed), #154 AIS-140 Tricity (older-base contact-routing regression), #156 progress-ledger reconciliation, #157 D6 test repair and #158 canonical/sitemap plus Product Showcase. Keep them scoped and do not merge unrelated or duplicate branches. Main baseline recorded by the PR bases is 1818bc91f888c5b30b947d6af1767751d17c6f34.
+
+No publication, IndexNow acceptance or Google indexing/ranking claim for the 13 Dec East India continuation branch. International expansion remains on hold; the existing international SEO setting was not changed. GSC Wizard and all backend/panel/database/device systems remain untouched.
