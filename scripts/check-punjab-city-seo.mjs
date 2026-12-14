@@ -55,7 +55,7 @@ assert.ok(districtPageSource.includes("cityGuides.map"), "Punjab district-to-cit
 assert.ok(sitemapSource.includes("punjabCityRoutes"), "Automatic Punjab city sitemap routes are missing");
 
 if (process.argv.includes("--source-only")) {
-  console.log("PASS: 104 Punjab city and town routes with automatic keywords, metadata, schema and links verified.");
+  console.log("PASS: 105 Punjab city and town routes with automatic keywords, metadata, schema and links verified.");
   process.exit(0);
 }
 
