@@ -11,7 +11,7 @@ const description = "Plan GPS tracking for Chandigarh cars, staff vehicles and d
 const social = { title, description, images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "NAVII GPS vehicle tracking in Chandigarh" }] };
 export const metadata: Metadata = {
   title, description,
-  keywords: uniqueKeywords(["GPS tracker Chandigarh", "vehicle tracking system Chandigarh", "car GPS tracker Chandigarh", "fleet management Chandigarh", "GPS tracker Manimajra", "GPS tracking Chandigarh Industrial Area", "Tricity vehicle tracking"]),
+  keywords: uniqueKeywords(["GPS tracker Chandigarh", "vehicle tracking system Chandigarh", "car GPS tracker Chandigarh", "fleet management Chandigarh", "GPS tracker Manimajra", "GPS tracking Chandigarh Industrial Area", "GPS tracker Sector 18 Chandigarh", "GPS tracker Sector 20 Chandigarh", "vehicle tracking Sector 18 Chandigarh", "vehicle tracking Sector 20 Chandigarh", "Tricity vehicle tracking"]),
   alternates: { canonical: url },
   openGraph: { ...social, url, type: "website" },
   twitter: { ...social, card: "summary_large_image" },
@@ -21,6 +21,8 @@ const areas = [
   { id: "sector-routes", title: "Sector deliveries and service vehicles", text: "For customer visits and multi-stop deliveries around Sectors 17, 22, 34 and 35, review trip history against your planned stops. Use customer-site geofences to identify arrivals and departures, then investigate long stops with the driver instead of treating every delay as a missed delivery." },
   { id: "industrial-area", title: "Industrial Area Phase I and Phase II", text: "For vehicles moving between industrial premises and delivery points, define separate depot and customer geofences. Review departure times, return journeys and trip distances together. Confirm the vehicle power supply and any supported ignition or accessory inputs before selecting a tracker." },
   { id: "manimajra", title: "Manimajra and eastern Chandigarh routes", text: "For field teams and commercial vehicles working around Manimajra and onward toward Panchkula, agree on the stops dispatchers need to see. Test mobile-network reception on the actual route and distinguish the last reported position from a fresh location update when reviewing the map." },
+  { id: "sector-18", title: "Sector 18 Chandigarh", text: "Include Sector 18 market, office and residential pickup or delivery points in the planned route. Use separate site geofences where needed and compare recorded arrivals with the dispatcher or delivery log; a location event alone does not confirm a completed visit." },
+  { id: "sector-20", title: "Sector 20 Chandigarh", text: "Plan vehicle movement around Sector 20 and connecting eastern-sector roads using the actual depot and customer stops. Test location timestamps and supported alerts on a representative trip before relying on reports for daily dispatch." },
   { id: "staff-transport", title: "Staff transport and school vehicle journeys", text: "For scheduled pickups across Chandigarh sectors, compare planned departure and arrival windows with recorded journeys. Set up authorized dispatcher access and relevant geofences before rollout. Discuss alert support and data-access permissions for the selected device and platform." },
 ];
 const nearby = [
