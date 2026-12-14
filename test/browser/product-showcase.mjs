@@ -20,7 +20,12 @@ try {
   browser = await chromium.launch({ headless: true, args: ['--no-sandbox'] });
   const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, reducedMotion: 'reduce' });
   // Read-only local UI tests. Never contact analytics, WhatsApp, or production APIs.
-  await context.route('**/*', route => new URL(route.request().url()).origin === base ? route.continue() : route.abort());
+  await context.route('**/*', route => {
+    const requestUrl = new URL(route.request().url());
+    const isLocalApp = requestUrl.origin === base;
+    const isApprovedStaticProductImage = route.request().resourceType() === 'image' && requestUrl.protocol === 'https:' && requestUrl.hostname === 'ausha.co.in';
+    return isLocalApp || isApprovedStaticProductImage ? route.continue() : route.abort();
+  });
   const page = await context.newPage();
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
