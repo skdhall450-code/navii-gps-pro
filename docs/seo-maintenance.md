@@ -710,3 +710,15 @@ Resume this ledger and inspect open PRs before choosing a batch. Publishing a gu
 - [x] Add depot, subdivision/block, route and stale-location dispatch planning guidance without claiming local installation, service coverage or network guarantees.
 - [x] Extend the Home Chromium suite with Patna mobile/no-JS checks at 320px and 390px for canonical, district accuracy, exact area chips, schema, FAQs and Bihar navigation.
 - [ ] Required CI and production publication are pending; do not claim the page is live with these changes until the PR passes and is merged.
+
+
+## 2026-12-14 Chandigarh Tricity focal-area coverage
+
+- Expand the existing Mohali canonical with visible, keyword-supported local coverage for Phases 1–11, key GMADA sectors, IT City, Aerocity, Airport Road, industrial areas, TDI City, Sunny Enclave, Sohana, Balongi, Kumbra, Mataur and Landran Road. Phase-to-sector labels are local planning references; verify the exact address/sector for each enquiry.
+- Add Lalru as a Punjab city guide under the existing S.A.S. Nagar district registry. Include Lalru Mandi, Industrial Focal Point, Dapper, Handesra and connecting roads. Dera Bassi coverage includes Barwala Turn/Barwala Road and neighbouring industrial/locality focal points.
+- Expand Zirakpur local coverage for VIP Road, Patiala Road, Lohgarh, Dhakoli, Baltana, Gazipur and Peer Muchalla.
+- Expand Chandigarh local content for Manimajra, Sector 18 and Sector 20.
+- Expand Panchkula district coverage for major sectors, MDC, Industrial Area Phases I/II, Barwala, Pinjore and Kalka; Pinjore and Kalka retain their existing dedicated canonical city guides with local-area content.
+- Preserve existing Punjab/Haryana district and city canonical patterns. No thin standalone pages for every Mohali sector/phase; area terms remain grouped under the existing Mohali guide to avoid doorway-page duplication.
+- Geography references: GMADA official portal and 2026 tender https://www.gmada.in/ and https://www.gmada.gov.in/sites/default/files/2026-03/New%20Doc%2003-10-2026%2009.55.pdf ; SAS Nagar Police Barwala Turn/Lalru listing https://sasnagar.punjabpolice.gov.in/acc_pron_area.php ; Census District Handbook S.A.S. Nagar map https://censusindia.gov.in/nada/index.php/catalog/1014/download/3070/DH_2011_0318_PART_A_DCHB_SAHIBZADA_AJIT_SINGH_NAGAR.pdf .
+- Required validation: Punjab/Haryana source SEO checks, lint, full Next.js build, rendered SEO audits, sitemap uniqueness and browser checks. No production publish until all required checks pass.
