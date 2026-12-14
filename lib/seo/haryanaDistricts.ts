@@ -7,6 +7,7 @@ export type HaryanaDistrictSeo = {
   name: string;
   cities: string[];
   sectors: string[];
+  localAreas?: string[];
   localContext: string;
   planningNote: string;
 };
@@ -52,6 +53,9 @@ export const haryanaDistricts: HaryanaDistrictSeo[] = haryanaDistrictSeeds.map(
     name,
     cities,
     sectors,
+    localAreas: slug === "panchkula"
+      ? ["Panchkula Sectors 1 to 28", "Mansa Devi Complex (MDC)", "Industrial Area Phase I", "Industrial Area Phase II", "Sector 20 Panchkula", "Panchkula Extension", "Barwala (Panchkula district)", "Pinjore", "Kalka", "Raipur Rani"]
+      : undefined,
     localContext: `${name} district fleet operations connect ${routeProfile}, where vehicle location, trip history and supported alerts can help authorized teams coordinate daily routes.`,
     planningNote: `Before deployment in ${name} district, confirm ${planningFocus}, device and SIM compatibility, installation responsibility, data retention and ongoing NAVII GPS platform support.`,
   }),
@@ -75,6 +79,7 @@ export function generateHaryanaDistrictKeywords(district: HaryanaDistrictSeo) {
       `GPS tracker ${city}`,
       `vehicle tracking system ${city}`,
     ]),
+    ...(district.localAreas ?? []).flatMap((area) => [`GPS tracker ${area}`, `vehicle tracking ${area}`]),
   ])];
 }
 
