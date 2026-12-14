@@ -235,6 +235,8 @@ export default function AIS140GPSPage() {
                 ["Mohali", "/ais-140-gps/mohali", "Plan Punjab-side fleet requirements and activation."],
                 ["Dera Bassi", "/ais-140-gps/dera-bassi", "Discuss local installation coordination from NAVII GPS."],
                 ["Panchkula", "/ais-140-gps/panchkula", "Review Haryana-specific approval and backend steps."],
+                ["Punjab", "/ais-140-gps/punjab", "Find AIS-140 VLTD device availability across Punjab."],
+                ["Haryana", "/ais-140-gps/haryana", "Find AIS-140 VLTD device availability across Haryana."],
               ].map(([name, href, summary]) => (
                 <article key={href} className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
                   <h3 className="text-xl font-bold text-slate-900">{name}</h3>
