@@ -23,10 +23,10 @@ const cities = seeds.flatMap(([districtSlug, districtName, districtCities]) =>
 );
 const publishedLocations = cities.filter((location) => location.slug !== location.districtSlug);
 
-assert.equal(cities.length, 104, "Expected all 104 Punjab city and town records");
+assert.equal(cities.length, 105, "Expected all 105 Punjab city and town records");
 assert.equal(
   new Set(cities.map((city) => `${city.districtSlug}/${city.slug}`)).size,
-  104,
+  105,
   "Duplicate Punjab district-city routes",
 );
 for (const city of publishedLocations) {
@@ -42,6 +42,12 @@ const sitemapSource = readFileSync("app/sitemap.ts", "utf8");
 assert.ok(cityDataSource.includes("punjabDistricts.flatMap"), "Automatic Punjab city generation is missing");
 assert.ok(cityDataSource.includes("generatePunjabCityKeywords"), "Automatic Punjab city keywords are missing");
 assert.ok(cityDataSource.includes("generatePunjabCityMetadata"), "Automatic Punjab city metadata is missing");
+assert.ok(cityDataSource.includes("Phase 1 (Sector 55)") && cityDataSource.includes("Phase 11 (Sector 65)"), "Mohali Phase 1–11 focal areas are missing");
+assert.ok(cityDataSource.includes("Sectors 76 to 80") && cityDataSource.includes("IT City: Sectors 66B, 82A and 83A"), "Mohali GMADA/IT City areas are missing");
+assert.ok(cityDataSource.includes("Barwala Turn and Barwala Road") && cityDataSource.includes("Industrial Focal Point Dera Bassi"), "Dera Bassi focal areas are missing");
+assert.ok(cityDataSource.includes("VIP Road") && cityDataSource.includes("Dhakoli") && cityDataSource.includes("Baltana"), "Zirakpur focal areas are missing");
+assert.ok(cityDataSource.includes("Lalru–Banur Road") && districtSource.includes('"Lalru"'), "Lalru focal point and route are missing");
+assert.ok(cityPageSource.includes("city.localAreas.map"), "Visible Punjab local-area coverage is missing");
 assert.ok(routeSource.includes("punjabCities.map"), "Automatic Punjab city static params are missing");
 assert.ok(routeSource.includes("generatePunjabCityMetadata"), "Punjab city route metadata is missing");
 assert.ok(cityPageSource.includes('"@type": "City"'), "Punjab city Service schema coverage is missing");
