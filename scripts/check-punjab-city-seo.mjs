@@ -100,4 +100,17 @@ for (const city of publishedLocations) {
   );
 }
 
-console.log(`PASS: ${publishedLocations.length} published Punjab city and town pages; canonical, schema, sitemap and district links verified.`);
+const areaPages = [
+  ["/gps-tracker/punjab/sahibzada-ajit-singh-nagar/mohali", ["Phase 1 (Sector 55)", "Phase 11 (Sector 65)", "Sectors 76 to 80", "IT City: Sectors 66B, 82A and 83A", "Aerocity", "Airport Road"]],
+  ["/gps-tracker/punjab/sahibzada-ajit-singh-nagar/dera-bassi", ["Barwala Turn and Barwala Road", "Industrial Focal Point Dera Bassi", "Lalru"]],
+  ["/gps-tracker/punjab/sahibzada-ajit-singh-nagar/zirakpur", ["VIP Road", "Dhakoli", "Baltana"]],
+  ["/gps-tracker/punjab/sahibzada-ajit-singh-nagar/lalru", ["Lalru Mandi", "Industrial Focal Point", "Lalru–Banur Road"]],
+];
+for (const [route, labels] of areaPages) {
+  const html = readFileSync(`${root}${route}.html`, "utf8");
+  for (const label of labels) assert.ok(html.includes(label), `Missing Tricity coverage label "${label}" on ${route}`);
+}
+const chandigarhHtml = readFileSync(`${root}/gps-tracker/chandigarh.html`, "utf8");
+assert.ok(chandigarhHtml.includes("Manimajra") && chandigarhHtml.includes("Sector 18 Chandigarh") && chandigarhHtml.includes("Sector 20 Chandigarh"), "Chandigarh Manimajra / Sector 18 / Sector 20 coverage missing");
+
+console.log(`PASS: ${publishedLocations.length} Punjab city and town pages; Tricity Mohali, Dera Bassi, Zirakpur, Lalru and Chandigarh focal areas, canonical, schema, sitemap and district links verified.`);
