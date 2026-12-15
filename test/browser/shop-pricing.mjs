@@ -142,7 +142,7 @@ try {
   await page.goto(base+'/shop-now',{waitUntil:'networkidle'});
   for(const width of [1440,1024,768,390,320]){
     await page.setViewportSize({width,height:1000});
-    for(const image of await page.locator('main img').all()){await image.scrollIntoViewIfNeeded();await image.evaluate(image=>image.decode());}
+    for(const image of await page.locator('main img').all()){await image.scrollIntoViewIfNeeded();await image.evaluate(async image=>{try{await image.decode();}catch(error){throw new Error(`Shop Now image failed to decode: ${image.currentSrc||image.src} (alt=${image.alt||'none'}, naturalWidth=${image.naturalWidth}, complete=${image.complete}): ${error.message}`);}});}
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),`No overflow ${width}`);
     for(const card of await page.locator('[data-offer]').all()){
       const bounds=await card.boundingBox();assert.ok(bounds.x>=0&&bounds.x+bounds.width<=width,`Card contained ${width}`);
