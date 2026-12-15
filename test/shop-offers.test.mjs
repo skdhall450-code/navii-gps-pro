@@ -110,9 +110,9 @@ test('both dash cams charge shipping only, while OBD includes all approved servi
     assert.equal(price.extraBasePaise,25000);
     assert.equal(price.extraGstPaise,4500);
     assert.equal(price.totalPaise,total);
-    assert.equal(price.payablePaise,total);
-    assert.equal(price.roundOffPaise,0);
-    assert.equal(price.basePaise+price.gstPaise+price.roundOffPaise,total);
+    assert.equal(price.payablePaise,payable);
+    assert.equal(price.roundOffPaise,roundOff);
+    assert.equal(price.basePaise+price.gstPaise+price.roundOffPaise,payable);
   }
   const obd=byId('obd');
   assert.deepEqual(getCompleteShopPrice(obd.variants[0].baseInr,obd.chargePolicy).charges.map(c=>c.id),['sim','platform','shipping']);
