@@ -116,5 +116,8 @@ for (const [route, labels] of areaPages) {
 }
 const chandigarhHtml = readFileSync(`${root}/gps-tracker/chandigarh.html`, "utf8");
 assert.ok(chandigarhHtml.includes("Manimajra") && chandigarhHtml.includes("Sector 18 Chandigarh") && chandigarhHtml.includes("Sector 20 Chandigarh"), "Chandigarh Manimajra / Sector 18 / Sector 20 coverage missing");
+for (const label of ["IT Park", "Kishangarh", "Mauli Jagran", "Burail", "Badheri", "Attawa", "Dhanas", "Maloya", "Dadumajra", "Ram Darbar", "Behlana"]) {
+  assert.ok(chandigarhHtml.includes(label), `Chandigarh locality coverage missing: ${label}`);
+}
 
 console.log(`PASS: ${publishedLocations.length} Punjab city and town pages; Tricity Mohali, Dera Bassi, Zirakpur, Lalru and Chandigarh focal areas, canonical, schema, sitemap and district links verified.`);
