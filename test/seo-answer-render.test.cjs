@@ -55,12 +55,18 @@ test('all contact answers are in initial HTML, accessible without JavaScript', (
   for (const text of ['installation availability', 'approval documents', 'mobile and web platform', 'hardware, subscription and account permissions']) assert.ok(html.includes(text));
   assert.doesNotMatch(html, /AIS 140 compliant GPS|iOS and Web Platform|across India through our support network/);
 });
-test('all product pages omit unverified offers and commercial prices', async () => {
+test('product pages expose only verified commercial offers and omit unverified prices', async () => {
   for (const product of products) {
     const html = renderToStaticMarkup(await ProductPage({ params: Promise.resolve({ slug: product.slug }) }));
     const graph = schemas(html);
     assert.ok(graph.some(item => item['@type'] === 'Product'));
-    assert.deepEqual(offerPaths(jsonLdDocuments(html)), [], product.slug);
+    const productSchema = graph.find(item => item['@type'] === 'Product');
+    if (product.slug === 'd6-dash-dual-dash-camera') {
+      assert.deepEqual(productSchema.offers, { '@type': 'Offer', priceCurrency: 'INR', price: 3800 });
+    } else {
+      assert.deepEqual(offerPaths(jsonLdDocuments(html)), [], product.slug);
+      assert.equal(productSchema.offers, undefined, product.slug);
+    }
     assert.doesNotMatch(html, /G17 price and included charges|Payable after round-off|2525\.00|2,525\.00/);
   }
 });
