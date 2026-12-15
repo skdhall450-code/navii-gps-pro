@@ -42,6 +42,10 @@ const sitemapSource = readFileSync("app/sitemap.ts", "utf8");
 assert.ok(cityDataSource.includes("haryanaDistricts.flatMap"), "Automatic Haryana city generation is missing");
 assert.ok(cityDataSource.includes("generateHaryanaCityKeywords"), "Automatic Haryana city keywords are missing");
 assert.ok(cityDataSource.includes("generateHaryanaCityMetadata"), "Automatic Haryana city metadata is missing");
+assert.ok(districtSource.includes("Panchkula Sectors 1 to 28") && districtSource.includes("Industrial Area Phase II"), "Panchkula district focal areas are missing");
+assert.ok(cityDataSource.includes("Pinjore town") && cityDataSource.includes("Kalka railway station area"), "Pinjore and Kalka focal areas are missing");
+assert.ok(cityPageSource.includes("city.localAreas.map"), "Visible Haryana city local-area coverage is missing");
+assert.ok(readFileSync("components/seo/HaryanaDistrictGpsPage.tsx", "utf8").includes("district.localAreas.map"), "Visible Haryana district local-area coverage is missing");
 assert.ok(routeSource.includes("haryanaCities.map"), "Automatic Haryana city static params are missing");
 assert.ok(routeSource.includes("generateHaryanaCityMetadata"), "City route metadata is missing");
 assert.ok(cityPageSource.includes('"@type": "City"'), "City Service schema coverage is missing");
@@ -105,4 +109,15 @@ for (const city of publishedCities) {
   );
 }
 
-console.log(`PASS: ${publishedCities.length} published Haryana city and town pages; canonical, schema, sitemap and district links verified.`);
+const panchkulaHtml = readFileSync(`${root}/gps-tracker/haryana/panchkula.html`, "utf8");
+for (const label of ["Panchkula Sectors 1 to 28", "Industrial Area Phase I", "Barwala (Panchkula district)", "Pinjore", "Kalka"]) {
+  assert.ok(panchkulaHtml.includes(label), `Missing Panchkula district area label: ${label}`);
+}
+for (const [slug, labels] of [
+  ["pinjore", ["Pinjore town", "HMT Township area", "Pinjore–Kalka Road"]],
+  ["kalka", ["Kalka town", "Kalka railway station area", "Kalka–Parwanoo approach"]],
+]) {
+  const html = readFileSync(`${root}/gps-tracker/haryana/panchkula/${slug}.html`, "utf8");
+  for (const label of labels) assert.ok(html.includes(label), `Missing ${slug} area label: ${label}`);
+}
+console.log(`PASS: ${publishedCities.length} Haryana city and town pages; Panchkula sectors, Pinjore and Kalka area coverage, canonical, schema, sitemap and district links verified.`);

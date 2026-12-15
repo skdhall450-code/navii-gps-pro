@@ -96,24 +96,26 @@ test('final payable rounds to nearest rupee without altering GST or components',
     const price=getCompleteShopPrice(variant.baseInr,offer.chargePolicy);
     const text=new URL(getShopEnquiryUrl(offer,variant)).searchParams.get('text');
     assert.ok(text.includes(`Final payable: INR ${(price.payablePaise/100).toFixed(2)}`));
-    assert.ok(text.includes(offer.chargePolicy==='shipping-only'?'Round-off: +INR 0.00':'Round-off: -INR 0.20'));
+    const roundOffSign = price.roundOffPaise < 0 ? '-' : '+';
+    const roundOffAmount = (Math.abs(price.roundOffPaise) / 100).toFixed(2);
+    assert.ok(text.includes(`Round-off: ${roundOffSign}INR ${roundOffAmount}`));
   }
 });
 
 test('both dash cams charge shipping only, while OBD includes all approved services', () => {
-  for(const [id,total] of [['non-ai-dashcam',619500],['ai-dashcam',855500]]) {
+  for(const [id,total,payable,roundOff] of [['d6-dash',409460,409500,40],['non-ai-dashcam',619500,619500,0],['ai-dashcam',855500,855500,0]]) {
     const offer=byId(id), price=getCompleteShopPrice(offer.variants[0].baseInr,offer.chargePolicy);
     assert.equal(offer.chargePolicy,'shipping-only');
     assert.deepEqual(price.charges.map(c=>c.id),['shipping']);
     assert.equal(price.extraBasePaise,25000);
     assert.equal(price.extraGstPaise,4500);
     assert.equal(price.totalPaise,total);
-    assert.equal(price.payablePaise,total);
-    assert.equal(price.roundOffPaise,0);
-    assert.equal(price.basePaise+price.gstPaise+price.roundOffPaise,total);
+    assert.equal(price.payablePaise,payable);
+    assert.equal(price.roundOffPaise,roundOff);
+    assert.equal(price.basePaise+price.gstPaise+price.roundOffPaise,payable);
   }
   const obd=byId('obd');
   assert.deepEqual(getCompleteShopPrice(obd.variants[0].baseInr,obd.chargePolicy).charges.map(c=>c.id),['sim','platform','shipping']);
-  assert.equal(shopOffers.length,9);
-  assert.equal(shopOffers.flatMap(o=>o.variants).length,10);
+  assert.equal(shopOffers.length,10);
+  assert.equal(shopOffers.flatMap(o=>o.variants).length,11);
 });

@@ -710,3 +710,76 @@ Resume this ledger and inspect open PRs before choosing a batch. Publishing a gu
 - [x] Add depot, subdivision/block, route and stale-location dispatch planning guidance without claiming local installation, service coverage or network guarantees.
 - [x] Extend the Home Chromium suite with Patna mobile/no-JS checks at 320px and 390px for canonical, district accuracy, exact area chips, schema, FAQs and Bihar navigation.
 - [ ] Required CI and production publication are pending; do not claim the page is live with these changes until the PR passes and is merged.
+
+
+## 2026-12-14 Chandigarh Tricity focal-area coverage
+
+- Expand the existing Mohali canonical with visible, keyword-supported local coverage for Phases 1–11, key GMADA sectors, IT City, Aerocity, Airport Road, industrial areas, TDI City, Sunny Enclave, Sohana, Balongi, Kumbra, Mataur and Landran Road. Phase-to-sector labels are local planning references; verify the exact address/sector for each enquiry.
+- Add Lalru as a Punjab city guide under the existing S.A.S. Nagar district registry. Include Lalru Mandi, Industrial Focal Point, Dapper, Handesra and connecting roads. Dera Bassi coverage includes Barwala Turn/Barwala Road and neighbouring industrial/locality focal points.
+- Expand Zirakpur local coverage for VIP Road, Patiala Road, Lohgarh, Dhakoli, Baltana, Gazipur and Peer Muchalla.
+- Expand Chandigarh local content for Manimajra, Sector 18 and Sector 20.
+- Expand Panchkula district coverage for major sectors, MDC, Industrial Area Phases I/II, Barwala, Pinjore and Kalka; Pinjore and Kalka retain their existing dedicated canonical city guides with local-area content.
+- Preserve existing Punjab/Haryana district and city canonical patterns. No thin standalone pages for every Mohali sector/phase; area terms remain grouped under the existing Mohali guide to avoid doorway-page duplication.
+- Geography references: GMADA official portal and 2026 tender https://www.gmada.in/ and https://www.gmada.gov.in/sites/default/files/2026-03/New%20Doc%2003-10-2026%2009.55.pdf ; SAS Nagar Police Barwala Turn/Lalru listing https://sasnagar.punjabpolice.gov.in/acc_pron_area.php ; Census District Handbook S.A.S. Nagar map https://censusindia.gov.in/nada/index.php/catalog/1014/download/3070/DH_2011_0318_PART_A_DCHB_SAHIBZADA_AJIT_SINGH_NAGAR.pdf .
+- Required validation: Punjab/Haryana source SEO checks, lint, full Next.js build, rendered SEO audits, sitemap uniqueness and browser checks. No production publish until all required checks pass.
+
+
+## Chandigarh and 30–40 km Tricity locality audit — 2026-12-15
+
+This is a curated local-intent coverage inventory, not a claim that every revenue village inside a circular radius has an individual SEO page. Use the district administration's current town, tehsil, block and village records as the geographic source of truth; group villages and colonies into useful existing city guides unless a separate page can support genuinely distinct fleet-planning content.
+
+### Coverage status key
+
+- **Existing route + focal areas:** a dedicated route exists and renders a visible locality list or authored operational sections.
+- **Existing route, needs locality expansion:** route exists, but the focal-area list is incomplete and is being extended in this branch.
+- **Mentioned / parent-only:** locality is named on a district, state or neighbouring-city page but does not yet have its own detailed focal-area section.
+- **Out of core radius / verify before adding:** relevant to the wider region, but do not imply it is inside 40 km without a route-distance check.
+
+### Punjab — Sahibzada Ajit Singh Nagar district
+
+| Cluster | Localities to represent in the relevant existing guide | Status / route |
+| --- | --- | --- |
+| Mohali / SAS Nagar | Phases 1–11; sectors 48-C–71, 76–80, 88–91 and developed GMADA sectors; IT City (66B, 82A, 83A); Aerocity; Airport Road; JLPL and Mohali Industrial Areas; TDI City; Sunny Enclave; Sohana; Balongi; Kumbra; Mataur; Landran Road; Knowledge City | Existing route; expanded focal list — /gps-tracker/punjab/sahibzada-ajit-singh-nagar/mohali |
+| New Chandigarh / Mullanpur | Mullanpur New Chandigarh, Mullanpur–Siswan approach, Nayagaon and Kansal | Added as Mohali-side connected operating areas; verify exact stop/address |
+| Kharar | Mundi Kharar, Sunny Enclave, Khanpur, Landran Road, Kharar–Kurali Road, Kharar–Morinda Road, Gharuan, Desumajra, Sante Majra, Bhago Majra | Existing dedicated route; focal list added — /gps-tracker/punjab/sahibzada-ajit-singh-nagar/kharar |
+| Kurali | Kurali town and mandi, bus stand/market, Kurali–Chandigarh Road, Kurali–Morinda Road, Kurali–Siswan Road, Mullanpur New Chandigarh and Sialba Majri approaches | Existing dedicated route; focal list added — /gps-tracker/punjab/sahibzada-ajit-singh-nagar/kurali |
+| Zirakpur | VIP Road, Patiala Road, Chandigarh–Ambala Highway, Lohgarh, Dhakoli, Baltana, Gazipur, Peer Muchalla, High Ground Road, Singhpura, Pabhat, Chhat, Nabha and Kishanpura | Existing route; focal list expanded — /gps-tracker/punjab/sahibzada-ajit-singh-nagar/zirakpur |
+| Dera Bassi / Mubarakpur | Dera Bassi town, Barwala Turn/Road, Bhankharpur, Mubarakpur, Jawaharpur, Handesra, Saidpura, Rampur Sainian, Hasanpur and Industrial Focal Point | Existing route; focal list expanded — /gps-tracker/punjab/sahibzada-ajit-singh-nagar/dera-bassi |
+| Lalru / Dappar | Lalru Mandi, Industrial Focal Point, Dapper/Dappar, Handesra, Lalru–Banur Road and Chandigarh–Ambala Highway corridor | Existing route; focal list expanded — /gps-tracker/punjab/sahibzada-ajit-singh-nagar/lalru |
+| Banur / Landran / Gharuan | Banur town and approach roads; Landran junction and university/education corridor; Gharuan and Kharar-side connecting roads | Mentioned / linked operating areas; do not create thin pages until a distinct guide is justified |
+
+Administrative validation: [S.A.S. Nagar subdivisions and blocks](https://sasnagar.nic.in/subdivisions-blocks/) and [district administrative setup](https://sasnagar.nic.in/administrative-setup/) identify Mohali, Kharar, Dera Bassi, Kurali, Zirakpur and the district's tehsil/block structure. The district source records a large rural village inventory; this checklist deliberately groups nearby villages into city/cluster guides instead of generating hundreds of thin pages.
+
+### Haryana — Panchkula district
+
+| Cluster | Localities to represent in the relevant existing guide | Status / route |
+| --- | --- | --- |
+| Panchkula urban | Sectors 1–28, MDC, Industrial Area Phases I/II, Panchkula Extension, Sector 20 and adjoining planned-sector corridors | Existing route; focal list expanded — /gps-tracker/haryana/panchkula |
+| Chandimandir / eastern edge | Chandimandir, Chandimandir Cantonment, Ramgarh, Bir Ghaggar, Surajpur and Saketri | Added to Panchkula district/city focal list |
+| Pinjore | Pinjore town, HMT Township, Pinjore Gardens area, Surajpur, Bhogpur and Pinjore–Kalka Road | Existing city route — /gps-tracker/haryana/panchkula/pinjore |
+| Kalka | Kalka town, railway station area, Pinjore–Kalka Road and Kalka–Parwanoo approach | Existing city route — /gps-tracker/haryana/panchkula/kalka |
+| Barwala / Raipur Rani | Barwala town and block villages; Naggal, Mauli, Tabar, Batour; Raipur Rani, Hangola, Sarkpur, Sultanpur, Bhood and Naya Gaon | Existing city routes; focal lists added |
+| Morni Hills | Morni and hill-route villages | District-level adjacent-area mention; outer-radius location, not a core 30 km claim |
+
+Administrative validation: [Panchkula administrative setup](https://panchkula.nic.in/administrative-setup/), [subdivisions and blocks](https://panchkula.nic.in/subdivision-blocks/) and [village and panchayat inventory](https://panchkula.nic.in/village-panchayats/). Panchkula district's village inventory is much larger than its urban sectors; only representative local clusters should be surfaced on the city guide.
+
+### Chandigarh — union territory
+
+| Cluster | Localities / sectors to cover on the Chandigarh guide | Status |
+| --- | --- | --- |
+| Central commercial sectors | Sectors 17, 22, 34 and 35 | Existing authored content |
+| Northern / eastern belt | Sector grid, IT Park, Kishangarh, Daria, Mauli Jagran, Bapu Dham Colony and Manimajra-side routes | Added grouped operational section |
+| Central / southern belt | Sector 36–56 residential, institutional and market corridors; Burail, Badheri, Attawa, Kajheri and Palsora | Added grouped operational section |
+| Western / peripheral belt | Dhanas, Maloya, Dadumajra, Hallo Majra, Ram Darbar, Behlana and airport-side approaches | Added grouped operational section |
+| Industrial areas | Industrial Area Phases I and II | Existing authored content |
+
+Do not treat every named locality as an independently served installation zone. Confirm the customer's exact address, device compatibility, network reporting and installation arrangements before quoting.
+
+### Release and completion gates
+
+1. Confirm every listed locality is rendered on the intended existing route, not merely present in a metadata keyword array.
+2. Run source SEO checks, lint, regression tests, production build, browser checks and the rendered sitemap/link audit.
+3. Verify canonical URL, one H1, visible local-area labels, matching structured data where applicable, parent/sibling navigation and sitemap inclusion.
+4. Inspect the Vercel preview at the exact PR head. Do not merge or publish if required checks are pending or failing.
+5. After production deployment, verify HTTP response, canonical, rendered sections and sitemap. IndexNow submission is not proof of Google indexing or ranking.
+6. Keep a separate backlog for any locality not yet checked against the latest official local-government directory or whose road distance from Chandigarh is beyond the agreed radius.
