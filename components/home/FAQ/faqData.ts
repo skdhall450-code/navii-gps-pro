@@ -15,7 +15,7 @@ export const faqs = [
     id: 3,
     question: "Do you provide AIS-140 GPS devices?",
     answer:
-      "Yes. We provide AIS-140 compliant GPS tracking devices suitable for commercial vehicles, school buses and government applications.",
+      "AIS-140 requirements depend on the vehicle category and applicable authority rules. Contact us to verify the exact device approval, backend, activation and panic-button requirements for your vehicle before ordering.",
   },
   {
     id: 4,
@@ -33,7 +33,7 @@ export const faqs = [
     id: 6,
     question: "Do you provide installation across India?",
     answer:
-      "Yes. We provide professional installation and after-sales support through our nationwide service network.",
+      "Installation availability depends on the vehicle location and schedule. Share your location and vehicle details so the team can confirm arrangements and any travel or installation charges in a written quotation.",
   },
   {
     id: 7,
@@ -45,6 +45,6 @@ export const faqs = [
     id: 8,
     question: "Do you provide 24×7 technical support?",
     answer:
-      "Yes. Our technical support team is available to assist customers with installation, troubleshooting and platform support.",
+      "The published contact hours are Monday to Saturday, 09:30 AM to 06:30 PM. Contact the support team during these hours; confirm any after-hours assistance separately.",
   },
 ];
