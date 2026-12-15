@@ -30,7 +30,7 @@ try {
   await page.goto(base+'/shop-now',{waitUntil:'networkidle'});
   const consent=page.getByRole('button',{name:'Necessary Only',exact:true});if(await consent.isVisible())await consent.click();
   assert.equal(await page.locator('[data-offer]').count(),10);
-  assert.equal(await page.locator('[data-variant]').count(),10);
+  assert.equal(await page.locator('[data-variant]').count(),11);
   assert.equal(await page.locator('h1').count(),1);
   assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'),'https://naviigps.com/shop-now');
   for(const [id,amount] of [['g17','₹2,525.00'],['bt50','₹2,525.00'],['gx03','₹2,879.00'],['gs900','₹2,879.00'],['s15','₹4,649.00'],['obd','₹3,469.00'],['ai-dashcam','₹8,555.00'],['non-ai-dashcam','₹6,195.00']])assert.ok((await page.locator(`[data-offer="${id}"]`).innerText()).includes(amount));
