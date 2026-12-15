@@ -47,6 +47,8 @@ assert.ok(cityDataSource.includes("Sectors 76 to 80") && cityDataSource.includes
 assert.ok(cityDataSource.includes("Barwala Turn and Barwala Road") && cityDataSource.includes("Industrial Focal Point Dera Bassi"), "Dera Bassi focal areas are missing");
 assert.ok(cityDataSource.includes("VIP Road") && cityDataSource.includes("Dhakoli") && cityDataSource.includes("Baltana"), "Zirakpur focal areas are missing");
 assert.ok(cityDataSource.includes("Lalru–Banur Road") && districtSource.includes('"Lalru"'), "Lalru focal point and route are missing");
+assert.ok(cityDataSource.includes('"Mullanpur New Chandigarh"') && cityDataSource.includes('"Nayagaon"') && cityDataSource.includes('"Banur"'), "Mohali/New Chandigarh and adjoining focal areas are missing");
+assert.ok(cityDataSource.includes('"Mundi Kharar"') && cityDataSource.includes('"Gharuan"') && cityDataSource.includes('"Kurali Mandi"'), "Kharar and Kurali local-area coverage is missing");
 assert.ok(cityPageSource.includes("city.localAreas.map"), "Visible Punjab local-area coverage is missing");
 assert.ok(routeSource.includes("punjabCities.map"), "Automatic Punjab city static params are missing");
 assert.ok(routeSource.includes("generatePunjabCityMetadata"), "Punjab city route metadata is missing");
@@ -105,6 +107,8 @@ const areaPages = [
   ["/gps-tracker/punjab/sahibzada-ajit-singh-nagar/dera-bassi", ["Barwala Turn and Barwala Road", "Industrial Focal Point Dera Bassi", "Lalru"]],
   ["/gps-tracker/punjab/sahibzada-ajit-singh-nagar/zirakpur", ["VIP Road", "Dhakoli", "Baltana"]],
   ["/gps-tracker/punjab/sahibzada-ajit-singh-nagar/lalru", ["Lalru Mandi", "Industrial Focal Point", "Lalru–Banur Road"]],
+  ["/gps-tracker/punjab/sahibzada-ajit-singh-nagar/kharar", ["Mundi Kharar", "Sunny Enclave", "Gharuan"]],
+  ["/gps-tracker/punjab/sahibzada-ajit-singh-nagar/kurali", ["Kurali Mandi", "Kurali–Chandigarh Road", "Mullanpur New Chandigarh approach"]],
 ];
 for (const [route, labels] of areaPages) {
   const html = readFileSync(`${root}${route}.html`, "utf8");
