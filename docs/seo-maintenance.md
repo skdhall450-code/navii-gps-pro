@@ -710,3 +710,13 @@ Resume this ledger and inspect open PRs before choosing a batch. Publishing a gu
 - [x] Add depot, subdivision/block, route and stale-location dispatch planning guidance without claiming local installation, service coverage or network guarantees.
 - [x] Extend the Home Chromium suite with Patna mobile/no-JS checks at 320px and 390px for canonical, district accuracy, exact area chips, schema, FAQs and Bihar navigation.
 - [ ] Required CI and production publication are pending; do not claim the page is live with these changes until the PR passes and is merged.
+
+
+## 15 December 2026 homepage evidence-safe content batch
+
+- [x] Inspected current main `1818bc91f888c5b30b947d6af1767751d17c6f34`, open SEO PR inventory, route/UT registry, sitemap generator reference, robots source and both durable SEO ledgers before work.
+- [x] Confirmed the ordered geographic backlog is not “missing UT hubs”: all 36 state/UT hubs exist; the next active priority is Chandigarh Tricity focal-area work already in PR #160 (Mohali phases, Dera Bassi localities, Lalru, Zirakpur focal areas, Chandigarh and Panchkula/Pinjore/Kalka). Do not create competing routes. Existing East India work is in PR #159; Patna, Bhubaneswar, Ranchi and Kolkata route identities remain unchanged.
+- [x] Identified public homepage claims not substantiated by the inspected repository/source material: 25K+/500+/98% metrics, “Made in India”, blanket “AIS-140 Certified”, nationwide installation network, 24×7 support and named/rated customer testimonials. The homepage batch replaces unsupported counts/certification badges/testimonials with verifiable product capabilities and changes FAQs to require model/authority and location-specific confirmation.
+- [x] Live public evidence checked 15 Dec 2026: homepage and Shop Now were retrievable. Shop Now still says GPS/OBD/AIS offers “include” SIM/platform charges and shows aggregate payable; this remains a separate blocker tracked in PR #153. Contact page currently shows calling +91 88997 29705 and WhatsApp +91 77173 94007; homepage footer still labels +91 77173 94007 as Sales. Contact-channel consistency remains tracked in PR #145.
+- [ ] Homepage factuality branch requires exact-head source SEO, lint, regression, production build, rendered sitemap audit and desktop/mobile browser checks. No merge/publication or IndexNow submission until all required checks pass.
+- [ ] Next: finish PR #160 Tricity focal-area coverage; reconcile PR #153 product pricing/SEO and PR #145 channel routing against current main; then proceed with existing East India locality improvements. International expansion remains on hold. No backend, panel, database, service, DNS or device changes.
