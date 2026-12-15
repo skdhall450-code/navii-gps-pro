@@ -54,7 +54,7 @@ export const haryanaDistricts: HaryanaDistrictSeo[] = haryanaDistrictSeeds.map(
     cities,
     sectors,
     localAreas: slug === "panchkula"
-      ? ["Panchkula Sectors 1 to 28", "Mansa Devi Complex (MDC)", "Industrial Area Phase I", "Industrial Area Phase II", "Sector 20 Panchkula", "Panchkula Extension", "Barwala (Panchkula district)", "Pinjore", "Kalka", "Raipur Rani"]
+      ? ["Panchkula Sectors 1 to 28", "Mansa Devi Complex (MDC)", "Industrial Area Phase I", "Industrial Area Phase II", "Sector 20 Panchkula", "Panchkula Extension", "Chandimandir", "Chandimandir Cantonment", "Ramgarh", "Bir Ghaggar", "Surajpur", "Saketri", "Barwala (Panchkula district)", "Pinjore", "Kalka", "Raipur Rani", "Morni Hills"]
       : undefined,
     localContext: `${name} district fleet operations connect ${routeProfile}, where vehicle location, trip history and supported alerts can help authorized teams coordinate daily routes.`,
     planningNote: `Before deployment in ${name} district, confirm ${planningFocus}, device and SIM compatibility, installation responsibility, data retention and ongoing NAVII GPS platform support.`,
