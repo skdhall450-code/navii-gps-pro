@@ -245,15 +245,19 @@ export const punjabCities: PunjabCitySeo[] = punjabDistricts.flatMap(
               "Sectors 88 and 89", "Sectors 90 and 91", "Sector 101 / Aerotropolis",
               "GMADA Sectors 100 to 127 (where developed)", "Aerocity", "Airport Road", "JLPL Industrial Area",
               "Mohali Industrial Area", "TDI City", "Sunny Enclave", "Sohana", "Balongi", "Kumbra",
-              "Mataur", "Landran Road", "Knowledge City",
+              "Mataur", "Landran Road", "Knowledge City", "Mullanpur New Chandigarh", "Nayagaon", "Kansal", "Banur", "Landran", "Gharuan", "Mullanpur–Siswan Road", "Sohana Extension",
             ]
           : district.slug === "sahibzada-ajit-singh-nagar" && name === "Dera Bassi"
-            ? ["Dera Bassi town", "Barwala Turn and Barwala Road", "Bhankharpur", "Mubarakpur", "Jawaharpur", "Handesra", "Lalru", "Lalru Mandi", "Dapper", "Industrial Focal Point Dera Bassi"]
+            ? ["Dera Bassi town", "Barwala Turn and Barwala Road", "Bhankharpur", "Mubarakpur", "Jawaharpur", "Handesra", "Lalru", "Lalru Mandi", "Dapper", "Industrial Focal Point Dera Bassi", "Saidpura", "Rampur Sainian", "Hasanpur", "Dera Bassi Industrial Area"]
             : district.slug === "sahibzada-ajit-singh-nagar" && name === "Zirakpur"
-              ? ["VIP Road", "Patiala Road", "Chandigarh–Ambala Highway", "Lohgarh", "Dhakoli", "Baltana", "Gazipur", "Peer Muchalla"]
+              ? ["VIP Road", "Patiala Road", "Chandigarh–Ambala Highway", "Lohgarh", "Dhakoli", "Baltana", "Gazipur", "Peer Muchalla", "High Ground Road", "Singhpura", "Pabhat", "Chhat", "Nabha", "Kishanpura"]
               : district.slug === "sahibzada-ajit-singh-nagar" && name === "Lalru"
-                ? ["Lalru Mandi", "Industrial Focal Point", "Dapper", "Handesra", "Lalru–Banur Road", "Chandigarh–Ambala Highway"]
-                : undefined,
+                ? ["Lalru Mandi", "Industrial Focal Point", "Dapper", "Handesra", "Lalru–Banur Road", "Chandigarh–Ambala Highway", "Dappar Toll Plaza corridor", "Lalru railway station area"]
+                : district.slug === "sahibzada-ajit-singh-nagar" && name === "Kharar"
+                  ? ["Mundi Kharar", "Sunny Enclave", "Khanpur", "Landran Road", "Kharar–Kurali Road", "Kharar–Morinda Road", "Gharuan", "Desumajra", "Sante Majra", "Bhago Majra", "Kharar bus stand and market area"]
+                  : district.slug === "sahibzada-ajit-singh-nagar" && name === "Kurali"
+                    ? ["Kurali town", "Kurali Mandi", "Kurali bus stand and market area", "Kurali–Chandigarh Road", "Kurali–Morinda Road", "Kurali–Siswan Road", "Mullanpur New Chandigarh approach", "Sialba Majri approach"]
+                    : undefined,
       localContext: `${name} vehicle operations in ${district.name} district can include ${operatingProfile}. Connected planning may also cover ${nearbyLocations.slice(0, 3).join(", ")} and wider Punjab routes.`,
       planningNote: `For GPS tracking around ${name}, confirm the actual vehicle routes, mobile-network availability, compatible hardware and SIM, professional installation, authorized user access and alert responsibilities before deployment.`,
     };
