@@ -2,30 +2,10 @@
 
 
 const stats = [
-  {
-    id: 1,
-    value: "25K+",
-    label: "Vehicles Online",
-    icon: "🚗",
-  },
-  {
-    id: 2,
-    value: "500+",
-    label: "Business Clients",
-    icon: "🏢",
-  },
-  {
-    id: 3,
-    value: "98%",
-    label: "Customer Satisfaction",
-    icon: "⭐",
-  },
-  {
-    id: 4,
-    value: "24×7",
-    label: "Technical Support",
-    icon: "🛠️",
-  },
+  { id: 1, value: "GPS", label: "Vehicle location", icon: "📍" },
+  { id: 2, value: "Trips", label: "Route history", icon: "🗺️" },
+  { id: 3, value: "Alerts", label: "Geofences & events", icon: "🔔" },
+  { id: 4, value: "Fleet", label: "Vehicle reports", icon: "📊" },
 ];
 
 export default function CTAStats() {
