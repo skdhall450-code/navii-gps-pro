@@ -37,8 +37,9 @@ try {
   assert.ok((await page.locator('[data-offer="ais140"]').innerText()).includes('₹7,009.00'));
   assert.ok((await page.locator('[data-offer="ais140"]').innerText()).includes('₹8,779.00'));
   assert.ok((await page.locator('[data-offer="d6-dash"]').innerText()).includes('₹4,095.00'));
+  assert.equal(await page.getByText('+₹0.40',{exact:true}).count(),1);
   assert.ok(!(await page.locator('[data-offer="ais140"]').innerText()).includes('MRP'));
-  assert.equal(await page.getByText('−₹0.20',{exact:true}).count(),7);
+  assert.equal(await page.getByText('−₹0.20',{exact:true}).count(),8);
   assert.equal(await page.getByText('Product photo coming soon',{exact:true}).count(),6);
   for(const id of ['d6-dash','ai-dashcam','non-ai-dashcam']){
     const card=page.locator(`[data-offer="${id}"]`);
@@ -47,7 +48,7 @@ try {
     const enquiry=new URL(await card.locator('a[href^="https://wa.me/"]').getAttribute('href')).searchParams.get('text');
     assert.doesNotMatch(enquiry,/Airtel SIM|Software platform fee/);
   }
-  assert.equal(await page.getByText('+₹0.00',{exact:true}).count(),3);
+  assert.equal(await page.getByText('+₹0.00',{exact:true}).count(),2);
   assert.ok((await page.locator('#g17').innerText()).includes('₹2,500.00'));
   assert.ok(!(await page.locator('main').innerText()).includes('500 km'));
   for(const link of await page.locator('#device-offers a[href^="https://wa.me/"]').all()){
