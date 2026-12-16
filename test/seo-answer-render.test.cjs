@@ -55,13 +55,20 @@ test('all contact answers are in initial HTML, accessible without JavaScript', (
   for (const text of ['installation availability', 'approval documents', 'mobile and web platform', 'hardware, subscription and account permissions']) assert.ok(html.includes(text));
   assert.doesNotMatch(html, /AIS 140 compliant GPS|iOS and Web Platform|across India through our support network/);
 });
-test('all product pages omit unverified offers and commercial prices', async () => {
+test('product pages omit unverified offers while D6 exposes only its approved product price', async () => {
   for (const product of products) {
     const html = renderToStaticMarkup(await ProductPage({ params: Promise.resolve({ slug: product.slug }) }));
     const graph = schemas(html);
     assert.ok(graph.some(item => item['@type'] === 'Product'));
-    assert.deepEqual(offerPaths(jsonLdDocuments(html)), [], product.slug);
-    assert.doesNotMatch(html, /G17 price and included charges|Payable after round-off|2525\.00|2,525\.00/);
+    const offerLocations = offerPaths(jsonLdDocuments(html));
+    if (product.slug === 'd6-dash-dual-dash-camera') {
+      assert.equal(product.priceInclusiveGstInr, 3800);
+      assert.equal(offerLocations.length, 1, 'D6 has one approved product Offer');
+      assert.match(html, /3,800/);
+    } else {
+      assert.deepEqual(offerLocations, [], product.slug);
+      assert.doesNotMatch(html, /G17 price and included charges|Payable after round-off|2525\.00|2,525\.00/);
+    }
   }
 });
 test('every product renders all specification labels and values without hidden animation', () => {
