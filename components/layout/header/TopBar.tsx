@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Phone, Mail, BadgeCheck, LogIn } from "lucide-react";
+import { Phone, Mail, LogIn } from "lucide-react";
 
 export default function TopBar() {
   return (
@@ -10,11 +10,11 @@ export default function TopBar() {
         {/* Left */}
         <div className="flex items-center gap-6 text-sm">
           <a
-            href="tel:+917717394007"
+            href="tel:+918899729705"
             className="flex items-center gap-2 hover:text-cyan-300"
           >
             <Phone size={14} />
-            Sales: +91 77173 94007
+            Sales: +91 88997 29705
           </a>
 
           <a
@@ -28,14 +28,9 @@ export default function TopBar() {
 
         {/* Right */}
         <div className="flex items-center gap-5 text-xs text-slate-300">
-          <span className="flex items-center gap-1">
-            <BadgeCheck size={14} />
-            AIS 140
-          </span>
-
-          <span>ISO Certified</span>
-          <span>MSME</span>
-          <span>Startup India</span>
+          <span>Vehicle GPS Tracking</span>
+          <span>Fleet Software</span>
+          <span>Web & Mobile Access</span>
 
           <Link
             href="/login"
