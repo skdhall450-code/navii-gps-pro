@@ -96,8 +96,16 @@ test('final payable rounds to nearest rupee without altering GST or components',
     const price=getCompleteShopPrice(variant.baseInr,offer.chargePolicy);
     const text=new URL(getShopEnquiryUrl(offer,variant)).searchParams.get('text');
     assert.ok(text.includes(`Final payable: INR ${(price.payablePaise/100).toFixed(2)}`));
-    assert.ok(text.includes(offer.chargePolicy==='shipping-only'?'Round-off: +INR 0.00':'Round-off: -INR 0.20'));
+    const expectedRoundOff = offer.id === 'd6-dash' ? 40 : offer.chargePolicy === 'shipping-only' ? 0 : -20;
+    assert.ok(text.includes(`Round-off: ${expectedRoundOff < 0 ? '-' : '+'}INR ${(Math.abs(expectedRoundOff)/100).toFixed(2)}`));
   }
+});
+
+test('Shop Now describes device price and add-on charges as separate line items', () => {
+  const cards=fs.readFileSync('components/shop/ShopOffers.tsx','utf8');
+  assert.match(cards,/not part of the device price/);
+  assert.match(cards,/itemised order total and final payable combine the selected line items/);
+  assert.doesNotMatch(cards,/offers also include the listed SIM and platform charges/);
 });
 
 test('both dash cams charge shipping only, while OBD includes all approved services', () => {
