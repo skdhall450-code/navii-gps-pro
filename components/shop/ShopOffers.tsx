@@ -14,7 +14,7 @@ export default function ShopOffers() {
             <p className={styles.eyebrow}>THE NAVII COLLECTION</p>
             <h2 id="device-offers-title">Your device. Clear pricing.</h2>
           </div>
-          <p>Choose your model below. See device prices, 18% GST and shipping/handling clearly. GPS, OBD and AIS offers also include the listed SIM and platform charges; dash cam offers add shipping/handling only.</p>
+          <p>Compare each device price with separately itemised 18% GST, SIM, software platform and shipping/handling charges. Dash camera offers show shipping/handling only.</p>
         </div>
         <div className={styles.grid}>
           {shopOffers.map((offer) => (
