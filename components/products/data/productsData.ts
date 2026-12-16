@@ -97,12 +97,12 @@ export const products: Product[] = [
     badge: "FRONT + REAR RECORDING",
     shortDescription: "NAVII GPS D6 DASH dual dash camera with 1080P Full HD video, 12MP image resolution, a 2.4-inch LCD, 170° front lens, WDR and IR LED night vision, G-sensor file protection and loop recording.",
     description: "The NAVII GPS D6 DASH is a front-and-rear car dashboard camera for recording journeys and preserving important driving footage. The source product specification lists 1080P Full HD video, 12MP image resolution, a 2.4-inch LCD screen, a 170° front wide-angle lens, an f/1.8 aperture with WDR and IR LED night vision, built-in G-sensor footage locking, seamless loop recording and motion detection. The included suction mount attaches to the windshield. The camera is described as starting recording when the vehicle is ignited and saving footage when the engine is switched off. Rear-camera resolution and memory-card inclusion are not specified in the source listing and should be confirmed before ordering.",
-    image: "https://ausha.co.in/cdn/shop/files/B_a2a19fb0-2522-41b9-8cb7-cd6865cb9cd6_medium.jpg?v=1704884908",
+    image: "/assets/products/dashcam/main.png",
     gallery: [
-      "https://ausha.co.in/cdn/shop/files/B_a2a19fb0-2522-41b9-8cb7-cd6865cb9cd6_medium.jpg?v=1704884908",
-      "https://ausha.co.in/cdn/shop/files/1_263780d5-de75-45ce-bac4-ceae148c1886_medium.jpg?v=1704884908",
-      "https://ausha.co.in/cdn/shop/files/2_9430e200-5a28-4254-9e54-324ee28a9047_medium.jpg?v=1704884908",
-      "https://ausha.co.in/cdn/shop/files/3_3fb9f7a0-cb14-45f0-9556-d538e37ab5a5_medium.jpg?v=1704884908",
+      "/assets/products/dashcam/main.png",
+      "/assets/products/dashcam/1.png",
+      "/assets/products/dashcam/2.png",
+      "/assets/products/dashcam/3.png",
     ],
     features: [
       "1080P Full HD Video Recording",

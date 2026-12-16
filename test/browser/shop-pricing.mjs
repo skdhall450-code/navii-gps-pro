@@ -29,10 +29,10 @@ try {
   };
   await page.goto(base+'/shop-now',{waitUntil:'networkidle'});
   const consent=page.getByRole('button',{name:'Necessary Only',exact:true});if(await consent.isVisible())await consent.click();
-  assert.equal(await page.locator('[data-offer]').count(),9);
-  assert.equal(await page.locator('[data-variant]').count(),10);
+  assert.equal(await page.locator('[data-offer]').count(),10);
+  assert.equal(await page.locator('[data-variant]').count(),11);
   assert.equal(await page.locator('h1').count(),1);
-  assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'),'https://naviigps.com/shop-now');
+  assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'),'https://shop.naviigps.com');
   for(const [id,amount] of [['g17','₹2,525.00'],['bt50','₹2,525.00'],['gx03','₹2,879.00'],['gs900','₹2,879.00'],['s15','₹4,649.00'],['obd','₹3,469.00'],['ai-dashcam','₹8,555.00'],['non-ai-dashcam','₹6,195.00']])assert.ok((await page.locator(`[data-offer="${id}"]`).innerText()).includes(amount));
   assert.ok((await page.locator('[data-offer="ais140"]').innerText()).includes('₹7,009.00'));
   assert.ok((await page.locator('[data-offer="ais140"]').innerText()).includes('₹8,779.00'));
@@ -142,7 +142,7 @@ try {
   await page.goto(base+'/shop-now',{waitUntil:'networkidle'});
   for(const width of [1440,1024,768,390,320]){
     await page.setViewportSize({width,height:1000});
-    for(const image of await page.locator('main img').all()){await image.scrollIntoViewIfNeeded();await image.evaluate(image=>image.decode());}
+    for(const image of await page.locator('main img').all()){await image.scrollIntoViewIfNeeded();await image.evaluate(async image=>{try{await image.decode();}catch(error){throw new Error(`Shop Now image failed to decode: ${image.currentSrc||image.src} (alt=${image.alt||'none'}, naturalWidth=${image.naturalWidth}, complete=${image.complete}): ${error.message}`);}});}
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),`No overflow ${width}`);
     for(const card of await page.locator('[data-offer]').all()){
       const bounds=await card.boundingBox();assert.ok(bounds.x>=0&&bounds.x+bounds.width<=width,`Card contained ${width}`);
@@ -199,6 +199,6 @@ try {
     await apps.screenshot({path:`test-results/shop-browser/apps-${width}.png`});
   }
   assert.deepEqual(errors,[]);
-  const nojs=await browser.newContext({javaScriptEnabled:false,viewport:{width:390,height:844}});await nojs.route('**/*',r=>new URL(r.request().url()).origin===base?r.continue():r.abort());const staticPage=await nojs.newPage();await staticPage.goto(base+'/shop-now');assert.equal(await staticPage.locator('[data-offer]').count(),9);assert.ok((await staticPage.locator('[data-offer="bt50"]').innerText()).includes('₹2,525.20'));await nojs.close();
+  const nojs=await browser.newContext({javaScriptEnabled:false,viewport:{width:390,height:844}});await nojs.route('**/*',r=>new URL(r.request().url()).origin===base?r.continue():r.abort());const staticPage=await nojs.newPage();await staticPage.goto(base+'/shop-now');assert.equal(await staticPage.locator('[data-offer]').count(),10);assert.ok((await staticPage.locator('[data-offer="bt50"]').innerText()).includes('₹2,525.20'));await nojs.close();
   console.log('Shop pricing: ten options, arithmetic, links, responsive cards, both shared headers, keyboard/mobile navigation and no-JS PASS. No WhatsApp message sent.');
 }finally{if(browser)await browser.close();server.kill('SIGTERM');}
