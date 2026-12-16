@@ -85,10 +85,10 @@ test('two-year AIS validity does not silently double the 12-month SIM or platfor
 });
 
 test('final payable rounds to nearest rupee without altering GST or components', () => {
-  for(const [base,rounded] of [[1200,252500],[1500,287900],[3000,464900],[5000,700900],[6500,877900],[2000,346900],[7000,936900]]){
-    const price=getCompleteShopPrice(base);
+  for(const [base,rounded,roundOff] of [[1200,252500,-20],[1500,287900,-20],[3000,464900,-20],[5000,700900,-20],[6500,877900,-20],[2000,346900,-20],[7000,936900,-20],[3220,409500,40]]){
+    const price=getCompleteShopPrice(base,base===3220?'shipping-only':undefined);
     assert.equal(price.payablePaise,rounded);
-    assert.equal(price.roundOffPaise,-20);
+    assert.equal(price.roundOffPaise,roundOff);
     assert.equal(price.basePaise+price.gstPaise+price.roundOffPaise,price.payablePaise);
     assert.equal(price.device.gstPaise,Math.round(base*100*.18));
   }
@@ -114,6 +114,10 @@ test('both dash cams charge shipping only, while OBD includes all approved servi
   }
   const obd=byId('obd');
   assert.deepEqual(getCompleteShopPrice(obd.variants[0].baseInr,obd.chargePolicy).charges.map(c=>c.id),['sim','platform','shipping']);
-  assert.equal(shopOffers.length,9);
-  assert.equal(shopOffers.flatMap(o=>o.variants).length,10);
+  const d6=byId('d6-dash');
+  assert.equal(d6.chargePolicy,'shipping-only');
+  assert.equal(d6.variants[0].baseInr,3220,'₹3,800 approved D6 price includes GST');
+  assert.deepEqual(getCompleteShopPrice(3220,d6.chargePolicy).charges.map(c=>c.id),['shipping']);
+  assert.equal(shopOffers.length,10);
+  assert.equal(shopOffers.flatMap(o=>o.variants).length,11);
 });
