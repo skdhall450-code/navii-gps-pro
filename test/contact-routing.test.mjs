@@ -34,6 +34,6 @@ test('floating widget, enquiry fallback and displayed labels agree with channel 
     const source=fs.readFileSync(file,'utf8'); assert.match(source,/"917717394007"/);assert.doesNotMatch(source,/"918899729705"/);
   }
   const footer=fs.readFileSync('components/layout/footerData.ts','utf8');
-  assert.match(footer,/phone: "\+91 77173 94007"/);assert.match(footer,/whatsapp: "\+91 77173 94007"/);
-  assert.match(fs.readFileSync('components/about/director/directorData.ts','utf8'),/phone: "\+91 77173 94007"/);
+  assert.match(footer,/phone: "\\+91 88997 29705"/);assert.match(footer,/whatsapp: "\\+91 77173 94007"/);
+  assert.match(fs.readFileSync('components/about/director/directorData.ts','utf8'),/phone: "\\+91 88997 29705"/);
 });
