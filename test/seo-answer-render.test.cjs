@@ -64,7 +64,8 @@ test('product pages omit unverified offers while D6 exposes only its approved pr
     if (product.slug === 'd6-dash-dual-dash-camera') {
       assert.equal(product.priceInclusiveGstInr, 3800);
       assert.equal(offerLocations.length, 1, 'D6 has one approved product Offer');
-      assert.match(html, /3,800/);
+      const d6Product = graph.find(item => item['@type'] === 'Product');
+      assert.equal(d6Product.offers.price, 3800, 'D6 schema uses the approved GST-inclusive product price');
     } else {
       assert.deepEqual(offerLocations, [], product.slug);
       assert.doesNotMatch(html, /G17 price and included charges|Payable after round-off|2525\.00|2,525\.00/);
