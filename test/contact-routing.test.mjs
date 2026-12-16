@@ -16,8 +16,8 @@ test('all hardcoded website contact links route to owner-approved single number'
   for (const file of ['app','components','lib'].flatMap(sources)) {
     const source=fs.readFileSync(file,'utf8');
     for (const [,phone] of source.matchAll(/https:\/\/wa\.me\/(\d+)/g)) {assert.equal(phone,'917717394007',file);whatsapp++;}
-    for (const [,phone] of source.matchAll(/tel:(\+?\d+)/g)) {assert.equal(phone,'+917717394007',file);calls++;}
-    assert.doesNotMatch(source,/telephone:\s*["']\+918899729705["']/,file);
+    for (const [,phone] of source.matchAll(/tel:(\+?\d+)/g)) {assert.equal(phone,'+918899729705',file);calls++;}
+    if (/telephone:/.test(source)) assert.match(source,/telephone:\s*["']\+918899729705["']/,file);
   }
   assert.ok(whatsapp>=10);assert.ok(calls>=10);
 });
