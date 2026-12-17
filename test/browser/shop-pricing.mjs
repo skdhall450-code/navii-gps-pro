@@ -32,14 +32,16 @@ try {
   assert.equal(await page.locator('[data-offer]').count(),10);
   assert.equal(await page.locator('[data-variant]').count(),11);
   assert.equal(await page.locator('h1').count(),1);
-  assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'),'https://shop.naviigps.com');
+  assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'),'https://naviigps.com/shop-now');
   for(const [id,amount] of [['g17','₹2,525.00'],['bt50','₹2,525.00'],['gx03','₹2,879.00'],['gs900','₹2,879.00'],['s15','₹4,649.00'],['obd','₹3,469.00'],['ai-dashcam','₹8,555.00'],['non-ai-dashcam','₹6,195.00']])assert.ok((await page.locator(`[data-offer="${id}"]`).innerText()).includes(amount));
   assert.ok((await page.locator('[data-offer="ais140"]').innerText()).includes('₹7,009.00'));
   assert.ok((await page.locator('[data-offer="ais140"]').innerText()).includes('₹8,779.00'));
+  assert.ok((await page.locator('[data-offer="d6-dash"]').innerText()).includes('₹4,095.00'));
+  assert.equal(await page.getByText('+₹0.40',{exact:true}).count(),1);
   assert.ok(!(await page.locator('[data-offer="ais140"]').innerText()).includes('MRP'));
   assert.equal(await page.getByText('−₹0.20',{exact:true}).count(),8);
   assert.equal(await page.getByText('Product photo coming soon',{exact:true}).count(),6);
-  for(const id of ['ai-dashcam','non-ai-dashcam']){
+  for(const id of ['d6-dash','ai-dashcam','non-ai-dashcam']){
     const card=page.locator(`[data-offer="${id}"]`);
     assert.doesNotMatch(await card.innerText(),/Airtel SIM|Software platform fee/);
     assert.match(await card.innerText(),/Shipping & handling/);
@@ -142,7 +144,7 @@ try {
   await page.goto(base+'/shop-now',{waitUntil:'networkidle'});
   for(const width of [1440,1024,768,390,320]){
     await page.setViewportSize({width,height:1000});
-    for(const image of await page.locator('main img').all()){await image.scrollIntoViewIfNeeded();await image.evaluate(async image=>{try{await image.decode();}catch(error){throw new Error(`Shop Now image failed to decode: ${image.currentSrc||image.src} (alt=${image.alt||'none'}, naturalWidth=${image.naturalWidth}, complete=${image.complete}): ${error.message}`);}});}
+    for(const image of await page.locator('main img').all()){await image.scrollIntoViewIfNeeded();await image.evaluate(image=>image.decode());}
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),`No overflow ${width}`);
     for(const card of await page.locator('[data-offer]').all()){
       const bounds=await card.boundingBox();assert.ok(bounds.x>=0&&bounds.x+bounds.width<=width,`Card contained ${width}`);

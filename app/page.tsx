@@ -16,14 +16,12 @@ export const metadata: Metadata = {
 import Header from "@/components/layout/HeaderV2";
 import Footer from "@/components/layout/FooterV2";
 import HeroV2 from "@/components/home/HeroV2";
-import Stats from "@/components/home/Stats";
 import ProductsSection from "@/components/home/Products/ProductsSection";
 import WhyChoose from "@/components/home/WhyChoose/WhyChoose";
 import Software from "@/components/home/Software/Software";
 import Clients from "@/components/home/Clients/Clients";
 import CTA from "@/components/home/CTA/CTA";
 import FAQ from "@/components/home/FAQ/FAQ";
-import Testimonials from "@/components/home/Testimonials/Testimonials";
 import SolutionsShowcase from "@/components/home/SolutionsShowcase";
 
 const homeStructuredData = { "@context": "https://schema.org", "@graph": [
@@ -34,7 +32,7 @@ const homeStructuredData = { "@context": "https://schema.org", "@graph": [
 export default function HomePage() {
   return (<><Header /><main>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(homeStructuredData).replace(/</g, "\\u003c") }} />
-    <HeroV2 /><Stats /><ProductsSection /><WhyChoose /><Software />
+    <HeroV2 /><ProductsSection /><WhyChoose /><Software />
     <SolutionsShowcase />
 
     <section aria-labelledby="local-gps-heading" className="bg-[#06142E] py-16 text-white">
@@ -56,6 +54,6 @@ export default function HomePage() {
         </div>
       </div>
     </section>
-    <Clients /><CTA /><FAQ /><Testimonials />
+    <Clients /><CTA /><FAQ />
   </main><Footer /></>);
 }

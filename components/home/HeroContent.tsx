@@ -8,7 +8,7 @@ export default function HeroContent() {
       {/* Badge */}
 
       <div className={styles.eyebrow}>
-        🚀 India&apos;s Trusted GPS Tracking Company
+        GPS TRACKING FOR VEHICLES & FLEETS
       </div>
 
       {/* Heading */}
@@ -49,60 +49,25 @@ export default function HeroContent() {
 
       </div>
 
-      {/* Statistics */}
-
-      <div className={styles.heroStats}>
-
-        <div>
-          <h2 className={styles.heroStatNumber}>
-            25K+
-          </h2>
-
-          <p className={styles.heroStatLabel}>
-            Vehicles Tracked
-          </p>
-        </div>
-
-        <div>
-          <h2 className={styles.heroStatNumber}>
-            500+
-          </h2>
-
-          <p className={styles.heroStatLabel}>
-            Business Clients
-          </p>
-        </div>
-
-        <div>
-          <h2 className={styles.heroStatNumber}>
-            98%
-          </h2>
-
-          <p className={styles.heroStatLabel}>
-            Satisfaction
-          </p>
-        </div>
-
-      </div>
-
+      {/* Product and service categories */}
       {/* Badges */}
 
       <div className={styles.heroBadges}>
 
         <span >
-          🇮🇳 Made in India
+          Vehicle GPS Tracking
         </span>
 
         <span >
-          ✔ AIS-140 Certified
+          Fleet Management Software
         </span>
 
         <span >
-          🚚 Fleet Management
+          Dash Cameras
         </span>
 
         <span >
-          📡 Live GPS Tracking
+          Fuel Monitoring
         </span>
 
       </div>

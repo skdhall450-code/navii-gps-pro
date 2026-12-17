@@ -3,7 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 
-import { Phone, Mail, MapPin, MessageCircle, ShieldCheck } from "lucide-react";
+import { Phone, Mail, MapPin, MessageCircle } from "lucide-react";
 
 export default function FooterV2() {
   return (
@@ -39,18 +39,7 @@ export default function FooterV2() {
               India.
             </p>
 
-            <div className="mt-8 flex flex-wrap gap-3">
-              {["AIS 140", "ISO Certified", "MSME", "Startup India"].map(
-                (item) => (
-                  <span
-                    key={item}
-                    className="rounded-full border border-cyan-400/20 bg-white/5 px-4 py-2 text-xs font-semibold text-cyan-300"
-                  >
-                    {item}
-                  </span>
-                ),
-              )}
-            </div>
+            <p className="mt-5 text-sm text-slate-300">Vehicle GPS tracking · Fleet software · Connected camera solutions</p>
           </div>
           {/* Quick Links */}
           <div>
@@ -176,12 +165,12 @@ export default function FooterV2() {
 
             <div className="space-y-5">
               <a
-                href="tel:+917717394007"
+                href="tel:+918899729705"
                 className="flex items-start gap-3 text-slate-300 transition hover:text-cyan-300"
               >
                 <Phone size={20} className="mt-1 text-cyan-400" />
 
-                <span>Sales: +91 77173 94007</span>
+                <span>Sales: +91 88997 29705</span>
               </a>
 
               <a
@@ -258,10 +247,7 @@ export default function FooterV2() {
               Terms & Conditions
             </Link>
 
-            <div className="flex items-center gap-2 text-cyan-300">
-              <ShieldCheck size={16} />
-              Made in India 🇮🇳
-            </div>
+            <div className="text-slate-400">Vehicle GPS & fleet management</div>
           </div>
         </div>
       </div>
