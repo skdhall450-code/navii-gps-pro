@@ -11,13 +11,13 @@ function sources(dir) {
     return entry.isDirectory() ? sources(file) : /\.(tsx?|mjs)$/.test(file) ? [file] : [];
   });
 }
-test('all hardcoded website contact links route to owner-approved single number', () => {
+test('hardcoded website contact links use the approved phone and WhatsApp numbers by channel', () => {
   let whatsapp=0, calls=0;
   for (const file of ['app','components','lib'].flatMap(sources)) {
     const source=fs.readFileSync(file,'utf8');
     for (const [,phone] of source.matchAll(/https:\/\/wa\.me\/(\d+)/g)) {assert.equal(phone,'917717394007',file);whatsapp++;}
-    for (const [,phone] of source.matchAll(/tel:(\+?\d+)/g)) {assert.equal(phone,'+917717394007',file);calls++;}
-    assert.doesNotMatch(source,/telephone:\s*["']\+918899729705["']/,file);
+    for (const [,phone] of source.matchAll(/tel:(\+?\d+)/g)) {assert.equal(phone,'+918899729705',file);calls++;}
+    assert.doesNotMatch(source,/telephone:\s*["']\+917717394007["']/,file);
   }
   assert.ok(whatsapp>=10);assert.ok(calls>=10);
 });

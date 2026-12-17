@@ -10,7 +10,7 @@ export default function TopBar() {
         {/* Left */}
         <div className="flex items-center gap-6 text-sm">
           <a
-            href="tel:+917717394007"
+            href="tel:+918899729705"
             className="flex items-center gap-2 hover:text-cyan-300"
           >
             <Phone size={14} />
