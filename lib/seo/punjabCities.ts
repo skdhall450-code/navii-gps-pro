@@ -18,6 +18,7 @@ export type PunjabCitySeo = {
   sectors: string[];
   localContext: string;
   planningNote: string;
+  localAreas?: string[];
   guide?: { source?: string; sourceLabel?: string; description: string; cases: { title: string; text: string }[]; faqs: { question: string; answer: string }[] };
 };
 
@@ -233,6 +234,19 @@ export const punjabCities: PunjabCitySeo[] = punjabDistricts.flatMap(
       districtSlug: district.slug,
       districtName: district.name,
       nearbyLocations,
+      localAreas:
+        district.slug === "sahibzada-ajit-singh-nagar" && name === "Mohali"
+          ? [
+              "GMADA Urban Estate sectors 48-C to 71",
+              "GMADA sectors 76 to 80",
+              "IT City sectors 82-A and 83-A",
+              "IT City sector 101-A",
+              "GMADA sectors 88 and 89",
+              "Aerocity and airport approach road",
+              "Ecocity Phase 1 and Phase 2",
+              "Medicity planned area",
+            ]
+          : undefined,
       sectors: district.sectors,
       localContext: `${name} vehicle operations in ${district.name} district can include ${operatingProfile}. Connected planning may also cover ${nearbyLocations.slice(0, 3).join(", ")} and wider Punjab routes.`,
       planningNote: `For GPS tracking around ${name}, confirm the actual vehicle routes, mobile-network availability, compatible hardware and SIM, professional installation, authorized user access and alert responsibilities before deployment.`,
