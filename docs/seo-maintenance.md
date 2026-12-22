@@ -767,3 +767,14 @@ Live crawl on 12 December: homepage and India hub readable; homepage seven featu
 - Keep existing Mohali canonical. Render GMADA sectors 48-C–71, 76–80, IT City 82-A/83-A and 101-A, sectors 88–89, Aerocity/airport approach, Ecocity phases and Medicity planned area as visible planning references, not NAVII service locations. Official references: https://sasnagar.nic.in/subdivisions-blocks/ and https://www.gmada.gov.in/sites/default/files/2026-03/New%20Doc%2003-10-2026%2009.55.pdf . Do not add area keyword metadata until PR #160's duplicate keyword failure is diagnosed exactly.
 - Shop Now disclosure remains a production blocker: list device and applicable GST separately from Airtel SIM, software/platform and shipping/handling; remove wording that says those extras are included in GPS/OBD/AIS offers. Preserve approved device prices and do not show combined totals as device prices.
 - PR #160 exact run 49458316638 fails only on duplicate keywords at the Mohali route after source and rendered route checks. Inspect duplicate strings before changing generation. Robots/sitemap direct retrieval failed 19 Dec via web; treat as tool retrieval limitation, not outage.
+
+
+## 21 December 2026 run handoff
+
+- Current main verified at `4d1fd2d9b9e1ebb87f95fd128050d1b05b6da438`. Main CI/deployment workflow [50574387846](https://github.com/skdhall450-code/navii-gps-pro/actions/runs/50574387846) and IndexNow workflow [50575074597](https://github.com/skdhall450-code/navii-gps-pro/actions/runs/50575074597) both completed successfully for this SHA (20 Dec 2026).
+- Product batch #153 is still open on an old base; reconcile before merging. Do not overwrite source-of-truth prices or combine device, Airtel SIM, platform, shipping/handling and applicable GST into an included-price claim. Validate GX03/S15 route generation from product catalogue and avoid fabricated photos/specs.
+- Tricity #160 is still open, stale and mergeable=false; prior CI evidence records Shop Now OG/canonical and D6 metadata audit failures. Fix/reconcile on current main and rerun all exact-head gates.
+- AIS-140 #154 requires fresh validation and careful model/authority-specific wording.
+- Contact routing inconsistency is visible in search-rendered page snippets; inspect footerData and route-level schema. Correct tel links to +91 88997 29705 and WhatsApp to +91 77173 94007 without changing unrelated app/backend flows.
+- Direct robots.txt and sitemap.xml retrieval failed in the web client; repository source advertises sitemap.xml and dynamically generates product/state/city routes. Treat web retrieval failure as a tool limitation until direct HTTP/browser evidence proves a site fault.
+- Next order: shared contact routing, product PR #153, Tricity #160, AIS-140 #154, then sourced East India/locality gaps. Preserve established canonical routes and keep international expansion paused (do not deindex existing approved routes).
