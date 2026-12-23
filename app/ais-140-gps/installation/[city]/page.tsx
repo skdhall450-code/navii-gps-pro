@@ -23,14 +23,14 @@ export async function generateMetadata({ params }: { params: Promise<{ city: str
   const { city } = await params;
   const place = getCity(city);
   if (!place) return {};
-  const title = \`AIS-140 VLTD Installation in \${place.name} | NAVII GPS\`;
-  const description = \`AIS-140 VLTD GPS device supply, vehicle installation, configuration and tracking activation services in \${place.name}. Contact NAVII GPS for individual vehicle and fleet installation enquiries.\`;
-  const url = \`\${site}/ais-140-gps/installation/\${city}\`;
+  const title = `AIS-140 VLTD Installation in ${place.name} | NAVII GPS`;
+  const description = `AIS-140 VLTD GPS device supply, vehicle installation, configuration and tracking activation services in ${place.name}. Contact NAVII GPS for individual vehicle and fleet installation enquiries.`;
+  const url = `${site}/ais-140-gps/installation/${city}`;
   return {
     title, description,
-    keywords: [\`AIS-140 VLTD installation \${place.name}\`, \`AIS-140 GPS device \${place.name}\`, \`VLTD installation service \${place.name}\`, \`AIS-140 GPS tracker \${place.name}\`, \`vehicle tracking device installation \${place.name}\`],
+    keywords: [`AIS-140 VLTD installation ${place.name}`, `AIS-140 GPS device ${place.name}`, `VLTD installation service ${place.name}`, `AIS-140 GPS tracker ${place.name}`, `vehicle tracking device installation ${place.name}`],
     alternates: { canonical: url },
-    openGraph: { title, description, url, type: "website", images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: \`NAVII GPS AIS-140 VLTD installation in \${place.name}\` }] },
+    openGraph: { title, description, url, type: "website", images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: `NAVII GPS AIS-140 VLTD installation in ${place.name}` }] },
     twitter: { card: "summary_large_image", title, description, images: ["/og-image.jpg"] },
   };
 }
@@ -39,19 +39,19 @@ export default async function AIS140InstallationPage({ params }: { params: Promi
   const { city } = await params;
   const place = getCity(city);
   if (!place) notFound();
-  const url = \`\${site}/ais-140-gps/installation/\${city}\`;
-  const title = \`AIS-140 VLTD Installation in \${place.name} | NAVII GPS\`;
-  const description = \`AIS-140 VLTD device supply, vehicle installation, configuration and tracking activation service enquiries in \${place.name}.\`;
+  const url = `${site}/ais-140-gps/installation/${city}`;
+  const title = `AIS-140 VLTD Installation in ${place.name} | NAVII GPS`;
+  const description = `AIS-140 VLTD device supply, vehicle installation, configuration and tracking activation service enquiries in ${place.name}.`;
   const faqs = [
-    { question: \`Does NAVII GPS provide AIS-140 VLTD installation in \${place.name}?\`, answer: \`NAVII GPS accepts AIS-140 VLTD supply and installation enquiries for \${place.name}. Share your vehicle count, vehicle type and exact fitting address so the team can arrange an appointment.\` },
+    { question: `Does NAVII GPS provide AIS-140 VLTD installation in ${place.name}?`, answer: `NAVII GPS accepts AIS-140 VLTD supply and installation enquiries for ${place.name}. Share your vehicle count, vehicle type and exact fitting address so the team can arrange an appointment.` },
     { question: "Can you install devices in multiple vehicles?", answer: "Yes. Individual vehicle and multi-vehicle fleet installation enquiries are supported. Share the fleet size, vehicle models, site address and preferred schedule." },
     { question: "What is included in the installation?", answer: "The team can discuss compatible hardware, physical fitting, wiring and power checks, connectivity setup where applicable, platform configuration and a tracking test. The final scope is confirmed in the quotation." },
     { question: "Is every GPS tracker an approved AIS-140 VLTD?", answer: "No. Device approval, vehicle category, applicable authority requirements, backend connectivity and required accessories must be checked for the specific deployment." },
   ];
   const schema = { "@context": "https://schema.org", "@graph": [
-    { "@type": "WebPage", "@id": \`\${url}#webpage\`, url, name: title, description, inLanguage: "en-IN", isPartOf: { "@id": \`\${site}/#website\` } },
-    { "@type": "Service", "@id": \`\${url}#service\`, name: \`AIS-140 VLTD supply and installation in \${place.name}\`, serviceType: "AIS-140 VLTD device supply, vehicle installation and tracking configuration", description, areaServed: { "@type": "City", name: place.name, containedInPlace: { "@type": "AdministrativeArea", name: place.region } }, provider: { "@type": "Organization", "@id": \`\${site}/#organization\`, name: "NAVII GPS INDIA (OPC) PRIVATE LIMITED", url: site }, url },
-    { "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: \`\${site}/\` }, { "@type": "ListItem", position: 2, name: "AIS-140 GPS", item: \`\${site}/ais-140-gps\` }, { "@type": "ListItem", position: 3, name: \`Installation in \${place.name}\`, item: url }] },
+    { "@type": "WebPage", "@id": `${url}#webpage`, url, name: title, description, inLanguage: "en-IN", isPartOf: { "@id": `${site}/#website` } },
+    { "@type": "Service", "@id": `${url}#service`, name: `AIS-140 VLTD supply and installation in ${place.name}`, serviceType: "AIS-140 VLTD device supply, vehicle installation and tracking configuration", description, areaServed: { "@type": "City", name: place.name, containedInPlace: { "@type": "AdministrativeArea", name: place.region } }, provider: { "@type": "Organization", "@id": `${site}/#organization`, name: "NAVII GPS INDIA (OPC) PRIVATE LIMITED", url: site }, url },
+    { "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: `${site}/` }, { "@type": "ListItem", position: 2, name: "AIS-140 GPS", item: `${site}/ais-140-gps` }, { "@type": "ListItem", position: 3, name: `Installation in ${place.name}`, item: url }] },
     { "@type": "FAQPage", mainEntity: faqs.map((faq) => ({ "@type": "Question", name: faq.question, acceptedAnswer: { "@type": "Answer", text: faq.answer } })) },
   ] };
 
@@ -65,7 +65,7 @@ export default async function AIS140InstallationPage({ params }: { params: Promi
           <span className="inline-flex rounded-full border border-cyan-300/30 bg-cyan-300/10 px-4 py-2 text-sm font-semibold tracking-wider text-cyan-100">AIS-140 VLTD SUPPLY & INSTALLATION</span>
           <h1 className="mt-6 max-w-4xl text-4xl font-extrabold leading-tight md:text-6xl">AIS-140 VLTD Installation in {place.name}</h1>
           <p className="mt-6 max-w-3xl text-lg leading-8 text-slate-200">NAVII GPS provides AIS-140 VLTD device supply and vehicle installation services in {place.name}. Get support for device fitting, configuration and tracking activation for individual vehicles and fleet deployments.</p>
-          <div className="mt-9 flex flex-wrap gap-4"><Link href="/contact" className="inline-flex items-center gap-2 rounded-xl bg-cyan-500 px-7 py-4 font-semibold text-slate-950 hover:bg-cyan-400">Request Installation <ArrowRight size={18} /></Link><a href={\`https://wa.me/917717394007?text=I%20need%20AIS-140%20VLTD%20installation%20in%20\${encodeURIComponent(place.name)}\`} className="inline-flex items-center gap-2 rounded-xl border border-white/25 bg-white/5 px-7 py-4 font-semibold text-white hover:bg-white/10">WhatsApp NAVII GPS</a></div>
+          <div className="mt-9 flex flex-wrap gap-4"><Link href="/contact" className="inline-flex items-center gap-2 rounded-xl bg-cyan-500 px-7 py-4 font-semibold text-slate-950 hover:bg-cyan-400">Request Installation <ArrowRight size={18} /></Link><a href={`https://wa.me/917717394007?text=I%20need%20AIS-140%20VLTD%20installation%20in%20${encodeURIComponent(place.name)}`} className="inline-flex items-center gap-2 rounded-xl border border-white/25 bg-white/5 px-7 py-4 font-semibold text-white hover:bg-white/10">WhatsApp NAVII GPS</a></div>
           <p className="mt-5 text-sm text-slate-300">Installation is scheduled by appointment after vehicle, site and device requirements are confirmed.</p>
         </div>
       </section>
@@ -78,7 +78,7 @@ export default async function AIS140InstallationPage({ params }: { params: Promi
       </div></section>
       <section className="bg-slate-50 py-16 md:py-20"><div className="mx-auto max-w-7xl px-6"><h2 className="text-3xl font-bold text-slate-900">How AIS-140 VLTD installation is arranged</h2><div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-4">{[["01","Share vehicle details","Provide vehicle type, count and exact fitting address."],["02","Confirm device suitability","Check AIS-140 approval, vehicle category, backend and accessory requirements."],["03","Schedule installation","Agree service scope, quotation, location and appointment."],["04","Test tracking","Check device communication and platform visibility after fitting."]].map(([number, heading, text]) => <article key={number} className="rounded-2xl border border-slate-200 bg-white p-6"><span className="text-sm font-bold text-cyan-700">{number}</span><h3 className="mt-3 text-xl font-bold text-slate-900">{heading}</h3><p className="mt-3 leading-7 text-slate-600">{text}</p></article>)}</div><p className="mt-8 text-sm leading-6 text-slate-500">AIS-140 approval and compliance depend on the specific device, vehicle category and applicable authority requirements. Confirm certificates, backend connectivity, mandated accessories and activation conditions before ordering. Not every GPS tracker is an approved AIS-140 VLTD.</p></div></section>
       <section className="bg-white py-16 md:py-20"><div className="mx-auto max-w-5xl px-6"><h2 className="text-3xl font-bold text-slate-900">AIS-140 VLTD installation FAQs – {place.name}</h2><div className="mt-8 space-y-5">{faqs.map((faq) => <article key={faq.question} className="rounded-2xl border border-slate-200 p-6"><h3 className="text-lg font-bold text-slate-900">{faq.question}</h3><p className="mt-3 leading-7 text-slate-600">{faq.answer}</p></article>)}</div></div></section>
-      <section className="bg-[#06142E] py-14 text-white"><div className="mx-auto max-w-7xl px-6"><div className="flex flex-col justify-between gap-6 md:flex-row md:items-center"><div><Wrench className="text-cyan-300" size={30} /><h2 className="mt-4 text-2xl font-bold">AIS-140 VLTD installation across Tricity</h2><p className="mt-2 text-slate-300">Explore service information for nearby locations.</p></div><div className="flex flex-wrap gap-4">{Object.entries(locations).filter(([slug]) => slug !== city).map(([slug, item]) => <Link key={slug} href={\`/ais-140-gps/installation/\${slug}\`} className="text-cyan-200 underline underline-offset-4">{item.name}</Link>)}</div></div><Link href="/ais-140-gps" className="mt-8 inline-block text-cyan-200 underline">AIS-140 GPS tracking solutions</Link></div></section>
+      <section className="bg-[#06142E] py-14 text-white"><div className="mx-auto max-w-7xl px-6"><div className="flex flex-col justify-between gap-6 md:flex-row md:items-center"><div><Wrench className="text-cyan-300" size={30} /><h2 className="mt-4 text-2xl font-bold">AIS-140 VLTD installation across Tricity</h2><p className="mt-2 text-slate-300">Explore service information for nearby locations.</p></div><div className="flex flex-wrap gap-4">{Object.entries(locations).filter(([slug]) => slug !== city).map(([slug, item]) => <Link key={slug} href={`/ais-140-gps/installation/${slug}`} className="text-cyan-200 underline underline-offset-4">{item.name}</Link>)}</div></div><Link href="/ais-140-gps" className="mt-8 inline-block text-cyan-200 underline">AIS-140 GPS tracking solutions</Link></div></section>
     </main><Footer />
   </>;
 }
