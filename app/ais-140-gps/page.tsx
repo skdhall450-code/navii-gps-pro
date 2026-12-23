@@ -224,6 +224,30 @@ export default function AIS140GPSPage() {
           </div>
         </section>
 
+        <section className="bg-slate-50 py-20">
+          <div className="mx-auto max-w-7xl px-6">
+            <div className="max-w-3xl">
+              <span className="text-sm font-semibold tracking-[0.2em] text-cyan-700">TRICITY INSTALLATION SERVICES</span>
+              <h2 className="mt-5 text-3xl font-extrabold text-slate-900 md:text-4xl">AIS-140 VLTD supply and installation in Chandigarh, Panchkula, Dera Bassi and Zirakpur</h2>
+              <p className="mt-5 leading-8 text-slate-600">NAVII GPS accepts device supply, vehicle fitting, configuration and tracking activation enquiries across the Tricity. Choose your location for service details, installation planning and a quotation.</p>
+            </div>
+            <div className="mt-9 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              {[
+                ["Chandigarh", "/ais-140-gps/installation/chandigarh"],
+                ["Panchkula", "/ais-140-gps/installation/panchkula"],
+                ["Dera Bassi", "/ais-140-gps/installation/dera-bassi"],
+                ["Zirakpur", "/ais-140-gps/installation/zirakpur"],
+              ].map(([name, href]) => (
+                <article key={href} className="rounded-2xl border border-slate-200 bg-white p-6">
+                  <h3 className="text-xl font-bold text-slate-900">{name}</h3>
+                  <p className="mt-3 leading-7 text-slate-600">AIS-140 VLTD device supply, vehicle installation and tracking setup enquiries.</p>
+                  <Link href={href} className="mt-5 inline-flex items-center gap-2 font-semibold text-blue-700 underline underline-offset-4">Installation details <ArrowRight size={16} /></Link>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
         <section className="bg-white py-24">
           <div className="mx-auto max-w-6xl px-6">
             <div className="rounded-[32px] bg-gradient-to-r from-cyan-500 to-blue-700 p-10 text-center text-white md:p-14">
