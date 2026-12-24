@@ -25,12 +25,14 @@ test('AIS 140 has distinct validity options and no invented MRP', () => {
   assert.equal(getShopOfferPrice(5000).totalPaise,590000);
   assert.equal(getShopOfferPrice(6500).totalPaise,767000);
 });
-test('GX03 is not GS900 and unverified product photos/spec links are absent', () => {
+test('GX03 is distinct from GS900; GX03/S15 detail links exist without invented product photos', () => {
   assert.notEqual(byId('gx03').id,byId('gs900').id);
   for (const id of ['gx03','s15','ais140','obd','ai-dashcam','non-ai-dashcam']) {
     assert.equal(byId(id).image,undefined);
-    assert.equal(byId(id).productHref,undefined);
   }
+  assert.equal(byId('gx03').productHref,'/products/gx03-gps-tracker');
+  assert.equal(byId('s15').productHref,'/products/s15-wireless-magnetic-gps-tracker');
+  for (const id of ['ais140','obd','ai-dashcam','non-ai-dashcam']) assert.equal(byId(id).productHref,undefined);
 });
 test('each WhatsApp enquiry uses its exact model, variant and correct GST total', () => {
   for (const offer of shopOffers) for (const variant of offer.variants) {
