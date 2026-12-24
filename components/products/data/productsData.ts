@@ -171,7 +171,7 @@ export const products: Product[] = [
     brochure: "", whatsapp: salesWhatsApp,
   },
   {
-    id: 8,
+    id: 9,
     slug: "gx03-gps-tracker",
     name: "GX03 GPS Tracker",
     category: "Vehicle GPS",
@@ -184,7 +184,7 @@ export const products: Product[] = [
     brochure: "", whatsapp: salesWhatsApp,
   },
   {
-    id: 9,
+    id: 10,
     slug: "s15-wireless-magnetic-gps-tracker",
     name: "S15 Wireless Magnetic GPS Tracker",
     category: "Wireless GPS",
