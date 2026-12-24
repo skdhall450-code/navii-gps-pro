@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: { params: Promise<{ state: st
   const title = "AIS-140 VLTD Enquiry Locations in " + item.name;
   const description = "District-wise AIS-140 VLTD device and installation enquiry directory for " + item.name + ". Confirm model approval, vehicle category, backend requirements, exact location and appointment availability with NAVII GPS.";
   const url = site + "/ais-140-gps/" + state;
-  return { title, description, alternates: { canonical: url }, openGraph: { title, description, url, type: "website" } };
+  return { title, description, alternates: { canonical: url }, openGraph: { title, description, url, type: "website", images: [{ url: "/og-image.jpg", width: 1200, height: 630 }] } };
 }
 export default async function AIS140StatePage({ params }: { params: Promise<{ state: string }> }) {
   const { state } = await params;
