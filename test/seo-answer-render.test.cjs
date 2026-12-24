@@ -129,7 +129,7 @@ test('GX03 and S15 have separate model-specific metadata, FAQ schema and explici
     const metadata = await generateMetadata({ params: Promise.resolve({ slug }) });
     assert.ok(metadata.title.includes(titlePart), `Unique SEO title includes ${titlePart}`);
     assert.equal(metadata.alternates.canonical, 'https://naviigps.com/products/' + slug);
-    assert.match(html, /Airtel SIM, GPS software\\/platform and shipping\\/handling are extra charges/);
-    assert.match(html, /href="\\/shop-now"/);
+    assert.match(html, /Airtel SIM, GPS software\/platform and shipping\/handling are extra charges/);
+    assert.match(html, /href="\/shop-now"/);
   }
 });
