@@ -31,9 +31,6 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const isGX03 = product.slug === "gx03-gps-tracker";
   const isS15 = product.slug === "s15-wireless-magnetic-gps-tracker";
   const isD6Dash = product.slug === "d6-dash-dual-dash-camera";
-  const isBT50 = product.slug === "bt50-vehicle-gps-tracker";
-  const isGX03 = product.slug === "gx03-gps-tracker";
-  const isS15 = product.slug === "s15-wireless-magnetic-gps-tracker";
   const isAIDashCamera = product.slug === "ai-dash-camera";
   const isFuelSensor = product.slug === "fuel-monitoring-sensor";
   const isSmartELock = product.slug === "smart-e-lock";
@@ -102,6 +99,9 @@ export default async function ProductDetailsPage({ params }: PageProps) {
   if (!product) notFound();
   const productUrl = product.slug === "d6-dash-dual-dash-camera" ? `https://shop.naviigps.com/products/${product.slug}` : `https://naviigps.com/products/${product.slug}`;
   const isG17 = product.slug === "g17-gps-tracker";
+  const isBT50 = product.slug === "bt50-vehicle-gps-tracker";
+  const isGX03 = product.slug === "gx03-gps-tracker";
+  const isS15 = product.slug === "s15-wireless-magnetic-gps-tracker";
   const isD6Dash = product.slug === "d6-dash-dual-dash-camera";
   const shopOffer = shopOffers.find((offer) => offer.productHref === `/products/${product.slug}`);
   const devicePrice = shopOffer?.variants[0]?.baseInr;
