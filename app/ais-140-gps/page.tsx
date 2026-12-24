@@ -113,7 +113,7 @@ export default function AIS140GPSPage() {
         name: "AIS-140 GPS Tracking Solutions",
         serviceType: "Vehicle GPS Tracking and Fleet Monitoring",
         provider: { "@type": "Organization", name: "NAVII GPS INDIA" },
-        areaServed: { "@type": "Country", name: "India" },
+        areaServed: [{ "@type": "State", name: "Punjab" }, { "@type": "State", name: "Haryana" }],
         url: "https://naviigps.com/ais-140-gps",
       },
       {
@@ -165,6 +165,20 @@ export default function AIS140GPSPage() {
                   Explore GPS Software
                 </Link>
               </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="bg-white py-16">
+          <div className="mx-auto max-w-7xl px-6">
+            <div className="max-w-3xl">
+              <span className="text-sm font-semibold tracking-[0.2em] text-cyan-700">PUNJAB & HARYANA LOCATION COVERAGE</span>
+              <h2 className="mt-5 text-3xl font-extrabold text-slate-900 md:text-4xl">AIS-140 VLTD enquiries across Punjab and Haryana</h2>
+              <p className="mt-4 leading-8 text-slate-600">Browse district-wise AIS-140 VLTD information and submit a town or village fitting enquiry. Exact location feasibility, device approval and appointment availability are confirmed before service is committed.</p>
+            </div>
+            <div className="mt-8 grid gap-5 sm:grid-cols-2">
+              <Link href="/ais-140-gps/punjab" className="rounded-2xl border border-slate-200 bg-slate-50 p-7"><h3 className="text-2xl font-bold text-slate-900">Punjab</h3><p className="mt-2 text-slate-600">District-wise AIS-140 VLTD enquiry directory.</p><span className="mt-4 inline-flex font-semibold text-blue-700">Explore Punjab →</span></Link>
+              <Link href="/ais-140-gps/haryana" className="rounded-2xl border border-slate-200 bg-slate-50 p-7"><h3 className="text-2xl font-bold text-slate-900">Haryana</h3><p className="mt-2 text-slate-600">District-wise AIS-140 VLTD enquiry directory.</p><span className="mt-4 inline-flex font-semibold text-blue-700">Explore Haryana →</span></Link>
             </div>
           </div>
         </section>
