@@ -51,6 +51,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/software`, changeFrequency: "weekly", priority: 0.9 },
     { url: `${baseUrl}/industries`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${baseUrl}/ais-140-gps`, changeFrequency: "monthly", priority: 0.9 },
+    ...["chandigarh", "panchkula", "dera-bassi", "zirakpur"].map((city) => ({
+      url: `${baseUrl}/ais-140-gps/installation/${city}`,
+      changeFrequency: "monthly" as const,
+      priority: 0.88,
+    })),
     { url: `${baseUrl}/school-bus-gps`, changeFrequency: "monthly", priority: 0.9 },
     { url: `${baseUrl}/gps-tracking-system-school-bus`, changeFrequency: "monthly", priority: 0.9 },
     { url: `${baseUrl}/truck-gps`, changeFrequency: "monthly", priority: 0.9 },
