@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Package } from "lucide-react";
 
 import { products, type Product } from "../data/productsData";
 
@@ -65,13 +65,13 @@ export default function RelatedProducts({
               className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-lg transition-all duration-300 hover:-translate-y-2 hover:border-cyan-400 hover:shadow-2xl"
             >
               <div className="bg-slate-50 p-8">
-                <Image
+                {item.image ? <Image
                   src={item.image}
                   alt={item.name}
                   width={320}
                   height={320}
                   className="mx-auto h-56 w-auto object-contain"
-                />
+                /> : <div className="flex h-56 flex-col items-center justify-center gap-3 text-slate-500"><Package size={36} strokeWidth={1.3} aria-hidden="true" /><span className="text-sm font-semibold">{item.name}</span><span className="text-xs">Product image available on request</span></div>}
               </div>
 
               <div className="p-6">

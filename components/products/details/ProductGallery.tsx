@@ -13,9 +13,8 @@ interface ProductGalleryProps {
 export default function ProductGallery({
   product,
 }: ProductGalleryProps) {
-  const [selectedImage, setSelectedImage] = useState(
-    product.gallery[0]
-  );
+  const [selectedImage, setSelectedImage] = useState(product.gallery[0] ?? "");
+  if (product.gallery.length === 0) return null;
 
   return (
     <section className="bg-white py-20">

@@ -22,7 +22,7 @@ export const shopOffers: ShopOffer[] = [
     variants: [{ id: "device", label: "Device price", baseInr: 1200 }],
   },
   {
-    id: "gx03", name: "GX03 GPS", category: "GPS device", mrpInr: 3500,
+    id: "gx03", name: "GX03 GPS", category: "GPS device", mrpInr: 3500, productHref: "/products/gx03-gps-tracker",
     variants: [{ id: "device", label: "Device price", baseInr: 1500 }],
   },
   {
@@ -31,7 +31,7 @@ export const shopOffers: ShopOffer[] = [
     variants: [{ id: "device", label: "Device price", baseInr: 1500 }],
   },
   {
-    id: "s15", name: "S-15 Magnetic GPS", category: "Wireless GPS", mrpInr: 5600,
+    id: "s15", name: "S-15 Magnetic GPS", category: "Wireless GPS", mrpInr: 5600, productHref: "/products/s15-wireless-magnetic-gps-tracker",
     variants: [{ id: "device", label: "Device price", baseInr: 3000 }],
   },
   {
