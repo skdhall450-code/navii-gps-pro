@@ -40,7 +40,7 @@ export default async function AIS140InstallationPage({ params }: { params: Promi
   const place = getCity(city);
   if (!place) notFound();
   const url = `${site}/ais-140-gps/installation/${city}`;
-  const title = `AIS-140 VLTD Installation in ${place.name} | NAVII GPS`;
+  const title = `AIS-140 VLTD Installation in ${place.name}`;
   const description = `AIS-140 VLTD device supply, vehicle installation, configuration and tracking activation service enquiries in ${place.name}.`;
   const faqs = [
     { question: `Does NAVII GPS provide AIS-140 VLTD installation in ${place.name}?`, answer: `NAVII GPS can review AIS-140 VLTD supply and installation enquiries for ${place.name}. Share your vehicle count, type and exact fitting address; appointment availability is confirmed before booking.` },
