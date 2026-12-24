@@ -16,9 +16,9 @@ import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/FooterV2";
 
 export const metadata: Metadata = {
-  title: "AIS-140 GPS Tracking Solutions for Public Transport",
+  title: "AIS-140 GPS Tracking & VLTD Services in Punjab and Haryana",
   description:
-    "Explore AIS-140 GPS tracking solutions for buses, public transport and commercial fleets. NAVII GPS supports vehicle tracking, live location visibility, alerts, reports and deployment-focused fleet monitoring.",
+    "AIS-140 VLTD device and fleet tracking enquiries in Punjab and Haryana. Review district and town coverage, vehicle-fitment requirements, model approval and appointment availability with NAVII GPS.",
   keywords: uniqueKeywords([
     "AIS-140 GPS tracker",
     "AIS 140 GPS tracking system",
@@ -37,9 +37,9 @@ export const metadata: Metadata = {
     canonical: "https://naviigps.com/ais-140-gps",
   },
   openGraph: {
-    title: "AIS-140 GPS Tracking Solutions | NAVII GPS INDIA",
+    title: "AIS-140 VLTD Services in Punjab and Haryana | NAVII GPS INDIA",
     description:
-      "GPS tracking and fleet monitoring solutions for AIS-140-focused public transport and commercial vehicle deployments.",
+      "AIS-140 VLTD device, fitting and fleet monitoring enquiries across Punjab and Haryana.",
     url: "https://naviigps.com/ais-140-gps",
     type: "website",
     images: [
@@ -55,7 +55,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "AIS-140 GPS Tracking Solutions | NAVII GPS INDIA",
     description:
-      "Vehicle tracking software and GPS monitoring solutions for AIS-140-focused transport deployments.",
+      "AIS-140 VLTD enquiries for public transport and fleet deployments in Punjab and Haryana.",
     images: ["/og-image.jpg"],
   },
 };
@@ -102,7 +102,7 @@ export default function AIS140GPSPage() {
         "@type": "WebPage",
         "@id": "https://naviigps.com/ais-140-gps#webpage",
         url: "https://naviigps.com/ais-140-gps",
-        name: "AIS-140 GPS Tracking Solutions for Public Transport | NAVII GPS",
+        name: "AIS-140 GPS Tracking & VLTD Services in Punjab and Haryana | NAVII GPS",
         description: metadata.description,
         isPartOf: { "@id": "https://naviigps.com/#website" },
         inLanguage: "en-IN",
