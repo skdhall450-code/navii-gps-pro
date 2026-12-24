@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Search } from "lucide-react";
+import { ArrowRight, Package, Search } from "lucide-react";
 import { products } from "../data/productsData";
 import styles from "../product-showcase.module.css";
 
@@ -24,12 +24,12 @@ export default function ProductHero({ searchQuery, onSearchChange }: ProductHero
           <a href="#product-catalog" className={styles.primary}>Browse Products <ArrowRight size={16} aria-hidden="true" /></a>
           <Link href="/ais-140-gps" className={styles.secondary}>AIS-140 GPS Solutions <ArrowRight size={15} aria-hidden="true" /></Link>
         </div>
-        <div className={styles.stats}>{[[`${products.length}`, "Featured Products"], ["500+", "Clients"], ["25K+", "Vehicles"], ["24×7", "Support"]].map(([value, label]) => <div key={label}><strong>{value}</strong><span>{label}</span></div>)}</div>
+        <div className={styles.stats}>{[[`${products.length}`, "Featured Products"], ["GPS", "Location Tracking"], ["Fleet", "Vehicle Reports"], ["IoT", "Connected Devices"]].map(([value, label]) => <div key={label}><strong>{value}</strong><span>{label}</span></div>)}</div>
       </div>
       <div className={styles.heroStage}>
         <div className={styles.heroStageInner}>
           <span className={styles.number}>THE COLLECTION / 01</span>
-          <Image src={featured.image} alt={featured.name} fill priority sizes="(max-width: 639px) 90vw, (max-width: 1279px) 45vw, 500px" />
+          {featured.image ? <Image src={featured.image} alt={featured.name} fill priority sizes="(max-width: 639px) 90vw, (max-width: 1279px) 45vw, 500px" /> : <div className="flex h-full w-full flex-col items-center justify-center gap-3 bg-gradient-to-br from-slate-50 to-blue-50 text-slate-500"><Package size={48} strokeWidth={1.3} aria-hidden="true" /><span className="text-sm font-semibold">{featured.name}</span><span className="text-xs">Product image available on request</span></div>}
         </div>
         <div className={styles.heroCaption}><div><span className={styles.category}>VEHICLE GPS</span><h2 className={styles.title}>G17 GPS Tracker</h2><p>GT06-compatible wired tracking</p></div><Link href={`/products/${featured.slug}`} className={styles.primary} aria-label="Explore G17 GPS Tracker"><ArrowRight size={20} aria-hidden="true" /></Link></div>
       </div>
