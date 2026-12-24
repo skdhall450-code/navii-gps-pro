@@ -21,10 +21,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const item = resolve(state, district, slug);
   if (!item) return {};
   const stateName = state === "punjab" ? "Punjab" : "Haryana";
-  const title = "AIS-140 VLTD Enquiry in " + item.name + ", " + stateName;
+  const title = "AIS-140 VLTD Enquiry in " + item.name + ", " + item.districtName + ", " + stateName;
   const description = "AIS-140 VLTD model, vehicle-fitment and fleet deployment enquiries for " + item.name + ", " + item.districtName + " district, " + stateName + ". Confirm exact address, approval and appointment availability with NAVII GPS.";
   const url = site + "/ais-140-gps/" + state + "/" + district + "/" + slug;
-  return { title, description, alternates: { canonical: url }, openGraph: { title, description, url, type: "website" } };
+  return { title, description, alternates: { canonical: url }, openGraph: { title, description, url, type: "website", images: [{ url: "/og-image.jpg", width: 1200, height: 630 }] } };
 }
 export default async function AIS140TownPage({ params }: Props) {
   const { state, district, city: slug } = await params;
