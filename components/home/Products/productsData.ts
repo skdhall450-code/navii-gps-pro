@@ -97,4 +97,19 @@ export const products = [
       "Security Alerts",
     ],
   },
+
+  {
+    id: 8,
+    title: "GX03 GPS Tracker",
+    href: "/products/gx03-gps-tracker",
+    description: "Explore the GX03 vehicle GPS device. Confirm protocol, power and NAVII GPS platform compatibility for the exact supplied unit before ordering.",
+    features: ["GX03 GPS Device", "Protocol Check", "Installation Review", "Platform Compatibility"],
+  },
+  {
+    id: 9,
+    title: "S15 Wireless Magnetic GPS Tracker",
+    href: "/products/s15-wireless-magnetic-gps-tracker",
+    description: "Explore the S15 wireless magnetic GPS tracker. Confirm battery runtime, charging and platform compatibility for the exact supplied unit.",
+    features: ["Wireless GPS", "Magnetic Mount", "Runtime Confirmation", "Platform Compatibility"],
+  },
 ];
