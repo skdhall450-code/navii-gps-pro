@@ -31,6 +31,9 @@ test('obsolete G17 posters and distance-based prices are not advertised on Shop 
 test('GX03 and S15 have distinct canonical product records and owner-supplied device prices', () => {
   const gx03=products.find(product=>product.slug==='gx03-gps-tracker');
   const s15=products.find(product=>product.slug==='s15-wireless-magnetic-gps-tracker');
+  assert.equal(new Set(products.map(product=>product.id)).size,products.length,'catalogue product IDs stay unique');
+  assert.equal(gx03.id,9);
+  assert.equal(s15.id,10);
   assert.equal(gx03.name,'GX03 GPS Tracker');
   assert.equal(s15.name,'S15 Wireless Magnetic GPS Tracker');
   assert.deepEqual(gx03.gallery,[]);
