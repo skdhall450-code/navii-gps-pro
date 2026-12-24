@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: { params: Promise<{ city: str
   const { city } = await params;
   const place = getCity(city);
   if (!place) return {};
-  const title = `AIS-140 VLTD Installation in ${place.name} | NAVII GPS`;
+  const title = `AIS-140 VLTD Installation in ${place.name}`;
   const description = `AIS-140 VLTD GPS device supply, vehicle installation, configuration and tracking activation services in ${place.name}. Contact NAVII GPS for individual vehicle and fleet installation enquiries.`;
   const url = `${site}/ais-140-gps/installation/${city}`;
   return {
@@ -43,7 +43,7 @@ export default async function AIS140InstallationPage({ params }: { params: Promi
   const title = `AIS-140 VLTD Installation in ${place.name} | NAVII GPS`;
   const description = `AIS-140 VLTD device supply, vehicle installation, configuration and tracking activation service enquiries in ${place.name}.`;
   const faqs = [
-    { question: `Does NAVII GPS provide AIS-140 VLTD installation in ${place.name}?`, answer: `NAVII GPS accepts AIS-140 VLTD supply and installation enquiries for ${place.name}. Share your vehicle count, vehicle type and exact fitting address so the team can arrange an appointment.` },
+    { question: `Does NAVII GPS provide AIS-140 VLTD installation in ${place.name}?`, answer: `NAVII GPS can review AIS-140 VLTD supply and installation enquiries for ${place.name}. Share your vehicle count, type and exact fitting address; appointment availability is confirmed before booking.` },
     { question: "Can you install devices in multiple vehicles?", answer: "Yes. Individual vehicle and multi-vehicle fleet installation enquiries are supported. Share the fleet size, vehicle models, site address and preferred schedule." },
     { question: "What is included in the installation?", answer: "The team can discuss compatible hardware, physical fitting, wiring and power checks, connectivity setup where applicable, platform configuration and a tracking test. The final scope is confirmed in the quotation." },
     { question: "Is every GPS tracker an approved AIS-140 VLTD?", answer: "No. Device approval, vehicle category, applicable authority requirements, backend connectivity and required accessories must be checked for the specific deployment." },
