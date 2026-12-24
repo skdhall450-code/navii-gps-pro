@@ -169,7 +169,7 @@ export const products: Product[] = [
     featureDescriptions: ["Support authorized locking and unlocking processes for configured cargo workflows.", "Monitor available lock and tamper-status data reported by the selected hardware.", "Review supported access events retained by the connected security workflow.", "Associate available lock activity with location data from the integrated platform.", "Configure security notifications according to hardware capabilities and deployment needs.", "Connect supported lock data with an approved cargo or logistics platform setup."],
     specifications: [{ label: "Application", value: "Cargo and logistics security" }, { label: "Control", value: "Authorized workflow dependent" }, { label: "Monitoring", value: "Lock and tamper status" }, { label: "Connectivity", value: "Configuration dependent" }, { label: "Integration", value: "Subject to deployment validation" }],
     brochure: "", whatsapp: salesWhatsApp,
-
+  },
   {
     id: 8,
     slug: "gx03-gps-tracker",
@@ -195,6 +195,5 @@ export const products: Product[] = [
     featureDescriptions: ["A wireless magnetic GPS tracking device model listed in the NAVII GPS catalogue.", "Confirm the intended mounting surface and retention requirements for the vehicle or asset.", "Battery capacity, charging method and expected runtime must be confirmed for the exact supplied unit.", "Confirm network, protocol and NAVII GPS platform compatibility before purchase and activation."],
     specifications: [{ label: "Model", value: "S15" }, { label: "Device type", value: "Wireless magnetic GPS tracker" }, { label: "Mounting", value: "Magnetic" }, { label: "Battery and runtime", value: "Confirm for exact supplied unit" }, { label: "Platform compatibility", value: "Confirm before purchase" }],
     brochure: "", whatsapp: salesWhatsApp,
-  },
   },
 ];
