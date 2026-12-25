@@ -16,9 +16,9 @@ import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/FooterV2";
 
 export const metadata: Metadata = {
-  title: "AIS-140 GPS Tracking Solutions for Public Transport",
+  title: "AIS-140 GPS Tracking & VLTD Services in Punjab and Haryana",
   description:
-    "Explore AIS-140 GPS tracking solutions for buses, public transport and commercial fleets. NAVII GPS supports vehicle tracking, live location visibility, alerts, reports and deployment-focused fleet monitoring.",
+    "AIS-140 VLTD device and fleet tracking enquiries in Punjab and Haryana. Review district and town coverage, vehicle-fitment requirements, model approval and appointment availability with NAVII GPS.",
   keywords: uniqueKeywords([
     "AIS-140 GPS tracker",
     "AIS 140 GPS tracking system",
@@ -37,9 +37,9 @@ export const metadata: Metadata = {
     canonical: "https://naviigps.com/ais-140-gps",
   },
   openGraph: {
-    title: "AIS-140 GPS Tracking Solutions | NAVII GPS INDIA",
+    title: "AIS-140 VLTD Services in Punjab and Haryana | NAVII GPS INDIA",
     description:
-      "GPS tracking and fleet monitoring solutions for AIS-140-focused public transport and commercial vehicle deployments.",
+      "AIS-140 VLTD device, fitting and fleet monitoring enquiries across Punjab and Haryana.",
     url: "https://naviigps.com/ais-140-gps",
     type: "website",
     images: [
@@ -55,7 +55,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "AIS-140 GPS Tracking Solutions | NAVII GPS INDIA",
     description:
-      "Vehicle tracking software and GPS monitoring solutions for AIS-140-focused transport deployments.",
+      "AIS-140 VLTD enquiries for public transport and fleet deployments in Punjab and Haryana.",
     images: ["/og-image.jpg"],
   },
 };
@@ -102,7 +102,7 @@ export default function AIS140GPSPage() {
         "@type": "WebPage",
         "@id": "https://naviigps.com/ais-140-gps#webpage",
         url: "https://naviigps.com/ais-140-gps",
-        name: "AIS-140 GPS Tracking Solutions for Public Transport | NAVII GPS",
+        name: "AIS-140 GPS Tracking & VLTD Services in Punjab and Haryana | NAVII GPS",
         description: metadata.description,
         isPartOf: { "@id": "https://naviigps.com/#website" },
         inLanguage: "en-IN",
@@ -113,7 +113,7 @@ export default function AIS140GPSPage() {
         name: "AIS-140 GPS Tracking Solutions",
         serviceType: "Vehicle GPS Tracking and Fleet Monitoring",
         provider: { "@type": "Organization", name: "NAVII GPS INDIA" },
-        areaServed: { "@type": "Country", name: "India" },
+        areaServed: [{ "@type": "State", name: "Punjab" }, { "@type": "State", name: "Haryana" }],
         url: "https://naviigps.com/ais-140-gps",
       },
       {
@@ -165,6 +165,20 @@ export default function AIS140GPSPage() {
                   Explore GPS Software
                 </Link>
               </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="bg-white py-16">
+          <div className="mx-auto max-w-7xl px-6">
+            <div className="max-w-3xl">
+              <span className="text-sm font-semibold tracking-[0.2em] text-cyan-700">PUNJAB & HARYANA LOCATION COVERAGE</span>
+              <h2 className="mt-5 text-3xl font-extrabold text-slate-900 md:text-4xl">AIS-140 VLTD enquiries across Punjab and Haryana</h2>
+              <p className="mt-4 leading-8 text-slate-600">Browse district-wise AIS-140 VLTD information and submit a town or village fitting enquiry. Exact location feasibility, device approval and appointment availability are confirmed before service is committed.</p>
+            </div>
+            <div className="mt-8 grid gap-5 sm:grid-cols-2">
+              <Link href="/ais-140-gps/punjab" className="rounded-2xl border border-slate-200 bg-slate-50 p-7"><h3 className="text-2xl font-bold text-slate-900">Punjab</h3><p className="mt-2 text-slate-600">District-wise AIS-140 VLTD enquiry directory.</p><span className="mt-4 inline-flex font-semibold text-blue-700">Explore Punjab →</span></Link>
+              <Link href="/ais-140-gps/haryana" className="rounded-2xl border border-slate-200 bg-slate-50 p-7"><h3 className="text-2xl font-bold text-slate-900">Haryana</h3><p className="mt-2 text-slate-600">District-wise AIS-140 VLTD enquiry directory.</p><span className="mt-4 inline-flex font-semibold text-blue-700">Explore Haryana →</span></Link>
             </div>
           </div>
         </section>
