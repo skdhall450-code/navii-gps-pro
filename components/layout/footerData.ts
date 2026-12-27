@@ -58,6 +58,14 @@ export const products = [
     name: "Smart E-Lock",
     href: "/products/smart-e-lock",
   },
+  {
+    name: "GX03 GPS Tracker",
+    href: "/products/gx03-gps-tracker",
+  },
+  {
+    name: "S15 Wireless Magnetic GPS Tracker",
+    href: "/products/s15-wireless-magnetic-gps-tracker",
+  },
 ];
 
 export const contactInfo = {
