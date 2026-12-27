@@ -20,7 +20,7 @@ export const stats = [
   {
     id: 4,
     icon: "🛠️",
-    value: "24×7",
-    label: "Technical Support",
+    value: "Mon–Sat",
+    label: "09:30 AM–06:30 PM",
   },
 ];
