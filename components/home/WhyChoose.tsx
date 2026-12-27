@@ -5,14 +5,14 @@ const features = [
     description: "Track your vehicles live with high accuracy.",
   },
   {
-    title: "24×7 Support",
+    title: "Business-hours Support",
     icon: "🎧",
-    description: "Dedicated technical support whenever you need it.",
+    description: "Contact the NAVII GPS team during its published business hours; confirm any after-hours assistance separately.",
   },
   {
-    title: "AIS-140 Certified",
+    title: "AIS-140 Enquiry Guidance",
     icon: "✅",
-    description: "Government compliant GPS tracking devices.",
+    description: "Check vehicle-category rules and verify the exact device approval and authority requirements before deployment.",
   },
   {
     title: "Fleet Management",
