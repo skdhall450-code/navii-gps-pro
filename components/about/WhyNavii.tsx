@@ -20,16 +20,16 @@ const features = [
   {
     id: 3,
     icon: "🛠️",
-    title: "24×7 Technical Support",
+    title: "Published Support Hours",
     description:
-      "Dedicated support team available for installation, troubleshooting and assistance.",
+      "Contact the team Monday to Saturday, 09:30 AM to 06:30 PM. Confirm any after-hours assistance separately.",
   },
   {
     id: 4,
     icon: "🌍",
-    title: "PAN India Installation",
+    title: "Location-based Installation Planning",
     description:
-      "Professional installation and service network across India.",
+      "Installation availability, schedule and any travel charges are confirmed for each vehicle location before quotation.",
   },
   {
     id: 5,
