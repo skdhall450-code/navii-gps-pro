@@ -801,3 +801,11 @@ The four location-specific enquiry pages are generated from one curated route fa
 - Primary dataset: Ministry of Panchayati Raj, OGD “Local Government Directory (LGD) - Villages with PIN Codes” https://data.gov.in/resource/local-government-directory-lgd-villages-pin-codes (resource page last updated 1 Dec 2026; monthly dataset). Before wiring PR #174, download state-filtered Punjab/Haryana exports and validate LGD village IDs, district/subdistrict parentage and PIN code multiplicity. Retain source/update-date attribution and a clear statement that directory presence does not guarantee service or technician availability.
 - Main sitemap derives product routes from the product registry. Verify the generated production sitemap and robots output with CI/browser evidence; web retrieval errors alone do not establish an outage.
 - Existing international route configuration remains unchanged during the expansion hold. Do not create additional international pages.
+
+## Public claim accuracy — 27 December 2026
+
+- Do not describe human technical support as 24×7 unless an owner-approved, operationally evidenced support arrangement is supplied. The live Contact page publishes Monday–Saturday, 09:30 AM–06:30 PM. Keep “24×7 Monitoring” only when it describes platform monitoring, not human support.
+- Do not claim “AIS-140 Certified” for the company or generic GPS devices. Applicability depends on vehicle category, exact-device approval and authority process; ask visitors to verify deployment requirements.
+- Do not claim PAN-India installation as guaranteed coverage. State that availability, schedule and travel/installation charges are confirmed for each vehicle location.
+- Do not promise unlimited vehicles unless the selected subscription plan explicitly supports that entitlement. Use plan/account-dependent wording.
+- Re-run rendered SEO and mobile checks after shared home/about content changes; visible FAQs and JSON-LD must remain consistent.
