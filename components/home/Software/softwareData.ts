@@ -11,7 +11,7 @@ export const softwareFeatures = [
     icon: "🚛",
     title: "Fleet Management",
     description:
-      "Manage unlimited vehicles, drivers and daily operations from one dashboard.",
+      "Manage vehicles, drivers and daily operations from one dashboard, subject to the selected plan and account permissions.",
   },
   {
     id: 3,
