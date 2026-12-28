@@ -43,7 +43,7 @@ export const faqs = [
   },
   {
     id: 8,
-    question: "Do you provide 24×7 technical support?",
+    question: "What are the published support hours?",
     answer:
       "The published contact hours are Monday to Saturday, 09:30 AM to 06:30 PM. Contact the support team during these hours; confirm any after-hours assistance separately.",
   },

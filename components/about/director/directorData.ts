@@ -47,8 +47,8 @@ export const directorStats = [
   },
   {
     id: 4,
-    value: "24×7",
-    label: "Support",
+    value: "Mon–Sat",
+    label: "09:30 AM–06:30 PM",
     icon: "🛠️",
   },
 ];
