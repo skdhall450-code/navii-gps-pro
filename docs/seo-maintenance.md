@@ -809,3 +809,11 @@ The four location-specific enquiry pages are generated from one curated route fa
 - Do not claim PAN-India installation as guaranteed coverage. State that availability, schedule and travel/installation charges are confirmed for each vehicle location.
 - Do not promise unlimited vehicles unless the selected subscription plan explicitly supports that entitlement. Use plan/account-dependent wording.
 - Re-run rendered SEO and mobile checks after shared home/about content changes; visible FAQs and JSON-LD must remain consistent.
+
+
+## 28 December 2026 release maintenance note
+
+- PR #176 is merged as `9cfeda36434bdd584abafa0bb7f54efce1230322` after exact-head workflow 52050416494 passed all source, lint, regression, build, rendered SEO and browser checks. Public copy now aligns human support hours, AIS-140 enquiry language, installation availability and plan/account-dependent capacity with published terms.
+- The post-merge main workflow 52210906550 and exact-SHA Vercel production deployment were still running/building at the handoff. Do not treat PR CI success as proof that production has finished deploying. Recheck exact SHA and live HTML before recording release completion.
+- Sitemap generation still derives product detail routes from the shared product registry. Preserve existing G17, BT-50, GX03 and S15 canonical URLs and source-of-truth device pricing. SIM, software/platform, shipping/handling and GST remain separate line items.
+- Next substantive batch: review PR #160 Tricity locality improvements; inspect stale #153 only for changes not already merged; validate official LGD Punjab/Haryana exports before activating #174. Never infer village service availability from an LGD record.
