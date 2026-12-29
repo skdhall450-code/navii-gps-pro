@@ -6,16 +6,16 @@ const features = [
   {
     id: 1,
     icon: "🚗",
-    title: "25K+ Vehicles",
+    title: "Vehicle GPS Tracking",
     description:
-      "Trusted GPS tracking platform monitoring thousands of vehicles every day.",
+      "Review the latest reported location and available vehicle information from a compatible connected tracker.",
   },
   {
     id: 2,
     icon: "🏢",
-    title: "500+ Business Clients",
+    title: "Fleet Visibility",
     description:
-      "Serving logistics, transport, schools, healthcare and enterprise customers.",
+      "Use supported vehicle, trip and alert information to help coordinate transport and fleet operations.",
   },
   {
     id: 3,
@@ -89,8 +89,7 @@ export default function WhyNavii() {
           </h2>
 
           <p className="mx-auto mt-6 max-w-3xl text-lg leading-8 text-slate-300">
-            We combine innovative technology, nationwide support and reliable
-            service to help businesses manage fleets with confidence.
+            We combine connected GPS devices and fleet software. Device compatibility, service availability and installation arrangements are confirmed for each deployment.
           </p>
         </motion.div>
 
