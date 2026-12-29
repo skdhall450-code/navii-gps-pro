@@ -29,21 +29,21 @@ export const director = {
 export const directorStats = [
   {
     id: 1,
-    value: "10+",
-    label: "Years Experience",
-    icon: "🏆",
+    value: "GPS",
+    label: "Vehicle Tracking",
+    icon: "📍",
   },
   {
     id: 2,
-    value: "500+",
-    label: "Business Clients",
+    value: "Fleet",
+    label: "Management Software",
     icon: "🏢",
   },
   {
     id: 3,
-    value: "25K+",
-    label: "Vehicles Tracked",
-    icon: "🚗",
+    value: "IoT",
+    label: "Connected Solutions",
+    icon: "🛰️",
   },
   {
     id: 4,
@@ -56,22 +56,17 @@ export const directorStats = [
 export const achievements = [
   {
     id: 1,
-    title: "Startup India",
-    icon: "🚀",
+    title: "Vehicle GPS Tracking",
+    icon: "📍",
   },
   {
     id: 2,
-    title: "ISO Certified",
-    icon: "🏅",
+    title: "Fleet Software",
+    icon: "🖥️",
   },
   {
     id: 3,
-    title: "MSME Registered",
-    icon: "🏭",
-  },
-  {
-    id: 4,
-    title: "PAN India",
-    icon: "🇮🇳",
+    title: "Connected IoT Solutions",
+    icon: "🛰️",
   },
 ];
