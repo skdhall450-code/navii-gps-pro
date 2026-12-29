@@ -5,27 +5,27 @@ import { motion } from "framer-motion";
 const highlights = [
   {
     id: 1,
-    icon: "🚗",
-    title: "25K+ Vehicles",
-    description: "Successfully connected and monitored across India.",
+    icon: "📍",
+    title: "Vehicle Location",
+    description: "Review the latest reported location from a compatible, connected tracking device.",
   },
   {
     id: 2,
-    icon: "🏢",
-    title: "500+ Clients",
-    description: "Trusted by businesses, schools and fleet operators.",
+    icon: "🗺️",
+    title: "Trip Visibility",
+    description: "Review available route history and trip records according to the device and account configuration.",
   },
   {
     id: 3,
     icon: "🛰️",
-    title: "Smart GPS Technology",
-    description: "Real-time tracking powered by cloud and IoT.",
+    title: "Connected GPS Technology",
+    description: "Bring compatible vehicle tracking devices and fleet information into a connected platform.",
   },
   {
     id: 4,
-    icon: "🇮🇳",
-    title: "PAN India Support",
-    description: "Installation and technical support across India.",
+    icon: "📋",
+    title: "Location-based Planning",
+    description: "Confirm device compatibility, installation availability, schedule and charges for each vehicle location.",
   },
 ];
 
