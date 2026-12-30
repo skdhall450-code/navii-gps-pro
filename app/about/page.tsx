@@ -42,7 +42,6 @@ import CompanyStory from "@/components/about/CompanyStory";
 import MissionVision from "@/components/about/MissionVision";
 import DirectorMessage from "@/components/about/director/DirectorMessage";
 import Certifications from "@/components/about/Certifications";
-import Timeline from "@/components/about/Timeline";
 import WhyNavii from "@/components/about/WhyNavii";
 import CTA from "@/components/about/CTA";
 
@@ -60,8 +59,6 @@ export default function AboutPage() {
       <DirectorMessage />
 
       <Certifications />
-
-      <Timeline />
 
       <WhyNavii />
 

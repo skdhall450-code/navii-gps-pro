@@ -5,45 +5,24 @@ import { motion } from "framer-motion";
 const certifications = [
   {
     id: 1,
-    icon: "🏆",
-    title: "Startup India",
+    icon: "🏢",
+    title: "Company Information",
     description:
-      "Recognized under the Startup India initiative, promoting innovation and technology-driven business growth.",
+      "NAVII GPS INDIA (OPC) PRIVATE LIMITED is an Indian company. Refer to the applicable company and tax documents for formal verification.",
   },
   {
     id: 2,
-    icon: "🏭",
-    title: "MSME Registered",
+    icon: "🧾",
+    title: "Quotation-led Compliance Checks",
     description:
-      "Registered as a Micro, Small & Medium Enterprise to support quality manufacturing and services.",
+      "Confirm the exact device approval, vehicle category, applicable authority requirements and supporting documents before an AIS-140 deployment.",
   },
   {
     id: 3,
-    icon: "🛡️",
-    title: "ISO Certified",
+    icon: "🛠️",
+    title: "Deployment Confirmation",
     description:
-      "Committed to international quality standards for products, services and customer satisfaction.",
-  },
-  {
-    id: 4,
-    icon: "🇮🇳",
-    title: "Make in India",
-    description:
-      "Supporting the Make in India initiative through innovative GPS and IoT technology solutions.",
-  },
-  {
-    id: 5,
-    icon: "📄",
-    title: "GST Registered",
-    description:
-      "Fully compliant with Indian GST regulations for transparent and reliable business operations.",
-  },
-  {
-    id: 6,
-    icon: "🌍",
-    title: "Company Registered",
-    description:
-      "Incorporated in India as NAVII GPS INDIA (OPC) PRIVATE LIMITED.",
+      "Device compatibility, installation availability, appointment schedule and any additional charges are confirmed for each vehicle location.",
   },
 ];
 
@@ -85,7 +64,7 @@ export default function Certifications() {
           </span>
 
           <h2 className="mt-6 text-4xl font-extrabold text-white md:text-5xl">
-            Trusted & Certified
+            Business Information
             <span className="block bg-gradient-to-r from-cyan-300 to-blue-500 bg-clip-text text-transparent">
               Business Excellence
             </span>
