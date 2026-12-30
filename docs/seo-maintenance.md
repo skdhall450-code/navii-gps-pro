@@ -820,3 +820,16 @@ The four location-specific enquiry pages are generated from one curated route fa
 - PR #160 is stale/non-mergeable and its prior workflow [#49458316638](https://github.com/skdhall450-code/navii-gps-pro/actions/runs/49458316638) failed a duplicate-keyword assertion on Mohali. Reconcile its useful locality coverage onto current main only after inspecting exact duplicate strings and preserving existing canonical routes.
 - PR #174's component-only workflow [#52250614492](https://github.com/skdhall450-code/navii-gps-pro/actions/runs/52250614492) passed, but the PR has no verified LGD dataset and no live district-page integration. Obtain Punjab/Haryana LGD exports, validate unique LGD IDs and district/subdistrict/PIN relationships, then wire data with attribution and tests.
 - International expansion hold means no new international routes/content. Preserve existing approved routes and the current shared switch; do not deindex existing pages.
+
+
+## 30 December 2026 — About public-claim correction release gate
+
+- PR #178 merged as `168889574645e0a4e16c9a1c0508d736bf2bb9a4` after exact-head workflow [#52440394527](https://github.com/skdhall450-code/navii-gps-pro/actions/runs/52440394527) completed successfully. All 22 workflow steps passed, including SEO source checks, lint, regressions, production build, rendered SEO audit and GPS/product/Home/Shop browser checks.
+- Removed About page numeric fleet/client/experience claims, unverified certification/initiative badges, broad nationwide support promises and the dated company timeline. Preserve the About title, description, self-canonical, leadership content and accurate product/service descriptions.
+- Exact production deployment `dpl_DQUT5HQYj47vyjwF6iDH1Mfr9FEw` for SHA `168889574645e0a4e16c9a1c0508d736bf2bb9a4` was BUILDING at 30 Dec 08:14 IST. Production release is not complete until READY and live /about HTML confirms the updated copy.
+- A fresh web open still returned the old About HTML while deployment was BUILDING; treat as pre-deployment/crawl caching, not a confirmed release failure. Direct robots.txt/sitemap.xml web retrieval failed; do not infer 404 or outage.
+- PR #177 is stale/non-mergeable after PR #178 updated the same two docs. Do not merge stale documentation branches; use current-main based follow-up only.
+- PR #160's older full audit [#49458316638](https://github.com/skdhall450-code/navii-gps-pro/actions/runs/49458316638) had duplicate-keyword failure on the existing Mohali route. Before porting any locality data, inspect exact duplicates and retain the established canonical route; never create sector/phase doorway pages.
+- Existing product canonical routes and source-of-truth prices remain unchanged: G17 ₹1,200, BT-50 ₹1,200, GX03 ₹1,500 and S15 ₹3,000 before GST. Keep device GST, Airtel SIM, software/platform and shipping/handling as separate charges.
+- Next gates: (1) verify exact production deployment and About copy; (2) reconcile useful PR #160 locality content with duplicate-keyword correction and exact-head CI; (3) validate official LGD Punjab/Haryana exports before wiring PR #174; (4) deepen existing Odisha, Jharkhand, West Bengal and Bihar guides.
+- International expansion remains on hold; preserve already-approved routes and current switch. No GSC Wizard, backend, tracking panel, database, service or device settings changes.
