@@ -820,3 +820,12 @@ The four location-specific enquiry pages are generated from one curated route fa
 - PR #160 is stale/non-mergeable and its prior workflow [#49458316638](https://github.com/skdhall450-code/navii-gps-pro/actions/runs/49458316638) failed a duplicate-keyword assertion on Mohali. Reconcile its useful locality coverage onto current main only after inspecting exact duplicate strings and preserving existing canonical routes.
 - PR #174's component-only workflow [#52250614492](https://github.com/skdhall450-code/navii-gps-pro/actions/runs/52250614492) passed, but the PR has no verified LGD dataset and no live district-page integration. Obtain Punjab/Haryana LGD exports, validate unique LGD IDs and district/subdistrict/PIN relationships, then wire data with attribution and tests.
 - International expansion hold means no new international routes/content. Preserve existing approved routes and the current shared switch; do not deindex existing pages.
+
+
+## 2 January 2027 — illustrative data and current release checks
+
+- The homepage's illustrative dashboard must not show unverified production-looking counts or a live-state badge. PR #180 replaces the sample values (25,486 vehicles, 18 alerts, 72% fuel, 542 drivers) and `LIVE` label with neutral descriptive labels and an explicit sample-visual disclaimer. Keep the route/chart decorative and do not connect it to operational GPS data.
+- PR #180 exact-head gates: source SEO, lint, regressions, build, rendered sitemap audit and mobile homepage/browser checks. Verify deployed SHA and live homepage after merge.
+- Existing Chandigarh and Punjab district-scoped Tricity canonical routes remain authoritative. Dera Bassi, Mohali, Zirakpur and Kharar must not receive flat duplicate aliases.
+- Existing product route registry and approved device prices remain unchanged: G17 ₹1,200; BT-50 ₹1,200; GX03 ₹1,500; S15 ₹3,000 before GST. SIM, platform, shipping/handling and applicable GST stay separately itemised.
+- PR #179's validation failed with zero steps; Vercel preview check passed. Treat this as runner/job-start failure evidence, not a code failure. Sitemap/robots web retrieval errors are tool-level and do not prove outage. IndexNow run #53080226575 was skipped, so no acceptance claim.
